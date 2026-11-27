@@ -42,9 +42,10 @@ no lugar da foto.
 
 ## Pendente
 
-1. Escolher a tipografia (rodada 6): Ateliê, Galeria, Futuro, Suave ou Inscrição.
-2. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
-3. Escolher a próxima seção: informações e local, perguntas frequentes ou patrocinadoras.
+1. Escolher o uso do rosa (rodada 7): seções, detalhes, fundo rosa, faixas ou vídeo e botões.
+2. Escolher a tipografia (rodadas 6 e 7): Ateliê, Galeria, Futuro, Suave ou Inscrição.
+3. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
+4. Escolher a próxima seção: informações e local, perguntas frequentes ou patrocinadoras.
 
 ## Rodadas
 
@@ -56,6 +57,7 @@ no lugar da foto.
 | 4 | Versão montada, 5 frases e 5 jeitos de personalizar as camisas | https://claude.ai/artifact/QvPwUvyJZKDR4DXVkzv7du |
 | 5 | Ingressos e camisas separados e 5 opções de Propósito | https://claude.ai/artifact/7MkwWkCzE6UKmPjNNf5w9Z |
 | 6 | Site montado, cantos retos, sem brilho, logo oficial e 5 tipografias | https://claude.ai/artifact/3FrMvZZ1JNNg8qgp2ccFHv |
+| 7 | 5 jeitos de usar o rosa da paleta, combinados com as 5 tipografias | https://claude.ai/artifact/2aH9BQTEhEzqoCTXTyHqhP |
 
 As páginas publicadas são privadas da conta do Lucas no Claude.
 
