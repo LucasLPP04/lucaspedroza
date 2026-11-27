@@ -1,0 +1,362 @@
+<title>AME 27 Direções Visuais</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap">
+<style>
+/* Layout: uma coluna de leitura; cada direção é uma "prova" do topo do site, com o ingresso e os prós/contras logo abaixo. */
+:root {
+  /* paleta oficial AME (fixa nos dois temas) */
+  --choc: #48281C;
+  --choc-2: #6A4334;
+  --pink: #F3C9D5;
+  --rose: #E3A3B8;
+  --beach: #F5F1E6;
+  --wine: #5E1B2E;
+  /* moldura da página */
+  --bg: #FAF7F2;
+  --fg: #2B1A13;
+  --muted: #74615A;
+  --line: #E7DDD3;
+  --surface: #FFFFFF;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --verse: "Cormorant Garamond", Garamond, Georgia, serif;
+  --body: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --cond: "Oswald", "Arial Narrow", Impact, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #1B1411; --fg: #F2E9E2; --muted: #B9A79D; --line: #3A2C26; --surface: #241B17; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #1B1411; --fg: #F2E9E2; --muted: #B9A79D; --line: #3A2C26; --surface: #241B17; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 15px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.eyebrow { font: 600 11px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+/* topo */
+.intro { display: flex; flex-direction: column; gap: 14px; max-width: 680px; }
+.intro h1 { font: 500 clamp(30px, 5vw, 46px)/1.08 var(--display); letter-spacing: -.01em; }
+.intro p { color: var(--muted); max-width: 62ch; }
+
+.palette { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.sw { border-radius: 10px; padding: 14px; min-height: 92px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; border: 1px solid var(--line); }
+.sw b { font: 700 12px/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; }
+.sw span { font: 500 12px/1.2 var(--body); font-variant-numeric: tabular-nums; opacity: .8; }
+.sw.c { background: var(--choc); color: var(--pink); }
+.sw.p { background: var(--pink); color: var(--choc); }
+.sw.b { background: var(--beach); color: var(--choc); }
+.sw.w { background: var(--wine); color: var(--beach); }
+.palette-note { font-size: 13px; color: var(--muted); }
+@media (max-width: 560px) { .palette { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* bloco de direção */
+.dir { display: flex; flex-direction: column; gap: 18px; }
+.dir-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.dir-head .tag { font: 600 12px/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.dir-head h2 { font: 500 clamp(24px, 3.4vw, 32px)/1.1 var(--display); }
+.dir > p.lead { color: var(--muted); max-width: 64ch; }
+
+.mock { container-type: inline-size; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 40px -28px rgba(40, 20, 12, .45); }
+.bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.bar span { margin-left: 8px; font-size: 11px; color: var(--muted); }
+
+.logo { font-family: var(--display); font-weight: 500; letter-spacing: -.02em; line-height: .8; position: relative; display: inline-block; }
+.logo svg { position: absolute; width: .32em; height: .32em; top: -.16em; right: -.26em; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.nav .links { display: flex; gap: 18px; font: 500 12px/1 var(--body); }
+@container (max-width: 640px) { .nav .links { display: none; } }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 13px/1 var(--body); padding: 12px 18px; border-radius: 999px; border: 1.5px solid transparent; white-space: nowrap; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.play { width: 0; height: 0; border-left: 8px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.vid-label { font: 500 10px/1.2 var(--body); letter-spacing: .12em; text-transform: uppercase; }
+
+/* A — O Vaso */
+.a { background: var(--beach); color: var(--choc); padding: 18px clamp(16px, 4cqw, 40px) 28px; display: flex; flex-direction: column; gap: 28px; }
+.a .nav .logo { font-size: 30px; }
+.a .btn-p { background: var(--choc); color: var(--beach); }
+.a .btn-o { border-color: var(--choc); color: var(--choc); }
+.a-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(20px, 4cqw, 48px); align-items: center; }
+@container (max-width: 640px) { .a-grid { grid-template-columns: 1fr; } }
+.a-copy { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.a-copy .logo { font-size: clamp(84px, 19cqw, 168px); }
+.a-ed { font: 600 11px/1.2 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--choc-2); }
+.a-verse { font: italic 400 clamp(19px, 2.4cqw, 24px)/1.3 var(--verse); max-width: 30ch; }
+.a-ref { font: 600 13px/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; }
+.a-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 500 13px/1.3 var(--body); font-variant-numeric: tabular-nums; border-top: 1px solid rgba(72, 40, 28, .2); padding-top: 14px; }
+.a-frame { position: relative; aspect-ratio: 4 / 5; max-width: 100%; border-radius: 999px 999px 18px 18px; overflow: hidden; background: linear-gradient(170deg, #8E5F4E 0%, #C68E8E 55%, var(--pink) 100%); display: flex; align-items: flex-end; justify-content: center; padding: 18px; color: var(--beach); }
+.a-frame .vid-label { display: flex; align-items: center; gap: 8px; background: rgba(72, 40, 28, .55); padding: 8px 12px; border-radius: 999px; }
+.a-vase { position: absolute; width: 38%; left: -6%; bottom: -4%; }
+.a-wrapv { position: relative; padding-left: 8%; }
+.crack { display: block; width: 100%; height: 14px; color: var(--choc); opacity: .35; }
+
+/* B — Rosa Inteiro */
+.b { position: relative; color: var(--beach); background: linear-gradient(160deg, #3B2520 0%, #6E4A40 40%, #A97A6E 70%, #D9AEB0 100%); padding: 18px clamp(16px, 4cqw, 40px) 0; display: flex; flex-direction: column; gap: 20px; overflow: hidden; }
+.b::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(243, 201, 213, 0) 35%, rgba(243, 201, 213, .55) 100%); pointer-events: none; }
+.b > * { position: relative; z-index: 1; }
+.b .nav .logo { font-size: 28px; color: var(--beach); }
+.b .btn-p { background: var(--pink); color: var(--wine); }
+.b .btn-o { border-color: var(--beach); color: var(--beach); }
+.b-vid { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; background: rgba(0, 0, 0, .25); padding: 7px 12px; border-radius: 999px; }
+.b-logo { font-size: clamp(110px, 30cqw, 300px); background: linear-gradient(90deg, var(--beach) 0%, var(--pink) 60%, var(--rose) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; margin-top: 8px; }
+.b-logo svg { fill: var(--pink); }
+.b-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; }
+.b-date { font: 600 clamp(15px, 2cqw, 18px)/1.3 var(--body); }
+.b-date small { display: block; font: italic 400 18px/1.3 var(--verse); opacity: .9; }
+.b-ribbon { margin: 8px calc(-1 * clamp(16px, 4cqw, 40px)) 0; background: var(--wine); color: var(--pink); padding: 12px clamp(16px, 4cqw, 40px); display: flex; gap: 10px 22px; flex-wrap: wrap; font: 500 12px/1.2 var(--cond); letter-spacing: .14em; text-transform: uppercase; }
+.b-ribbon b { color: var(--beach); font-weight: 600; }
+
+/* C — Noite de Estrelas */
+.c { position: relative; background: var(--choc); color: var(--beach); padding: 18px clamp(16px, 4cqw, 40px) 30px; display: flex; flex-direction: column; gap: 26px; overflow: hidden; }
+.c .nav .logo { font-size: 28px; color: var(--pink); }
+.c .btn-p { background: var(--pink); color: var(--choc); }
+.c .btn-o { border-color: rgba(243, 201, 213, .6); color: var(--pink); }
+.c .sp { position: absolute; fill: var(--pink); opacity: .5; }
+.c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4cqw, 44px); align-items: center; }
+@container (max-width: 640px) { .c-grid { grid-template-columns: 1fr; } }
+.c-copy { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.c-copy .logo { font-size: clamp(84px, 17cqw, 150px); color: var(--pink); }
+.c-copy .logo svg { fill: var(--beach); }
+.c-sub { font: italic 400 clamp(19px, 2.4cqw, 23px)/1.3 var(--verse); color: var(--beach); max-width: 28ch; }
+.c-count { display: flex; align-items: baseline; gap: 10px; font-variant-numeric: tabular-nums; }
+.c-count b { font: 500 clamp(40px, 6cqw, 56px)/1 var(--display); color: var(--pink); }
+.c-count span { font: 500 12px/1.3 var(--body); letter-spacing: .1em; text-transform: uppercase; color: rgba(245, 241, 230, .75); }
+.c-vid { aspect-ratio: 16 / 10; max-width: 100%; border-radius: 18px; background: radial-gradient(120% 90% at 70% 20%, #9C6A62 0%, #5B3428 55%, #2E1810 100%); box-shadow: 0 0 0 1px rgba(243, 201, 213, .25), 0 20px 60px -20px rgba(243, 201, 213, .45); display: flex; align-items: center; justify-content: center; }
+.c-vid .vid-label { display: flex; align-items: center; gap: 8px; color: var(--beach); background: rgba(0, 0, 0, .3); padding: 8px 12px; border-radius: 999px; }
+
+/* detalhes abaixo de cada prova */
+.below { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 720px) { .below { grid-template-columns: 1fr; } }
+.tix { container-type: inline-size; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.tix h4 { margin: 0; font: 600 11px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.opt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 14px; border-radius: 10px; }
+.opt strong { font: 600 14px/1.3 var(--body); }
+.opt em { font-style: normal; font: 500 12px/1.3 var(--body); opacity: .75; grid-column: 1; }
+.opt .price { grid-row: 1 / span 2; grid-column: 2; font: 600 13px/1 var(--body); font-variant-numeric: tabular-nums; opacity: .8; }
+.sizes { display: flex; gap: 6px; flex-wrap: wrap; grid-column: 1 / -1; margin-top: 6px; }
+.sizes span { font: 600 11px/1 var(--body); padding: 6px 9px; border-radius: 6px; }
+
+.tix-a { background: var(--beach); color: var(--choc); border: 1px solid #E4D8C8; }
+.tix-a .opt { border: 1px solid rgba(72, 40, 28, .22); }
+.tix-a .opt.sel { border: 2px solid var(--choc); background: #FBF0EC; }
+.tix-a .sizes span { border: 1px solid rgba(72, 40, 28, .3); }
+.tix-a .sizes span.on { background: var(--choc); color: var(--beach); border-color: var(--choc); }
+
+.tix-b { background: var(--pink); color: var(--wine); }
+.tix-b .opt { background: rgba(255, 255, 255, .45); }
+.tix-b .opt.sel { background: var(--wine); color: var(--pink); }
+.tix-b .sizes span { background: rgba(243, 201, 213, .2); color: var(--pink); }
+.tix-b .sizes span.on { background: var(--pink); color: var(--wine); }
+
+.tix-c { background: var(--choc); color: var(--beach); }
+.tix-c .opt { border: 1px solid rgba(243, 201, 213, .25); }
+.tix-c .opt.sel { border-color: var(--pink); box-shadow: 0 0 0 1px var(--pink), 0 0 24px -8px rgba(243, 201, 213, .6); }
+.tix-c .sizes span { border: 1px solid rgba(243, 201, 213, .35); color: var(--pink); }
+.tix-c .sizes span.on { background: var(--pink); color: var(--choc); }
+
+.notes { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.notes h4 { margin: 0; font: 600 11px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.notes ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.notes .minus li::marker { color: #B4534D; }
+
+/* recomendação */
+.rec { border-radius: 16px; background: var(--choc); color: var(--beach); padding: clamp(20px, 4vw, 36px); display: flex; flex-direction: column; gap: 14px; }
+.rec h2 { font: 500 clamp(24px, 3.4vw, 32px)/1.15 var(--display); color: var(--pink); }
+.rec p { max-width: 66ch; }
+.rec ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 66ch; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .c .sp { animation: tw 3.6s ease-in-out infinite; }
+  .c .sp:nth-of-type(2n) { animation-delay: 1.2s; }
+  .c .sp:nth-of-type(3n) { animation-delay: 2.1s; }
+  @keyframes tw { 0%, 100% { opacity: .5; } 50% { opacity: .15; } }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 0C12.9 8 16 11.1 24 12C16 12.9 12.9 16 12 24C11.1 16 8 12.9 0 12C8 11.1 11.1 8 12 0Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <header class="intro">
+    <span class="eyebrow">AME 27 · site oficial</span>
+    <h1>Três direções visuais para o site</h1>
+    <p>As três usam só a paleta oficial e a mesma estrutura do site. O que muda é o clima. Cada prova mostra o topo da página e o seletor de ingresso, porque é a parte do site que mais precisa ficar clara.</p>
+  </header>
+
+  <section class="dir" aria-label="Paleta oficial">
+    <div class="palette">
+      <div class="sw c"><b>Bitter Chocolate</b><span>#48281C</span></div>
+      <div class="sw p"><b>Oh So Pink</b><span>#F3C9D5</span></div>
+      <div class="sw b"><b>White Beach</b><span>#F5F1E6</span></div>
+      <div class="sw w"><b>Vinho</b><span>#5E1B2E · dos cards</span></div>
+    </div>
+    <p class="palette-note">O vinho não está na paleta oficial, mas aparece no "Confirmada!" dos cards das palestrantes. Vale decidir se ele entra como cor de apoio.</p>
+  </section>
+
+  <!-- A -->
+  <section class="dir">
+    <div class="dir-head"><span class="tag">Direção A</span><h2>O Vaso</h2></div>
+    <p class="lead">Clara e editorial, puxada da arte das costas da camisa. Fundo creme, texto chocolate, o vaso restaurado como ilustração principal e as rachaduras como divisórias entre as seções.</p>
+    <div class="mock">
+      <div class="bar"><i></i><i></i><i></i><span>ame27.com.br</span></div>
+      <div class="a">
+        <div class="nav">
+          <span class="logo">ame<svg><use href="#star"/></svg></span>
+          <div class="links"><span>Propósito</span><span>Programação</span><span>Camisas</span><span>Ingressos</span></div>
+          <span class="btn btn-p">Inscrever-se</span>
+        </div>
+        <div class="a-grid">
+          <div class="a-copy">
+            <span class="a-ed">2ª edição · A mais excelente</span>
+            <span class="logo">ame<svg style="fill:var(--choc)"><use href="#star"/></svg></span>
+            <p class="a-verse">"Quando o vaso se quebra nas mãos do oleiro, ele o refaz em um novo vaso, conforme sua vontade."</p>
+            <span class="a-ref">Jeremias 18:4</span>
+            <div class="btns"><span class="btn btn-p">Inscrever-se</span><span class="btn btn-o"><span class="play"></span>Ver trailer</span></div>
+            <div class="a-meta"><span>15 de março de 2027</span><span>13h30 às 18h45</span><span>Local a definir</span></div>
+          </div>
+          <div class="a-wrapv">
+            <div class="a-frame"><span class="vid-label"><span class="play"></span>trecho do vídeo de anúncio</span></div>
+            <svg class="a-vase" viewBox="0 0 120 150" aria-hidden="true">
+              <g fill="#F3C9D5" stroke="#48281C" stroke-width="1.2">
+                <ellipse cx="88" cy="18" rx="5" ry="9" transform="rotate(20 88 18)"/><ellipse cx="96" cy="14" rx="5" ry="9" transform="rotate(80 96 14)"/><ellipse cx="94" cy="24" rx="5" ry="9" transform="rotate(140 94 24)"/>
+              </g>
+              <path d="M84 40 Q88 30 92 20" fill="none" stroke="#48281C" stroke-width="1.4"/>
+              <path d="M44 22 Q60 17 76 22 L74 30 Q72 36 79 42 Q106 60 104 96 Q102 130 75 142 L45 142 Q18 130 16 96 Q14 60 41 42 Q48 36 46 30 Z" fill="#6A4334" stroke="#48281C" stroke-width="1.5"/>
+              <path d="M60 40 L56 58 L65 72 L58 90 L67 108 L62 126 M65 72 L82 80 L95 77 M58 90 L40 100 L28 97" fill="none" stroke="#F5F1E6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <svg class="crack" viewBox="0 0 600 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 L120 7 L138 3 L150 10 L166 5 L180 7 L600 7" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
+      </div>
+    </div>
+    <div class="below">
+      <div class="tix tix-a">
+        <h4>Ingresso</h4>
+        <div class="opt"><strong>Só ingresso</strong><em>Entrada no evento</em><span class="price">R$ —</span></div>
+        <div class="opt sel"><strong>Ingresso + camisa</strong><em>Retirada no credenciamento</em><span class="price">R$ —</span>
+          <div class="sizes"><span>P</span><span class="on">M</span><span>G</span><span>GG</span><span>Tabela de medidas</span></div></div>
+      </div>
+      <div class="notes">
+        <h4>Combina com</h4>
+        <ul><li>A camisa e o tema do vaso restaurado</li><li>Ler com calma: propósito, programação, regras</li><li>Um visual que dura e fica elegante no celular</li></ul>
+        <h4>Atenção</h4>
+        <ul class="minus"><li>É a mais calma das três. A energia vem do vídeo e das fotos.</li><li>Precisa da ilustração do vaso em boa resolução</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="dir">
+    <div class="dir-head"><span class="tag">Direção B</span><h2>Rosa Inteiro</h2></div>
+    <p class="lead">Imersiva, do jeito dos cards do Instagram. O vídeo ocupa a tela toda com um véu rosa por cima, o logo enorme em degradê e uma faixa vinho com as palestrantes confirmadas.</p>
+    <div class="mock">
+      <div class="bar"><i></i><i></i><i></i><span>ame27.com.br</span></div>
+      <div class="b">
+        <div class="nav">
+          <span class="logo">ame<svg style="fill:var(--pink)"><use href="#star"/></svg></span>
+          <div class="links"><span>Propósito</span><span>Programação</span><span>Camisas</span><span>Ingressos</span></div>
+          <span class="btn btn-p">Inscrever-se</span>
+        </div>
+        <span class="b-vid vid-label"><span class="play"></span>vídeo de anúncio em tela cheia</span>
+        <span class="logo b-logo">ame<svg><use href="#star"/></svg></span>
+        <div class="b-row">
+          <p class="b-date">15 de março de 2027 · 13h30<small>A mais excelente, 2ª edição</small></p>
+          <div class="btns"><span class="btn btn-p">Inscrever-se</span><span class="btn btn-o"><span class="play"></span>Ver trailer</span></div>
+        </div>
+        <div class="b-ribbon"><b>Confirmadas</b><span>Joana Lopo</span><span>Mabel</span><span>Carli Guardiani</span><span>Jailana Reis</span><span>Itila Graciela</span></div>
+      </div>
+    </div>
+    <div class="below">
+      <div class="tix tix-b">
+        <h4>Ingresso</h4>
+        <div class="opt"><strong>Só ingresso</strong><em>Entrada no evento</em><span class="price">R$ —</span></div>
+        <div class="opt sel"><strong>Ingresso + camisa</strong><em>Retirada no credenciamento</em><span class="price">R$ —</span>
+          <div class="sizes"><span>P</span><span class="on">M</span><span>G</span><span>GG</span><span>Tabela de medidas</span></div></div>
+      </div>
+      <div class="notes">
+        <h4>Combina com</h4>
+        <ul><li>Quem chega pelo Instagram reconhece na hora</li><li>Reaproveita os cards e as fotos que já existem</li><li>Energia de evento, dá vontade de comprar</li></ul>
+        <h4>Atenção</h4>
+        <ul class="minus"><li>Depende de um vídeo bonito e leve. Sem ele, o topo perde força.</li><li>Texto sobre vídeo exige cuidado para continuar legível</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="dir">
+    <div class="dir-head"><span class="tag">Direção C</span><h2>Noite de Estrelas</h2></div>
+    <p class="lead">Fundo chocolate com rosa e creme, a estrelinha do logo espalhada como brilho e uma contagem regressiva. Mais cara de culto à noite e de evento premium, e conversa com as camisas pretas da equipe.</p>
+    <div class="mock">
+      <div class="bar"><i></i><i></i><i></i><span>ame27.com.br</span></div>
+      <div class="c">
+        <svg class="sp" style="width:14px;height:14px;top:22%;left:46%"><use href="#star"/></svg>
+        <svg class="sp" style="width:9px;height:9px;top:60%;left:6%"><use href="#star"/></svg>
+        <svg class="sp" style="width:18px;height:18px;top:12%;right:8%"><use href="#star"/></svg>
+        <svg class="sp" style="width:10px;height:10px;bottom:10%;right:30%"><use href="#star"/></svg>
+        <svg class="sp" style="width:7px;height:7px;top:44%;left:38%"><use href="#star"/></svg>
+        <div class="nav">
+          <span class="logo">ame<svg style="fill:var(--beach)"><use href="#star"/></svg></span>
+          <div class="links"><span>Propósito</span><span>Programação</span><span>Camisas</span><span>Ingressos</span></div>
+          <span class="btn btn-p">Inscrever-se</span>
+        </div>
+        <div class="c-grid">
+          <div class="c-copy">
+            <span class="logo">ame<svg><use href="#star"/></svg></span>
+            <p class="c-sub">Quebrada nas mãos do oleiro, refeita conforme a vontade dele.</p>
+            <div class="c-count"><b id="dias">108</b><span>dias para<br>15 de março</span></div>
+            <div class="btns"><span class="btn btn-p">Inscrever-se</span><span class="btn btn-o"><span class="play"></span>Ver trailer</span></div>
+          </div>
+          <div class="c-vid"><span class="vid-label"><span class="play"></span>trecho do vídeo de anúncio</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="below">
+      <div class="tix tix-c">
+        <h4>Ingresso</h4>
+        <div class="opt"><strong>Só ingresso</strong><em>Entrada no evento</em><span class="price">R$ —</span></div>
+        <div class="opt sel"><strong>Ingresso + camisa</strong><em>Retirada no credenciamento</em><span class="price">R$ —</span>
+          <div class="sizes"><span>P</span><span class="on">M</span><span>G</span><span>GG</span><span>Tabela de medidas</span></div></div>
+      </div>
+      <div class="notes">
+        <h4>Combina com</h4>
+        <ul><li>Vídeo e fotos ganham destaque no escuro</li><li>Clima de adoração e de noite especial</li><li>A contagem regressiva cria urgência para comprar</li></ul>
+        <h4>Atenção</h4>
+        <ul class="minus"><li>A camisa rosa e as fotos claras contrastam menos no fundo escuro</li><li>Texto longo cansa mais em fundo escuro</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="rec">
+    <span class="eyebrow" style="color:var(--pink)">Minha sugestão</span>
+    <h2>A como base, com a faixa de palestrantes da B</h2>
+    <p>O site precisa vender, mas também precisa ser lido: propósito, programação, camisa, tamanhos e regras. A direção A é a mais fácil de ler, é a que mais parece com a camisa e se diferencia do Instagram, então o site vira a "casa" do evento. A energia da B entra em dois lugares: a faixa vinho das confirmadas e a seção de palestrantes usando os cards que vocês já fazem.</p>
+    <ol>
+      <li>Qual direção chega mais perto do que você imagina?</li>
+      <li>O vinho entra como cor de apoio?</li>
+      <li>Vocês têm a fonte original do logo e da arte do vaso em alta resolução?</li>
+    </ol>
+  </section>
+
+</div>
+
+<script>
+  (function () {
+    var el = document.getElementById("dias");
+    var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    var dias = Math.round((new Date(2027, 2, 15) - hoje) / 86400000);
+    if (el && dias > 0) el.textContent = dias;
+  })();
+</script>

@@ -1,0 +1,530 @@
+<title>AME 27 Rodada 4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: coluna única pensada para o celular. Primeiro a versão montada do site, depois as 5 formas de personalizar as camisas. */
+:root {
+  --choc: #48281C; --choc-d: #2A1710; --pink: #F3C9D5; --beach: #F5F1E6;
+  --bg: #F7F3EA; --fg: #2B1A13; --muted: #7A665D; --line: #E4D9CA; --surface: #FFFDF8;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --verse: "Cormorant Garamond", Garamond, Georgia, serif;
+  --sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #17110E; --fg: #F1E8E0; --muted: #B5A398; --line: #352822; --surface: #211915; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #17110E; --fg: #F1E8E0; --muted: #B5A398; --line: #352822; --surface: #211915; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px; }
+.wrap { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+button, input { font: inherit; }
+.eyebrow { font: 700 11px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.intro { display: flex; flex-direction: column; gap: 14px; max-width: 720px; }
+.intro h1 { font: 500 clamp(30px, 5.4vw, 50px)/1.05 var(--display); letter-spacing: -.015em; }
+.intro p { color: var(--muted); max-width: 62ch; }
+.ok { display: flex; flex-wrap: wrap; gap: 8px; }
+.ok span { font: 600 12px/1 var(--sans); padding: 8px 12px 8px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.ok span::before { content: "✓"; margin-right: 6px; color: #3E8E5A; font-weight: 800; }
+.sec { display: flex; flex-direction: column; gap: 16px; }
+.sec-h { display: flex; flex-direction: column; gap: 8px; }
+.sec-h h2 { font: 500 clamp(26px, 3.8vw, 36px)/1.08 var(--display); }
+.sec-h p { color: var(--muted); max-width: 64ch; }
+
+/* ===== versão montada ===== */
+.mock { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 60px -40px rgba(40, 20, 12, .55); background: var(--surface); }
+.bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.bar span { margin-left: 8px; font: 600 11px/1 var(--sans); color: var(--muted); }
+.bar em { margin-left: auto; font: 500 11px/1 var(--sans); font-style: normal; color: var(--muted); }
+.screen { position: relative; height: 640px; overflow-y: auto; overscroll-behavior: contain; container-type: inline-size; background: var(--beach); color: var(--choc); scrollbar-width: thin; }
+.pad { padding-inline: clamp(18px, 6cqw, 60px); }
+.hero { position: relative; height: 640px; overflow: hidden; color: var(--beach); }
+.logo { font-family: var(--display); font-weight: 500; letter-spacing: -.025em; line-height: .78; position: relative; display: inline-block; }
+.logo .st { position: absolute; width: .2em; height: .2em; top: .02em; right: -.15em; fill: currentColor; }
+.vid { position: absolute; inset: 0; overflow: hidden; background: #3A231B; }
+.vid .k { position: absolute; inset: -12%; animation: kb 20s ease-in-out infinite alternate; }
+.vid .k i { position: absolute; border-radius: 50%; }
+.vid .k i:nth-child(1) { width: 58%; height: 72%; left: 6%; top: 16%; background: #B98572; filter: blur(42px); animation: d1 12s ease-in-out infinite alternate; }
+.vid .k i:nth-child(2) { width: 46%; height: 56%; right: 4%; top: 4%; background: #E7B7C3; opacity: .85; filter: blur(46px); animation: d2 14s ease-in-out infinite alternate; }
+.vid .k i:nth-child(3) { width: 64%; height: 42%; left: 26%; bottom: -6%; background: #1E110C; filter: blur(40px); animation: d3 10s ease-in-out infinite alternate; }
+.vid .k i:nth-child(4) { width: 16%; height: 24%; left: 42%; top: 28%; background: #F6DCCB; opacity: .75; filter: blur(22px); animation: d2 9s ease-in-out infinite alternate-reverse; }
+.vid .k i:nth-child(5) { width: 30%; height: 50%; left: -4%; top: -6%; background: #6E4234; filter: blur(50px); animation: d1 16s ease-in-out infinite alternate-reverse; }
+.vid::after { content: ""; position: absolute; inset: 0; opacity: .38; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+@keyframes kb { from { transform: scale(1); } to { transform: scale(1.12) translate(-2%, 1%); } }
+@keyframes d1 { to { transform: translate(14%, -8%) scale(1.1); } }
+@keyframes d2 { to { transform: translate(-16%, 10%) scale(.9); } }
+@keyframes d3 { to { transform: translate(-10%, -6%) scale(1.15); } }
+.shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25, 12, 8, .18), rgba(25, 12, 8, 0) 35%, rgba(25, 12, 8, .5)); }
+.center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; padding-bottom: 40px; }
+.center .logo { font-size: clamp(112px, 28cqw, 250px); }
+.center .logo .l { display: inline-block; }
+.center small { font: 600 12px/1 var(--sans); letter-spacing: .42em; text-transform: uppercase; }
+.mock.in .center .logo .l { animation: rise 1.2s var(--ease) both; }
+.mock.in .center .logo .l:nth-child(2) { animation-delay: .12s; }
+.mock.in .center .logo .l:nth-child(3) { animation-delay: .24s; }
+.mock.in .center .logo .st { animation: pop 1s .75s var(--ease) both; }
+.mock.in .center small { animation: rise 1s .5s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(30px); filter: blur(12px); } }
+@keyframes pop { from { opacity: 0; transform: scale(0) rotate(-90deg); } }
+
+.glass { background: rgba(245, 241, 230, .16); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .34); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 12px 32px -14px rgba(0, 0, 0, .45); }
+.sheen { position: relative; overflow: hidden; }
+.sheen::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .38) 50%, transparent 62%); background-size: 260% 100%; animation: sheen 6s ease-in-out infinite; }
+@keyframes sheen { 0% { background-position: 160% 0; } 55%, 100% { background-position: -60% 0; } }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 700 13px/1 var(--sans); padding: 13px 18px; border-radius: 999px; border: 0; white-space: nowrap; cursor: pointer; }
+.play { width: 0; height: 0; border-left: 8px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.dock { position: sticky; bottom: 18px; z-index: 5; width: max-content; max-width: calc(100% - 24px); margin: 0 auto 18px; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; color: var(--beach); transition: background .5s, color .5s, border-color .5s; }
+.dock .date { font: 600 12px/1 var(--sans); padding: 0 10px; font-variant-numeric: tabular-nums; }
+.dock .b1 { background: var(--beach); color: var(--choc); transition: background .5s, color .5s; }
+.dock .b2 { background: rgba(255, 255, 255, .14); color: inherit; }
+.dock.light { background: rgba(255, 255, 255, .45); border-color: rgba(255, 255, 255, .8); color: var(--choc); box-shadow: inset 0 1px 0 #fff, 0 14px 30px -16px rgba(72, 40, 28, .5); }
+.dock.light .b1 { background: var(--choc); color: var(--beach); }
+.dock.light .b2 { background: rgba(72, 40, 28, .06); }
+@container (max-width: 440px) { .dock .date { display: none; } }
+
+.say { padding-block: 80px 20px; }
+.say p { font: 800 clamp(28px, 6.6cqw, 60px)/1.04 var(--sans); letter-spacing: -.035em; max-width: 16ch; }
+.say .w { color: rgba(72, 40, 28, .14); transition: color .35s var(--ease); }
+.say .w.on { color: var(--choc); }
+
+.texts { display: grid; gap: 8px; }
+.tx { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; transition: border-color .3s, box-shadow .3s; }
+.tx b { font: 800 11px/1.9 var(--sans); letter-spacing: .1em; color: var(--muted); }
+.tx span { font: 700 15px/1.4 var(--sans); letter-spacing: -.01em; }
+.sr { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.sr:checked + .tx { border-color: var(--fg); box-shadow: 0 0 0 1px var(--fg); }
+.sr:focus-visible + .tx { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+/* palestrantes: coverflow */
+.spk { padding-block: 70px 30px; display: flex; flex-direction: column; gap: 22px; }
+.spk-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 20px; }
+.spk-h h3 { font: 500 clamp(30px, 6cqw, 48px)/1 var(--display); letter-spacing: -.015em; }
+.spk-h small { font: 700 11px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; opacity: .6; }
+.face { position: relative; width: 100%; height: 100%; overflow: hidden; background: #3A231B; }
+.face img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.face.empty { display: grid; place-items: center; background: linear-gradient(160deg, #8E5F4E, #48281C 70%); color: var(--pink); }
+.face.empty b { font: 500 clamp(44px, 9cqw, 72px)/1 var(--display); }
+.cf { position: relative; height: clamp(300px, 64cqw, 420px); perspective: 1100px; touch-action: pan-y; cursor: grab; }
+.cf-card { position: absolute; left: 50%; top: 0; width: clamp(180px, 34cqw, 270px); aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden;
+  transform: translateX(-50%) translateX(calc(var(--d) * 64%)) translateZ(calc(var(--ad) * -150px)) rotateY(calc(var(--d) * -30deg));
+  transition: transform .75s var(--ease), opacity .5s, filter .5s; box-shadow: 0 30px 50px -28px rgba(42, 23, 16, .6); }
+.ctl { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.arrows { display: flex; gap: 8px; }
+.arr { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; border: 1px solid rgba(255, 255, 255, .8); background: rgba(255, 255, 255, .45); box-shadow: inset 0 1px 0 #fff, 0 10px 24px -14px rgba(72, 40, 28, .5); font: 700 18px/1 var(--sans); color: var(--choc); }
+.dots { display: flex; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0; background: rgba(72, 40, 28, .22); cursor: pointer; transition: width .4s var(--ease), background .4s; }
+.dot.on { width: 26px; background: var(--choc); }
+.info { display: flex; flex-direction: column; gap: 4px; min-height: 74px; }
+.info b { font: 500 clamp(26px, 5cqw, 36px)/1.05 var(--display); }
+.info em { font: italic 400 19px/1.2 var(--verse); }
+.info time { font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .6; font-variant-numeric: tabular-nums; }
+.swap { animation: swapIn .5s var(--ease); }
+@keyframes swapIn { from { opacity: 0; transform: translateY(8px); } }
+
+/* ===== ingresso: base comum ===== */
+.variants { display: flex; flex-direction: column; gap: 56px; }
+.var-h { display: flex; flex-direction: column; gap: 6px; }
+.var-h .n { align-self: flex-start; font: 700 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 7px 11px; border-radius: 999px; background: var(--fg); color: var(--bg); }
+.var-h h3 { font: 500 clamp(24px, 3.4vw, 32px)/1.1 var(--display); }
+.var-h p { color: var(--muted); max-width: 62ch; }
+.verdict { font-size: 14px; color: var(--muted); max-width: 66ch; }
+.verdict b { color: var(--fg); }
+
+.tk { max-width: 600px; width: 100%; margin: 0 auto; border-radius: 28px; color: var(--beach); padding: clamp(20px, 5vw, 34px); display: flex; flex-direction: column; gap: 22px;
+  background: radial-gradient(120% 60% at 10% 0%, #5B3326 0%, #341D15 50%, var(--choc-d) 100%); box-shadow: 0 0 0 1px rgba(243, 201, 213, .16), 0 40px 80px -40px rgba(42, 23, 16, .7); }
+.tk h4 { margin: 0; font: 500 clamp(28px, 6vw, 34px)/1.05 var(--display); }
+.blk { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.lg { font: 700 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(245, 241, 230, .6); display: flex; align-items: center; }
+.step { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 8px; border-radius: 50%; background: rgba(243, 201, 213, .16); color: var(--pink); font-size: 10px; letter-spacing: 0; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .opts { grid-template-columns: 1fr; } }
+.opt { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(243, 201, 213, .22); cursor: pointer; transition: border-color .3s, box-shadow .3s, background .3s; }
+.opt strong { font: 700 14px/1.25 var(--sans); }
+.opt em { font: 500 12px/1.3 var(--sans); font-style: normal; color: rgba(245, 241, 230, .65); }
+.opt .price { font: 600 13px/1 var(--sans); color: var(--pink); margin-top: 6px; }
+.sr:checked + .opt { border-color: var(--pink); background: rgba(243, 201, 213, .06); box-shadow: 0 0 0 1px var(--pink), 0 0 30px -10px rgba(243, 201, 213, .7); }
+.tk .sr:focus-visible + label { outline: 2px solid var(--pink); outline-offset: 3px; }
+.reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .7s var(--ease); }
+.tk[data-tipo="camisa"] .reveal { grid-template-rows: 1fr; }
+.reveal > div { overflow: hidden; min-height: 0; }
+.reveal-in { display: flex; flex-direction: column; gap: 24px; padding-top: 4px; }
+.stage-wrap { position: relative; border-radius: 22px; background: radial-gradient(90% 80% at 50% 40%, rgba(243, 201, 213, .14), rgba(243, 201, 213, 0) 70%); border: 1px solid rgba(243, 201, 213, .12); padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.stage-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(245, 241, 230, .7); }
+.stage-top b { color: var(--pink); }
+.stage { position: relative; width: min(100%, 340px); margin: 0 auto; aspect-ratio: 1.02; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s var(--ease); touch-action: pan-y; }
+.glow { position: absolute; inset: 10%; border-radius: 50%; filter: blur(36px); background: radial-gradient(circle, rgba(243, 201, 213, .7), rgba(243, 201, 213, 0) 70%); transition: background .6s; }
+.tk[data-cor="marrom"] .glow { background: radial-gradient(circle, rgba(245, 225, 205, .5), rgba(245, 225, 205, 0) 70%); }
+.shirt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: translateY(14px) scale(.95) rotateY(-14deg); filter: drop-shadow(0 26px 26px rgba(0, 0, 0, .35)); transition: opacity .5s var(--ease), transform .8s var(--ease); }
+.tk[data-cor="rosa"][data-vista="frente"] .s-rf, .tk[data-cor="rosa"][data-vista="costas"] .s-rc,
+.tk[data-cor="marrom"][data-vista="frente"] .s-mf, .tk[data-cor="marrom"][data-vista="costas"] .s-mc { opacity: 1; transform: none; }
+.seg { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(245, 241, 230, .08); border: 1px solid rgba(243, 201, 213, .18); align-self: center; }
+.seg button { padding: 8px 16px; border-radius: 999px; border: 0; background: transparent; cursor: pointer; font: 700 12px/1 var(--sans); color: rgba(245, 241, 230, .7); transition: background .3s, color .3s; }
+.seg button[aria-pressed="true"] { background: var(--pink); color: var(--choc); }
+.qty { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.stepper { display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid rgba(243, 201, 213, .28); }
+.stepper button { width: 46px; height: 46px; border: 0; border-radius: 50%; background: transparent; color: var(--beach); font: 600 22px/1 var(--sans); cursor: pointer; }
+.stepper button:disabled { opacity: .3; cursor: default; }
+.stepper output { min-width: 34px; text-align: center; font: 800 18px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.qty small { font: 500 12px/1.4 var(--sans); color: rgba(245, 241, 230, .6); }
+.colors { display: flex; gap: 10px; flex-wrap: wrap; }
+.sw { display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; border: 1px solid rgba(243, 201, 213, .22); background: transparent; color: var(--beach); cursor: pointer; font: 700 13px/1 var(--sans); transition: border-color .3s, box-shadow .3s; }
+.sw i, .dotc { width: 28px; height: 28px; border-radius: 50%; display: inline-block; flex: none; }
+.c-rosa { background: #F2C5D2; } .c-marrom { background: #4E2A1E; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+.sw[aria-pressed="true"] { border-color: var(--pink); box-shadow: 0 0 0 1px var(--pink); }
+.sizes { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.size { min-width: 44px; height: 40px; padding: 0 8px; display: grid; place-items: center; border-radius: 12px; border: 1px solid rgba(243, 201, 213, .22); background: transparent; color: var(--beach); cursor: pointer; font: 700 13px/1 var(--sans); transition: background .25s, color .25s; }
+.size[aria-pressed="true"] { background: var(--pink); color: var(--choc); border-color: var(--pink); }
+.sizes.sm .size { min-width: 36px; height: 34px; font-size: 12px; border-radius: 10px; }
+.measure { font: 600 12px/1 var(--sans); color: var(--pink); text-decoration: underline; text-underline-offset: 3px; }
+.tk button:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 18px; border-top: 1px solid rgba(243, 201, 213, .14); }
+.sum p { font: 500 13px/1.45 var(--sans); color: rgba(245, 241, 230, .7); min-width: 0; }
+.sum p b { display: block; color: var(--beach); font: 700 15px/1.4 var(--sans); }
+.cta { display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer; font: 700 14px/1 var(--sans); padding: 16px 22px; border-radius: 999px; background: var(--pink); color: var(--choc); box-shadow: 0 10px 30px -10px rgba(243, 201, 213, .8); }
+.mini { width: 40px; height: 40px; object-fit: contain; flex: none; }
+
+/* A: abas */
+.tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 9px 9px; border-radius: 999px; border: 1px solid rgba(243, 201, 213, .22); background: transparent; color: rgba(245, 241, 230, .75); cursor: pointer; font: 700 12px/1 var(--sans); white-space: nowrap; }
+.tab .dotc { width: 16px; height: 16px; }
+.tab[aria-selected="true"] { background: rgba(243, 201, 213, .12); border-color: var(--pink); color: var(--beach); }
+.panel { display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 18px; background: rgba(245, 241, 230, .05); border: 1px solid rgba(243, 201, 213, .12); }
+/* B: lista */
+.rows { display: flex; flex-direction: column; gap: 8px; }
+.row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; align-items: center; padding: 10px 12px; border-radius: 16px; border: 1px solid rgba(243, 201, 213, .14); transition: border-color .3s, background .3s; }
+.row.act { border-color: var(--pink); background: rgba(243, 201, 213, .06); }
+.row-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.row-h b { font: 700 13px/1.2 var(--sans); }
+.row-c { display: flex; gap: 6px; }
+.row-c button { width: 28px; height: 28px; border-radius: 50%; border: 0; cursor: pointer; padding: 0; }
+.row-c button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--choc-d), 0 0 0 4px var(--pink); }
+.row .sizes { grid-column: 2; }
+/* C: deslizar */
+.navs { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.navs .arrows button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(243, 201, 213, .28); background: transparent; color: var(--beach); font: 700 16px/1 var(--sans); cursor: pointer; }
+.navs .arrows button:disabled { opacity: .3; cursor: default; }
+.pips { display: flex; gap: 6px; }
+.pip { width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0; background: rgba(245, 241, 230, .25); cursor: pointer; transition: width .4s var(--ease), background .4s; }
+.pip[aria-current="true"] { width: 24px; background: var(--pink); }
+/* D: grade */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 420px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gcard { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px 12px; border-radius: 16px; border: 1px solid rgba(243, 201, 213, .14); background: transparent; color: var(--beach); cursor: pointer; transition: border-color .3s, background .3s; }
+.gcard .mini { width: 64px; height: 64px; }
+.gcard b { font: 700 12px/1.2 var(--sans); }
+.gcard small { font: 600 11px/1.2 var(--sans); color: rgba(245, 241, 230, .6); }
+.gcard[aria-pressed="true"] { border-color: var(--pink); background: rgba(243, 201, 213, .07); }
+.link { align-self: flex-start; border: 0; background: transparent; color: var(--pink); font: 700 12px/1 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 0; }
+/* E: passo a passo */
+.wz-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.wz-h b { font: 500 24px/1.1 var(--display); }
+.wz-h small { font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(245, 241, 230, .6); }
+.wz-bar { height: 3px; border-radius: 3px; background: rgba(245, 241, 230, .12); overflow: hidden; }
+.wz-bar i { display: block; height: 100%; background: var(--pink); transition: width .5s var(--ease); }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font: 600 12px/1 var(--sans); color: rgba(245, 241, 230, .7); }
+.field input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(243, 201, 213, .25); background: rgba(245, 241, 230, .06); color: var(--beach); font: 600 14px/1.2 var(--sans); }
+.field input:focus { outline: 2px solid var(--pink); outline-offset: 1px; }
+.wz-nav { display: flex; justify-content: space-between; gap: 8px; }
+.ghost { border: 1px solid rgba(243, 201, 213, .28); background: transparent; color: var(--beach); padding: 12px 16px; border-radius: 999px; font: 700 13px/1 var(--sans); cursor: pointer; }
+.ghost:disabled { opacity: .3; cursor: default; }
+.solid { border: 0; background: var(--beach); color: var(--choc); padding: 12px 18px; border-radius: 999px; font: 700 13px/1 var(--sans); cursor: pointer; }
+.chipsum { display: flex; flex-wrap: wrap; gap: 6px; }
+.chipsum button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px 6px 6px; border-radius: 999px; border: 1px solid rgba(243, 201, 213, .2); background: transparent; color: var(--beach); font: 600 11px/1 var(--sans); cursor: pointer; }
+.chipsum button[aria-current="true"] { border-color: var(--pink); }
+.chipsum .dotc { width: 14px; height: 14px; }
+
+.next { border-radius: 20px; background: var(--surface); border: 1px solid var(--line); padding: clamp(20px, 4vw, 36px); display: flex; flex-direction: column; gap: 14px; }
+.next h2 { font: 500 clamp(24px, 3.4vw, 32px)/1.1 var(--display); }
+.next ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 70ch; }
+.next p { color: var(--muted); max-width: 66ch; }
+
+.mock:not(.run) *, .mock:not(.run) *::before, .mock:not(.run) *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 0C12.9 8 16 11.1 24 12C16 12.9 12.9 16 12 24C11.1 16 8 12.9 0 12C8 11.1 11.1 8 12 0Z"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+
+  <header class="intro">
+    <span class="eyebrow">AME 27 · rodada 4</span>
+    <h1>O site começa a tomar forma</h1>
+    <p>Juntei numa tela só tudo o que você aprovou. Embaixo dela estão as 5 opções de texto para a frase que acende e os 5 jeitos de escolher a quantidade de camisas e personalizar cada uma.</p>
+    <div class="ok"><span>Topo da direção 1, sem vidro em cima</span><span>Texto que acende ao rolar</span><span>Palestrantes em 3D</span><span>Camisa entre os passos</span></div>
+  </header>
+
+  <!-- VERSÃO MONTADA -->
+  <section class="sec" aria-labelledby="m-h">
+    <div class="sec-h">
+      <span class="eyebrow">Versão montada</span>
+      <h2 id="m-h">Topo, frase e palestrantes juntos</h2>
+      <p>O logo surge letra por letra e a estrela aparece por último. A barra de baixo acompanha a rolagem e fica clara quando sai do vídeo, então o botão de inscrição está sempre à mão. Role dentro da tela.</p>
+    </div>
+    <div class="mock" data-mock id="main">
+      <div class="bar"><i></i><i></i><i></i><span>ame27.com.br</span><em>role ↓</em></div>
+      <div class="screen" id="scr">
+        <section class="hero" id="hero">
+          <div class="vid"><div class="k"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="shade"></div>
+          <div class="center"><span class="logo"><span class="l">a</span><span class="l">m</span><span class="l">e</span><svg class="st"><use href="#star"/></svg></span><small>A mais excelente</small></div>
+        </section>
+        <section class="say pad"><p id="sayText" data-reveal></p></section>
+        <section class="spk pad" id="cover"></section>
+        <div class="dock glass sheen" id="dock"><span class="date">15.03.2027 · 13h30</span><span class="btn b1">Inscrever-se</span><span class="btn b2"><span class="play"></span>Trailer</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t-h">
+    <div class="sec-h">
+      <span class="eyebrow">5 opções de texto</span>
+      <h2 id="t-h">Qual frase acende na tela?</h2>
+      <p>Toque numa opção e ela entra na tela acima. Depois role a tela para ver a frase acendendo.</p>
+    </div>
+    <div class="texts" id="texts"></div>
+  </section>
+
+  <!-- INGRESSOS -->
+  <section class="sec" aria-labelledby="i-h">
+    <div class="sec-h">
+      <span class="eyebrow">5 jeitos de personalizar</span>
+      <h2 id="i-h">Quantidade e uma camisa de cada vez</h2>
+      <p>Em todas, a quantidade fica logo abaixo da camisa. Depois cada camisa ganha a própria cor e o próprio tamanho, e a prévia mostra a camisa que está sendo editada. Comecei com 2 camisas para já dar para testar.</p>
+    </div>
+    <div class="variants" id="variants"></div>
+  </section>
+
+  <section class="next">
+    <span class="eyebrow">Para a rodada 5</span>
+    <h2>Me diga o que ficou</h2>
+    <ol>
+      <li>Qual das 5 frases você prefere? Pode ser uma mistura ou um texto seu.</li>
+      <li>Qual jeito de personalizar as camisas ficou melhor no celular?</li>
+      <li>A quantidade é de <b>camisas</b> para a mesma pessoa, ou de <b>ingressos com camisa</b>, para comprar para amigas? Isso muda o preço e o resumo do pedido.</li>
+      <li>Qual a próxima parte do site que vamos desenhar: propósito, informações e local, ou perguntas frequentes?</li>
+    </ol>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // ===== textos
+  var TEXTS = [
+    "Nas mãos do oleiro, nada se perde. O que quebrou vira um vaso novo.",
+    "Você não precisa chegar inteira. Venha como está e saia refeita.",
+    "Quebrada, mas não descartada. Em março, Ele refaz.",
+    "A mais excelente não é a mais perfeita. É a que se deixa moldar.",
+    "Uma tarde para lembrar que o oleiro ainda está trabalhando em você."
+  ];
+  var say = document.getElementById("sayText"), scr = document.getElementById("scr");
+  function setText(t) { say.innerHTML = t.split(/\s+/).map(function (w) { return '<span class="w">' + w + "</span>"; }).join(" "); revealUpd(); }
+  var tbox = document.getElementById("texts");
+  TEXTS.forEach(function (t, i) {
+    tbox.insertAdjacentHTML("beforeend", '<input class="sr" type="radio" name="texto" id="tx' + i + '" value="' + i + '"' + (i === 0 ? " checked" : "") + '><label class="tx" for="tx' + i + '"><b>' + (i + 1) + "</b><span>" + t + "</span></label>");
+  });
+  tbox.addEventListener("change", function (e) { setText(TEXTS[+e.target.value]); });
+
+  // ===== revelação + barra
+  var dock = document.getElementById("dock"), hero = document.getElementById("hero");
+  function revealUpd() {
+    var H = scr.clientHeight, top0 = scr.getBoundingClientRect().top;
+    var ws = say.querySelectorAll(".w"), t = say.getBoundingClientRect().top - top0;
+    var p = reduce ? 1 : Math.max(0, Math.min(1, (H * 0.92 - t) / (say.offsetHeight + H * 0.35)));
+    var k = Math.round(p * ws.length * 1.08);
+    for (var i = 0; i < ws.length; i++) ws[i].classList.toggle("on", i < k);
+    dock.classList.toggle("light", scr.scrollTop > hero.offsetHeight - H + 40);
+  }
+  var q = false; scr.addEventListener("scroll", function () { if (!q) { q = true; requestAnimationFrame(function () { q = false; revealUpd(); }); } }, { passive: true });
+  setText(TEXTS[0]);
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("run", e.isIntersecting); if (e.isIntersecting) e.target.classList.add("in"); }); }, { threshold: 0.1 });
+    $$("[data-mock]").forEach(function (m) { io.observe(m); });
+  } else { $$("[data-mock]").forEach(function (m) { m.classList.add("run", "in"); }); }
+
+  // ===== palestrantes (coverflow)
+  var SPK = [
+    { n: "Joana Lopo", t: "Mulheres que voam", h: "13h45", img: "img/joana.webp" },
+    { n: "Mabel Souza", t: "Mentes empreendedoras", h: "14h15", img: "img/mabel.webp" },
+    { n: "Carli Guardiani", t: "Recomeçar e comunicar", h: "14h45", img: "" },
+    { n: "Jailana Reis", t: "Quebrando tabus", h: "15h15", img: "img/jailana.webp" },
+    { n: "Itila Graciela", t: "Tema a confirmar", h: "17h00", img: "" },
+    { n: "Monica Rodrigues", t: "A confirmar", h: "a definir", img: "img/monica.webp" }
+  ];
+  function face(s) {
+    return s.img ? '<div class="face"><img src="' + s.img + '" alt="' + s.n + '" loading="lazy" width="640" height="800"></div>'
+      : '<div class="face empty"><b>' + s.n.split(" ").map(function (p) { return p[0]; }).slice(0, 2).join("") + "</b></div>";
+  }
+  (function cover(root) {
+    var dots = ""; for (var i = 0; i < SPK.length; i++) dots += '<button class="dot" type="button" aria-label="Palestrante ' + (i + 1) + '"></button>';
+    root.innerHTML = '<div class="spk-h"><h3>Palestrantes</h3><small>Arraste ou use as setas</small></div><div class="cf"></div><div class="ctl"><div class="info"></div><div class="arrows"><button class="arr" type="button" aria-label="Anterior">←</button><button class="arr" type="button" aria-label="Próxima">→</button></div></div><div class="dots">' + dots + "</div>";
+    var cf = root.querySelector(".cf"), info = root.querySelector(".info"), dl = $$(".dot", root), cur = 0;
+    SPK.forEach(function (s, i) { var c = document.createElement("div"); c.className = "cf-card"; c.innerHTML = face(s); c.addEventListener("click", function () { go(i); }); cf.appendChild(c); });
+    var cards = $$(".cf-card", cf);
+    function go(i) {
+      cur = (i + SPK.length) % SPK.length;
+      cards.forEach(function (c, k) {
+        var d = k - cur; if (d > SPK.length / 2) d -= SPK.length; if (d < -SPK.length / 2) d += SPK.length;
+        var ad = Math.abs(d); c.style.setProperty("--d", d); c.style.setProperty("--ad", ad);
+        c.style.zIndex = 10 - ad; c.style.opacity = ad > 2 ? 0 : 1; c.style.filter = "brightness(" + (1 - ad * 0.18) + ")";
+      });
+      dl.forEach(function (d, k) { d.classList.toggle("on", k === cur); });
+      var s = SPK[cur]; info.innerHTML = "<b>" + s.n + "</b><em>" + s.t + "</em><time>" + s.h + "</time>"; info.classList.remove("swap"); void info.offsetWidth; info.classList.add("swap");
+    }
+    var b = $$(".arr", root); b[0].onclick = function () { go(cur - 1); }; b[1].onclick = function () { go(cur + 1); };
+    dl.forEach(function (d, k) { d.onclick = function () { go(k); }; });
+    var x0 = null, dx = 0;
+    cf.addEventListener("pointerdown", function (e) { x0 = e.clientX; dx = 0; });
+    cf.addEventListener("pointermove", function (e) { if (x0 !== null) dx = e.clientX - x0; });
+    function end() { if (x0 === null) return; if (dx < -40) go(cur + 1); else if (dx > 40) go(cur - 1); x0 = null; }
+    cf.addEventListener("pointerup", end); cf.addEventListener("pointercancel", end); cf.addEventListener("pointerleave", end);
+    go(0);
+  })(document.getElementById("cover"));
+
+  // ===== ingressos: 5 variações
+  var SIZES = ["P", "M", "G", "GG", "XG"], COR = { rosa: "Rosa", marrom: "Marrom" };
+  var VARS = [
+    { id: "abas", n: "Opção 1", t: "Abas", d: "Cada camisa vira uma aba com a cor e o tamanho dentro. A aba mostra a cor escolhida, então dá para conferir tudo de relance.", v: "Organizado e familiar. Com muitas camisas, as abas correm para o lado." },
+    { id: "lista", n: "Opção 2", t: "Lista", d: "Todas as camisas aparecem uma embaixo da outra, cada uma com a miniatura, a cor e o tamanho na mesma linha. Tocar numa linha mostra ela na prévia.", v: "Tudo visível sem trocar de tela. Com 5 ou mais camisas, fica comprido." },
+    { id: "deslizar", n: "Opção 3", t: "Deslizar", d: "A própria prévia vira um carrossel: arraste a camisa para o lado (ou use as setas) para ir para a próxima e escolha a cor e o tamanho dela.", v: "Combina com o carrossel das palestrantes. A pessoa não vê o resumo de todas ao mesmo tempo." },
+    { id: "grade", n: "Opção 4", t: "Grade", d: "Uma grade de miniaturas, uma por camisa, com a cor e o tamanho escritos embaixo. Toque numa para editar, e o botão \"Repetir em todas\" copia a escolha para as outras.", v: "O mais rápido para grupos, principalmente com o botão de repetir." },
+    { id: "passos", n: "Opção 5", t: "Passo a passo", d: "Uma camisa por vez, com barra de progresso e \"Próxima camisa\". Tem também um campo opcional \"Para quem é?\", que ajuda na retirada.", v: "O mais guiado e o melhor para quem compra para amigas. Leva mais toques." }
+  ];
+
+  function ticket(root, V) {
+    var S = { tipo: "camisa", vista: "frente", act: 0, shirts: [{ cor: "rosa", tam: "M", nome: "" }, { cor: "marrom", tam: "G", nome: "" }] };
+    var p = V.id;
+    root.innerHTML =
+      '<form class="tk" novalidate><h4>Garanta seu lugar</h4>' +
+      '<div class="blk"><span class="lg"><span class="step">1</span>Como você vem</span><div class="opts">' +
+      '<input class="sr" type="radio" name="tipo-' + p + '" id="' + p + '-so" value="so"><label class="opt" for="' + p + '-so"><strong>Só ingresso</strong><em>Entrada no evento</em><span class="price">R$ —</span></label>' +
+      '<input class="sr" type="radio" name="tipo-' + p + '" id="' + p + '-cm" value="camisa" checked><label class="opt" for="' + p + '-cm"><strong>Ingresso + camisa</strong><em>Retirada no credenciamento</em><span class="price">R$ —</span></label>' +
+      '</div></div>' +
+      '<div class="reveal"><div><div class="reveal-in">' +
+      '<div class="stage-wrap"><div class="stage-top"><span>Prévia</span><b class="who"></b></div><div class="stage"><div class="glow"></div>' +
+      '<img class="shirt s-rf" src="img/camisa-rosa.webp" alt="Camisa rosa, frente" width="720" height="703"><img class="shirt s-rc" src="img/camisa-rosa-costas.webp" alt="Camisa rosa, costas" width="720" height="703">' +
+      '<img class="shirt s-mf" src="img/camisa-marrom.webp" alt="Camisa marrom, frente" width="720" height="703"><img class="shirt s-mc" src="img/camisa-marrom-costas.webp" alt="Camisa marrom, costas" width="720" height="703">' +
+      '</div><div class="seg"><button type="button" data-act="vista" data-v="frente">Frente</button><button type="button" data-act="vista" data-v="costas">Costas</button></div></div>' +
+      '<div class="blk"><span class="lg"><span class="step">2</span>Quantidade</span><div class="qty"><div class="stepper"><button type="button" data-act="menos" aria-label="Diminuir">−</button><output class="q" aria-live="polite"></output><button type="button" data-act="mais" aria-label="Aumentar">+</button></div><small>até 10 camisas por pedido</small></div></div>' +
+      '<div class="blk"><span class="lg"><span class="step">3</span>Personalize cada camisa</span><div class="pers"></div></div>' +
+      '</div></div></div>' +
+      '<div class="sum"><p>Seu pedido<b class="sumt"></b><span class="sumd"></span></p><button class="cta" type="submit">Continuar para pagamento</button></div></form>';
+    var tk = root.querySelector(".tk"), pers = root.querySelector(".pers");
+
+    function sw(i, extra) { var s = S.shirts[i]; return '<div class="colors">' + ["rosa", "marrom"].map(function (c) { return '<button type="button" class="sw" data-act="cor" data-i="' + i + '" data-v="' + c + '" aria-pressed="' + (s.cor === c) + '"><i class="c-' + c + '"></i>' + COR[c] + "</button>"; }).join("") + "</div>"; }
+    function sz(i, sm) { var s = S.shirts[i]; return '<div class="sizes' + (sm ? " sm" : "") + '">' + SIZES.map(function (t) { return '<button type="button" class="size" data-act="tam" data-i="' + i + '" data-v="' + t + '" aria-pressed="' + (s.tam === t) + '">' + t + "</button>"; }).join("") + (sm ? "" : '<span class="measure">Tabela de medidas</span>') + "</div>"; }
+    function label(i) { return "Camisa " + (i + 1); }
+    function desc(i) { var s = S.shirts[i]; return COR[s.cor] + " · " + s.tam; }
+
+    var R = {
+      abas: function () {
+        var h = '<div class="tabs" role="tablist">' + S.shirts.map(function (s, i) { return '<button type="button" class="tab" role="tab" data-act="act" data-i="' + i + '" aria-selected="' + (i === S.act) + '"><span class="dotc c-' + s.cor + '"></span>' + label(i) + " · " + s.tam + "</button>"; }).join("") + "</div>";
+        return h + '<div class="panel">' + sw(S.act) + sz(S.act) + "</div>";
+      },
+      lista: function () {
+        return '<div class="rows">' + S.shirts.map(function (s, i) {
+          return '<div class="row' + (i === S.act ? " act" : "") + '" data-act="act" data-i="' + i + '"><img class="mini" src="img/mini-' + s.cor + '.webp" alt="" width="160" height="156"><div class="row-h"><b>' + label(i) + '</b><div class="row-c">' +
+            ["rosa", "marrom"].map(function (c) { return '<button type="button" class="c-' + c + '" data-act="cor" data-i="' + i + '" data-v="' + c + '" aria-label="' + COR[c] + '" aria-pressed="' + (s.cor === c) + '"></button>'; }).join("") + "</div></div>" + sz(i, true) + "</div>";
+        }).join("") + "</div>";
+      },
+      deslizar: function () {
+        var n = S.shirts.length;
+        return '<div class="navs"><div class="pips">' + S.shirts.map(function (s, i) { return '<button type="button" class="pip" data-act="act" data-i="' + i + '" aria-label="' + label(i) + '" aria-current="' + (i === S.act) + '"></button>'; }).join("") + '</div><div class="arrows" style="display:flex;gap:6px"><button type="button" data-act="prev" aria-label="Camisa anterior"' + (S.act === 0 ? " disabled" : "") + '>←</button><button type="button" data-act="next" aria-label="Próxima camisa"' + (S.act === n - 1 ? " disabled" : "") + ">→</button></div></div>" + '<div class="panel">' + sw(S.act) + sz(S.act) + "</div>";
+      },
+      grade: function () {
+        return '<div class="grid">' + S.shirts.map(function (s, i) { return '<button type="button" class="gcard" data-act="act" data-i="' + i + '" aria-pressed="' + (i === S.act) + '"><img class="mini" src="img/mini-' + s.cor + '.webp" alt="" width="160" height="156"><b>' + label(i) + "</b><small>" + desc(i) + "</small></button>"; }).join("") + "</div>" +
+          '<div class="panel"><span class="lg" style="letter-spacing:.1em">Editando a ' + label(S.act).toLowerCase() + "</span>" + sw(S.act) + sz(S.act) + (S.shirts.length > 1 ? '<button type="button" class="link" data-act="todas">Repetir ' + desc(S.act).toLowerCase() + " em todas</button>" : "") + "</div>";
+      },
+      passos: function () {
+        var n = S.shirts.length, i = S.act, s = S.shirts[i];
+        return '<div class="panel"><div class="wz-h"><b>' + label(i) + '</b><small>' + (i + 1) + " de " + n + '</small></div><div class="wz-bar"><i style="width:' + ((i + 1) / n * 100) + '%"></i></div>' +
+          sw(i) + sz(i) + '<div class="field"><label for="' + p + '-nome">Para quem é? (opcional)</label><input id="' + p + '-nome" type="text" data-nome="' + i + '" placeholder="Ex.: Ana" value="' + (s.nome || "").replace(/"/g, "&quot;") + '"></div>' +
+          '<div class="wz-nav"><button type="button" class="ghost" data-act="prev"' + (i === 0 ? " disabled" : "") + '>Anterior</button>' + (i < n - 1 ? '<button type="button" class="solid" data-act="next">Próxima camisa</button>' : '<span class="lg" style="color:var(--pink)">Todas prontas ✓</span>') + "</div></div>" +
+          '<div class="chipsum">' + S.shirts.map(function (x, k) { return '<button type="button" data-act="act" data-i="' + k + '" aria-current="' + (k === i) + '"><span class="dotc c-' + x.cor + '"></span>' + (x.nome ? x.nome : label(k)) + " · " + x.tam + "</button>"; }).join("") + "</div>";
+      }
+    };
+
+    function render() {
+      var s = S.shirts[S.act];
+      tk.setAttribute("data-tipo", S.tipo); tk.setAttribute("data-cor", s.cor); tk.setAttribute("data-vista", S.vista);
+      root.querySelector(".who").textContent = label(S.act) + (s.nome ? " · " + s.nome : "") + " · " + desc(S.act);
+      $$(".seg button", root).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === S.vista); });
+      var n = S.shirts.length;
+      root.querySelector(".q").textContent = n;
+      root.querySelector('[data-act="menos"]').disabled = n <= 1;
+      root.querySelector('[data-act="mais"]').disabled = n >= 10;
+      pers.innerHTML = R[p]();
+      var st = root.querySelector(".sumt"), sd = root.querySelector(".sumd");
+      if (S.tipo === "so") { st.textContent = "Só ingresso"; sd.textContent = ""; }
+      else {
+        st.textContent = "Ingresso + " + n + (n === 1 ? " camisa" : " camisas");
+        var g = {}; S.shirts.forEach(function (x) { var k = COR[x.cor] + " " + x.tam; g[k] = (g[k] || 0) + 1; });
+        sd.textContent = Object.keys(g).map(function (k) { return g[k] + "× " + k; }).join(" · ");
+      }
+    }
+    root.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-act]"); if (!t || !root.contains(t)) return;
+      var a = t.getAttribute("data-act"), i = +t.getAttribute("data-i"), v = t.getAttribute("data-v"), n = S.shirts.length;
+      if (a === "vista") S.vista = v;
+      else if (a === "mais" && n < 10) { var last = S.shirts[n - 1]; S.shirts.push({ cor: last.cor, tam: last.tam, nome: "" }); S.act = n; }
+      else if (a === "menos" && n > 1) { S.shirts.pop(); S.act = Math.min(S.act, n - 2); }
+      else if (a === "act") { if (e.target.closest(".row-c, .sizes") && t.classList.contains("row")) return; S.act = i; }
+      else if (a === "cor") { S.shirts[i].cor = v; S.act = i; }
+      else if (a === "tam") { S.shirts[i].tam = v; S.act = i; }
+      else if (a === "prev") S.act = Math.max(0, S.act - 1);
+      else if (a === "next") S.act = Math.min(n - 1, S.act + 1);
+      else if (a === "todas") { var c = S.shirts[S.act]; S.shirts.forEach(function (x) { x.cor = c.cor; x.tam = c.tam; }); }
+      else return;
+      render();
+    });
+    root.addEventListener("input", function (e) {
+      var k = e.target.getAttribute("data-nome"); if (k === null) return;
+      S.shirts[+k].nome = e.target.value; var s = S.shirts[S.act];
+      root.querySelector(".who").textContent = label(S.act) + (s.nome ? " · " + s.nome : "") + " · " + desc(S.act);
+      var chips = $$(".chipsum button", root); if (chips[+k]) chips[+k].lastChild.textContent = (s.nome ? s.nome : label(+k)) + " · " + s.tam;
+    });
+    root.addEventListener("change", function (e) { if (e.target.name === "tipo-" + p) { S.tipo = e.target.value; render(); } });
+    tk.addEventListener("submit", function (e) { e.preventDefault(); });
+    // arrastar a prévia (opção deslizar) + inclinação
+    var stage = root.querySelector(".stage"), sw0 = root.querySelector(".stage-wrap"), x0 = null, dx = 0;
+    if (p === "deslizar") {
+      stage.addEventListener("pointerdown", function (e) { x0 = e.clientX; dx = 0; });
+      stage.addEventListener("pointermove", function (e) { if (x0 !== null) dx = e.clientX - x0; });
+      var end = function () { if (x0 === null) return; if (dx < -40 && S.act < S.shirts.length - 1) { S.act++; render(); } else if (dx > 40 && S.act > 0) { S.act--; render(); } x0 = null; };
+      stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end); stage.addEventListener("pointerleave", end);
+    }
+    sw0.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || reduce) return;
+      var r = sw0.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      stage.style.setProperty("--rx", ((0.5 - y) * 10).toFixed(2) + "deg"); stage.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(2) + "deg");
+    });
+    sw0.addEventListener("pointerleave", function () { stage.style.setProperty("--rx", "0deg"); stage.style.setProperty("--ry", "0deg"); });
+    render();
+  }
+
+  var vbox = document.getElementById("variants");
+  VARS.forEach(function (V) {
+    var sec = document.createElement("div"); sec.className = "sec";
+    sec.innerHTML = '<div class="var-h"><span class="n">' + V.n + "</span><h3>" + V.t + "</h3><p>" + V.d + '</p></div><div class="tkroot"></div><p class="verdict"><b>Na prática:</b> ' + V.v + "</p>";
+    vbox.appendChild(sec);
+    ticket(sec.querySelector(".tkroot"), V);
+  });
+})();
+</script>

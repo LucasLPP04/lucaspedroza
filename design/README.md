@@ -1,0 +1,58 @@
+# AME 27 · Design do site
+
+Rodadas de direção visual do site oficial do AME 27 (A mais excelente, 2ª edição).
+Cada pasta `rodada-N/` tem o `index.html` daquela rodada. Abra direto no navegador.
+
+As fotos das palestrantes **não** estão aqui, porque o repositório é público. Os
+arquivos esperados são `img/joana.webp`, `img/mabel.webp`, `img/jailana.webp` e
+`img/monica.webp` (retratos 4:5, 640×800), nas rodadas 3 e 4. As fotos originais
+ficam no Drive, na pasta "AME 2027". Sem elas, os carrosséis mostram um espaço vazio
+no lugar da foto.
+
+## Como trabalhamos
+
+- Toda rodada traz **5 opções**. O Lucas diz o que gostou e a próxima rodada parte disso.
+- Tudo é pensado primeiro para a tela do celular.
+- Paleta oficial: Bitter Chocolate `#48281C`, Oh So Pink `#F3C9D5`, White Beach `#F5F1E6`.
+  O vinho `#5E1B2E` dos cards ainda não foi aprovado como cor de apoio.
+- Fontes de trabalho: Bodoni Moda (logo e títulos), Cormorant Garamond itálico
+  (versículos) e Manrope (texto e interface). Falta confirmar a fonte original do logo.
+- Estilo buscado: minimalismo futurista, interfaces animadas, clima de Apple com moda
+  editorial, fundo creme.
+
+## Já aprovado
+
+- **Topo:** vídeo de anúncio em tela cheia atrás, o logo surgindo e as opções numa
+  barra de vidro embaixo (direção 1 da rodada 3, **sem** o vidro em cima).
+- **Frase que acende ao rolar**, palavra por palavra (o texto ainda vai mudar, veja a rodada 4).
+- **Palestrantes:** carrossel 3D (coverflow) da direção 1 da rodada 3.
+- **Ingresso:** card escuro com brilho rosa. A camisa aparece só depois de escolher
+  "Ingresso + camisa", entre esse passo e a cor. Camisa rosa ou marrom, com frente e costas.
+
+## Pendente (rodada 4)
+
+1. Escolher uma das 5 frases, ou mandar um texto próprio.
+2. Escolher o jeito de personalizar cada camisa: abas, lista, deslizar, grade ou passo a passo.
+3. Definir se a quantidade é de camisas para a mesma pessoa ou de ingressos com camisa.
+4. Confirmar se a Monica Rodrigues é palestrante.
+5. Escolher a próxima seção a desenhar: propósito, informações e local, ou perguntas frequentes.
+
+## Rodadas
+
+| Rodada | O que testou | Página publicada |
+| --- | --- | --- |
+| 1 | 3 direções iniciais (O Vaso, Rosa Inteiro, Noite de Estrelas) | https://claude.ai/artifact/VfDAZCMzSorWiBXAn9fY6p |
+| 2 | 5 direções minimalistas animadas e o seletor de cor da camisa | https://claude.ai/artifact/2AVowx3YQYY1v46ueeYpT9 |
+| 3 | 5 variações do Vidro com 5 carrosséis de palestrantes | https://claude.ai/artifact/VKowdPsxeoo2eC3pvRSqsu |
+| 4 | Versão montada, 5 frases e 5 jeitos de personalizar as camisas | https://claude.ai/artifact/QvPwUvyJZKDR4DXVkzv7du |
+
+As páginas publicadas são privadas da conta do Lucas no Claude.
+
+## Produção do site (combinado)
+
+- Site estático de uma página, publicado na Vercel ou Netlify a partir deste repositório.
+- Venda de ingressos numa plataforma pronta (Sympla, Even3 ou Mercado Pago). O site não processa pagamento.
+- Garantir: celular primeiro, vídeo leve com imagem de capa, prévia bonita no WhatsApp,
+  tabela de medidas, prazo para pedir camisa, política de cancelamento, LGPD, domínio
+  próprio e um teste de compra completo antes de divulgar.
+- Ainda faltam: local, capacidade, preços e lotes, plataforma de venda, prazo da camisa e o vídeo de anúncio.
