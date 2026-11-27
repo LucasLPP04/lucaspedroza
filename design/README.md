@@ -32,13 +32,16 @@ no lugar da foto.
 - **Quantidade e personalização:** a quantidade fica logo abaixo da camisa, e cada camisa
   é personalizada no formato **grade** (opção 4 da rodada 4), com miniaturas e o botão
   "Repetir em todas".
+- **Ingressos e camisas com quantidades separadas:** primeiro quantos ingressos, depois
+  "Sem camisa" ou "Quero camisa", quantas camisas e a grade de personalização.
+- **Monica Rodrigues** é patrocinadora, não palestrante.
 - **Celular:** a página não pode correr para os lados, e os carrosséis seguem o dedo.
 
 ## Pendente
 
-1. Definir se a quantidade é de camisas para a mesma pessoa ou de ingressos com camisa.
-2. Confirmar se a Monica Rodrigues é palestrante.
-3. Escolher a próxima seção a desenhar: propósito, informações e local, ou perguntas frequentes.
+1. Escolher uma das 5 opções de Propósito (rodada 5): manifesto, vaso, conversa, linha do tempo ou blocos.
+2. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
+3. Escolher a próxima seção: informações e local, perguntas frequentes ou patrocinadoras.
 
 ## Rodadas
 
@@ -48,6 +51,7 @@ no lugar da foto.
 | 2 | 5 direções minimalistas animadas e o seletor de cor da camisa | https://claude.ai/artifact/2AVowx3YQYY1v46ueeYpT9 |
 | 3 | 5 variações do Vidro com 5 carrosséis de palestrantes | https://claude.ai/artifact/VKowdPsxeoo2eC3pvRSqsu |
 | 4 | Versão montada, 5 frases e 5 jeitos de personalizar as camisas | https://claude.ai/artifact/QvPwUvyJZKDR4DXVkzv7du |
+| 5 | Ingressos e camisas separados e 5 opções de Propósito | https://claude.ai/artifact/7MkwWkCzE6UKmPjNNf5w9Z |
 
 As páginas publicadas são privadas da conta do Lucas no Claude.
 

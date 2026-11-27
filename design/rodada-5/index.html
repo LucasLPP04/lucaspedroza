@@ -1,0 +1,533 @@
+<title>AME 27 Rodada 5</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: coluna única pensada para o celular. Primeiro o ajuste do ingresso, depois as 5 opções da seção Propósito, cada uma numa tela rolável. */
+:root {
+  --choc: #48281C; --choc-d: #2A1710; --pink: #F3C9D5; --beach: #F5F1E6;
+  --bg: #F7F3EA; --fg: #2B1A13; --muted: #7A665D; --line: #E4D9CA; --surface: #FFFDF8;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --verse: "Cormorant Garamond", Garamond, Georgia, serif;
+  --sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #17110E; --fg: #F1E8E0; --muted: #B5A398; --line: #352822; --surface: #211915; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #17110E; --fg: #F1E8E0; --muted: #B5A398; --line: #352822; --surface: #211915; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; overscroll-behavior-x: none; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px; }
+.wrap { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+button, input { font: inherit; }
+.eyebrow { font: 700 11px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.intro { display: flex; flex-direction: column; gap: 14px; max-width: 720px; }
+.intro h1 { font: 500 clamp(30px, 5.4vw, 50px)/1.05 var(--display); letter-spacing: -.015em; }
+.intro p { color: var(--muted); max-width: 62ch; }
+.ok { display: flex; flex-wrap: wrap; gap: 8px; }
+.ok span { font: 600 12px/1.3 var(--sans); padding: 8px 12px 8px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.ok span::before { content: "✓"; margin-right: 6px; color: #3E8E5A; font-weight: 800; }
+.sec { display: flex; flex-direction: column; gap: 16px; }
+.sec-h { display: flex; flex-direction: column; gap: 8px; }
+.sec-h h2 { font: 500 clamp(26px, 3.8vw, 36px)/1.08 var(--display); }
+.sec-h p { color: var(--muted); max-width: 64ch; }
+.var-h { display: flex; flex-direction: column; gap: 6px; }
+.var-h .n { align-self: flex-start; font: 700 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 7px 11px; border-radius: 999px; background: var(--fg); color: var(--bg); }
+.var-h h3 { font: 500 clamp(24px, 3.4vw, 32px)/1.1 var(--display); }
+.var-h p { color: var(--muted); max-width: 62ch; }
+.verdict { font-size: 14px; color: var(--muted); max-width: 66ch; }
+.verdict b { color: var(--fg); }
+.sr { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+
+/* ===== ingresso ===== */
+.tk { max-width: 600px; width: 100%; margin: 0 auto; border-radius: 28px; color: var(--beach); padding: clamp(20px, 5vw, 34px); display: flex; flex-direction: column; gap: 24px;
+  background: radial-gradient(120% 60% at 10% 0%, #5B3326 0%, #341D15 50%, var(--choc-d) 100%); box-shadow: 0 0 0 1px rgba(243, 201, 213, .16), 0 40px 80px -40px rgba(42, 23, 16, .7); }
+.tk h4 { font: 500 clamp(28px, 6vw, 34px)/1.05 var(--display); }
+.blk { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.lg { font: 700 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(245, 241, 230, .6); display: flex; align-items: center; }
+.step { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 8px; border-radius: 50%; background: rgba(243, 201, 213, .16); color: var(--pink); font-size: 10px; letter-spacing: 0; }
+.line { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(243, 201, 213, .16); }
+.line strong { display: block; font: 700 14px/1.25 var(--sans); }
+.line em { font: 500 12px/1.3 var(--sans); font-style: normal; color: rgba(245, 241, 230, .65); }
+.stepper { display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid rgba(243, 201, 213, .28); }
+.stepper button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--beach); font: 600 22px/1 var(--sans); cursor: pointer; }
+.stepper button:disabled { opacity: .3; cursor: default; }
+.stepper output { min-width: 30px; text-align: center; font: 800 18px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opt { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(243, 201, 213, .22); cursor: pointer; transition: border-color .3s, box-shadow .3s, background .3s; }
+.opt strong { font: 700 14px/1.25 var(--sans); }
+.opt em { font: 500 12px/1.3 var(--sans); font-style: normal; color: rgba(245, 241, 230, .65); }
+.sr:checked + .opt { border-color: var(--pink); background: rgba(243, 201, 213, .06); box-shadow: 0 0 0 1px var(--pink), 0 0 30px -10px rgba(243, 201, 213, .7); }
+.tk .sr:focus-visible + label, .tk button:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .7s var(--ease); }
+.tk[data-camisa="sim"] .reveal { grid-template-rows: 1fr; }
+.reveal > div { overflow: hidden; min-height: 0; }
+.reveal-in { display: flex; flex-direction: column; gap: 22px; padding-top: 4px; }
+.stage-wrap { border-radius: 22px; background: radial-gradient(90% 80% at 50% 40%, rgba(243, 201, 213, .14), rgba(243, 201, 213, 0) 70%); border: 1px solid rgba(243, 201, 213, .12); padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.stage-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(245, 241, 230, .7); }
+.stage-top b { color: var(--pink); }
+.stage { position: relative; width: min(100%, 320px); margin: 0 auto; aspect-ratio: 1.02; }
+.glow { position: absolute; inset: 10%; border-radius: 50%; filter: blur(36px); background: radial-gradient(circle, rgba(243, 201, 213, .7), rgba(243, 201, 213, 0) 70%); transition: background .6s; }
+.tk[data-cor="marrom"] .glow { background: radial-gradient(circle, rgba(245, 225, 205, .5), rgba(245, 225, 205, 0) 70%); }
+.shirt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: translateY(14px) scale(.95) rotateY(-14deg); filter: drop-shadow(0 26px 26px rgba(0, 0, 0, .35)); transition: opacity .5s var(--ease), transform .8s var(--ease); }
+.tk[data-cor="rosa"][data-vista="frente"] .s-rf, .tk[data-cor="rosa"][data-vista="costas"] .s-rc,
+.tk[data-cor="marrom"][data-vista="frente"] .s-mf, .tk[data-cor="marrom"][data-vista="costas"] .s-mc { opacity: 1; transform: none; }
+.seg { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(245, 241, 230, .08); border: 1px solid rgba(243, 201, 213, .18); align-self: center; }
+.seg button { padding: 8px 16px; border-radius: 999px; border: 0; background: transparent; cursor: pointer; font: 700 12px/1 var(--sans); color: rgba(245, 241, 230, .7); }
+.seg button[aria-pressed="true"] { background: var(--pink); color: var(--choc); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 420px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gcard { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px 12px; border-radius: 16px; border: 1px solid rgba(243, 201, 213, .14); background: transparent; color: var(--beach); cursor: pointer; transition: border-color .3s, background .3s; }
+.gcard img { width: 64px; height: 64px; object-fit: contain; }
+.gcard b { font: 700 12px/1.2 var(--sans); }
+.gcard small { font: 600 11px/1.2 var(--sans); color: rgba(245, 241, 230, .6); }
+.gcard[aria-pressed="true"] { border-color: var(--pink); background: rgba(243, 201, 213, .07); }
+.panel { display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 18px; background: rgba(245, 241, 230, .05); border: 1px solid rgba(243, 201, 213, .12); }
+.colors { display: flex; gap: 10px; flex-wrap: wrap; }
+.sw { display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; border: 1px solid rgba(243, 201, 213, .22); background: transparent; color: var(--beach); cursor: pointer; font: 700 13px/1 var(--sans); }
+.sw i { width: 28px; height: 28px; border-radius: 50%; }
+.c-rosa { background: #F2C5D2; } .c-marrom { background: #4E2A1E; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+.sw[aria-pressed="true"] { border-color: var(--pink); box-shadow: 0 0 0 1px var(--pink); }
+.sizes { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.size { min-width: 44px; height: 40px; padding: 0 8px; border-radius: 12px; border: 1px solid rgba(243, 201, 213, .22); background: transparent; color: var(--beach); cursor: pointer; font: 700 13px/1 var(--sans); }
+.size[aria-pressed="true"] { background: var(--pink); color: var(--choc); border-color: var(--pink); }
+.measure { font: 600 12px/1 var(--sans); color: var(--pink); text-decoration: underline; text-underline-offset: 3px; }
+.link { align-self: flex-start; border: 0; background: transparent; color: var(--pink); font: 700 12px/1 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 0; }
+.sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 18px; border-top: 1px solid rgba(243, 201, 213, .14); }
+.sum p { font: 500 13px/1.45 var(--sans); color: rgba(245, 241, 230, .7); min-width: 0; }
+.sum p b { display: block; color: var(--beach); font: 700 15px/1.4 var(--sans); }
+.cta { border: 0; cursor: pointer; font: 700 14px/1 var(--sans); padding: 16px 22px; border-radius: 999px; background: var(--pink); color: var(--choc); box-shadow: 0 10px 30px -10px rgba(243, 201, 213, .8); }
+
+/* ===== telas ===== */
+.mock { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 60px -40px rgba(40, 20, 12, .55); background: var(--surface); }
+.bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.bar span { margin-left: 8px; font: 600 11px/1 var(--sans); color: var(--muted); }
+.bar em { margin-left: auto; font: 500 11px/1 var(--sans); font-style: normal; color: var(--muted); }
+.screen { position: relative; height: 620px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; container-type: inline-size; background: var(--beach); color: var(--choc); scrollbar-width: thin; }
+.pad { padding-inline: clamp(18px, 6cqw, 60px); }
+.ctx { padding-block: 22px; border-bottom: 1px solid rgba(72, 40, 28, .12); display: flex; flex-direction: column; gap: 6px; }
+.ctx small { font: 700 10px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; opacity: .5; }
+.ctx p { font: 800 18px/1.15 var(--sans); letter-spacing: -.02em; opacity: .5; }
+.kick { font: 700 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; opacity: .6; }
+.end { padding-block: 40px 70px; display: flex; flex-direction: column; gap: 12px; }
+.end .btn { align-self: flex-start; display: inline-flex; gap: 8px; align-items: center; background: var(--choc); color: var(--beach); font: 700 13px/1 var(--sans); padding: 14px 20px; border-radius: 999px; }
+.end p { font: 600 13px/1.4 var(--sans); opacity: .65; }
+
+/* P1 manifesto */
+.mf { position: relative; height: 2400px; }
+.mf-st { position: sticky; top: 0; height: 620px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.mf-lines { position: relative; min-height: 3.4em; font: 800 clamp(30px, 7cqw, 62px)/1.04 var(--sans); letter-spacing: -.04em; }
+.mf-lines span { position: absolute; left: 0; right: 0; top: 0; max-width: 15ch; opacity: 0; transform: translateY(30px); filter: blur(10px); transition: opacity .6s var(--ease), transform .8s var(--ease), filter .6s; }
+.mf-lines span.on { opacity: 1; transform: none; filter: none; }
+.mf-lines span.out { opacity: 0; transform: translateY(-30px); filter: blur(10px); }
+.mf-lines span.last { color: var(--choc); }
+.mf-lines span.last i { font-style: normal; background: linear-gradient(90deg, var(--choc), #B06A82); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mf-prog { display: flex; gap: 6px; }
+.mf-prog i { height: 3px; flex: 1; max-width: 48px; border-radius: 3px; background: rgba(72, 40, 28, .15); transition: background .4s; }
+.mf-prog i.on { background: var(--choc); }
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-block: 10px 0; }
+.pillars div { border-top: 1px solid rgba(72, 40, 28, .25); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.pillars b { font: 500 22px/1.1 var(--display); }
+.pillars small { font: 500 12px/1.4 var(--sans); opacity: .7; }
+@container (max-width: 480px) { .pillars { grid-template-columns: 1fr; } }
+
+/* P2 vaso */
+.vs { position: relative; height: 2000px; }
+.vs-st { position: sticky; top: 0; height: 620px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; }
+@container (max-width: 620px) { .vs-st { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; gap: 10px; } }
+.vase { width: min(100%, 300px); height: auto; margin: 0 auto; display: block; overflow: visible; }
+@container (max-width: 620px) { .vase { width: min(62%, 240px); } }
+.sh { transform-box: fill-box; transform-origin: center; transform: translate(calc(var(--tx) * (1 - var(--p, 0)) * 1px), calc(var(--ty) * (1 - var(--p, 0)) * 1px)) rotate(calc(var(--r) * (1 - var(--p, 0)) * 1deg)); }
+.crk { fill: none; stroke: #E79AB4; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(243, 201, 213, .9)); }
+.vs-txt { position: relative; min-height: 190px; }
+.vs-txt div { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .7s var(--ease); }
+.vs-txt div.on { opacity: 1; transform: none; }
+.vs-txt b { font: 500 clamp(32px, 6cqw, 52px)/1 var(--display); }
+.vs-txt p { font: 500 15px/1.5 var(--sans); max-width: 34ch; }
+.vs-txt em { font: italic 400 20px/1.25 var(--verse); max-width: 30ch; }
+
+/* P3 conversa */
+.chat { padding-block: 56px 20px; display: flex; flex-direction: column; gap: 18px; }
+.chat h3 { font: 500 clamp(30px, 6cqw, 46px)/1.02 var(--display); max-width: 14ch; }
+.thread { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 26px; background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .8); box-shadow: inset 0 1px 0 #fff, 0 30px 60px -40px rgba(72, 40, 28, .5); }
+.who { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(72, 40, 28, .1); }
+.who i { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), #D99BB0); display: grid; place-items: center; font: 700 13px/1 var(--sans); font-style: normal; color: var(--choc); }
+.who b { display: block; font: 700 14px/1.2 var(--sans); }
+.who small { font: 500 12px/1.2 var(--sans); opacity: .6; }
+.bub { position: relative; max-width: 86%; align-self: flex-start; padding: 11px 14px; border-radius: 20px 20px 20px 6px; background: #fff; font: 500 15px/1.45 var(--sans); box-shadow: 0 6px 16px -10px rgba(72, 40, 28, .4);
+  opacity: 0; transform: translateY(12px) scale(.96); transform-origin: left bottom; transition: opacity .4s var(--ease), transform .5s var(--ease); }
+.bub.me { align-self: flex-end; border-radius: 20px 20px 6px 20px; background: var(--choc); color: var(--beach); transform-origin: right bottom; }
+.bub.in { opacity: 1; transform: none; }
+.bub .msg { display: block; }
+.bub .typing { display: none; gap: 4px; padding: 4px 2px; }
+.bub.typing-on .typing { display: inline-flex; }
+.bub.typing-on .msg { display: none; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: rgba(72, 40, 28, .45); animation: tdot 1s ease-in-out infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes tdot { 50% { transform: translateY(-4px); opacity: .4; } }
+.consent { font: 500 12px/1.4 var(--sans); opacity: .6; }
+
+/* P4 linha do tempo */
+.tl { position: relative; height: 2200px; }
+.tl-st { position: sticky; top: 0; height: 620px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.tl-track { display: flex; gap: 16px; padding-inline: clamp(18px, 6cqw, 60px); will-change: transform; }
+.tl-card { flex: 0 0 min(78cqw, 420px); min-height: 360px; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.tl-card .yr { font: 500 clamp(70px, 18cqw, 120px)/.85 var(--display); letter-spacing: -.03em; }
+.tl-card h4 { font: 800 22px/1.15 var(--sans); letter-spacing: -.02em; }
+.tl-card p { font: 500 14px/1.5 var(--sans); opacity: .8; }
+.tl-card em { font: italic 400 21px/1.25 var(--verse); }
+.t1 { background: #EDE3D3; } .t2 { background: #fff; box-shadow: 0 20px 40px -30px rgba(72, 40, 28, .5); }
+.t3 { background: var(--choc); color: var(--beach); } .t4 { background: var(--pink); }
+.tl-bar { margin-inline: clamp(18px, 6cqw, 60px); height: 2px; background: rgba(72, 40, 28, .15); border-radius: 2px; }
+.tl-bar i { display: block; height: 100%; width: 0; background: var(--choc); border-radius: 2px; }
+
+/* P5 bento */
+.bento-wrap { padding-block: 56px 20px; display: flex; flex-direction: column; gap: 18px; }
+.bento-wrap h3 { font: 500 clamp(30px, 6cqw, 46px)/1.02 var(--display); max-width: 15ch; }
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@container (max-width: 620px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bx { position: relative; border-radius: 22px; padding: 18px; background: #fff; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-height: 150px;
+  box-shadow: 0 0 0 1px rgba(72, 40, 28, .08); opacity: 0; transform: translateY(18px) scale(.98); transition: opacity .6s var(--ease), transform .7s var(--ease); }
+.bx.in { opacity: 1; transform: none; }
+.bx::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: radial-gradient(220px circle at var(--mx, -999px) var(--my, -999px), rgba(176, 106, 130, .9), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+.bx small { font: 700 10px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; opacity: .6; }
+.bx .big { font: 500 clamp(44px, 10cqw, 64px)/.9 var(--display); }
+.bx.w2 { grid-column: span 2; }
+.bx.verse { background: var(--choc); color: var(--beach); }
+.bx.verse em { font: italic 400 clamp(20px, 3.6cqw, 26px)/1.25 var(--verse); }
+.bx.pink { background: var(--pink); }
+.bx p { font: 600 14px/1.4 var(--sans); }
+.faces { display: flex; }
+.faces span { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; border: 2px solid #fff; margin-left: -10px; background: linear-gradient(160deg, #8E5F4E, #48281C); color: var(--pink); display: grid; place-items: center; font: 500 15px/1 var(--display); }
+.faces span:first-child { margin-left: 0; }
+.faces img { width: 100%; height: 100%; object-fit: cover; }
+
+.next { border-radius: 20px; background: var(--surface); border: 1px solid var(--line); padding: clamp(20px, 4vw, 36px); display: flex; flex-direction: column; gap: 14px; }
+.next h2 { font: 500 clamp(24px, 3.4vw, 32px)/1.1 var(--display); }
+.next ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 70ch; }
+
+.mock:not(.run) *, .mock:not(.run) *::before, .mock:not(.run) *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .bx, .bub { opacity: 1; transform: none; } }
+</style>
+
+<div class="wrap">
+
+  <header class="intro">
+    <span class="eyebrow">AME 27 · rodada 5</span>
+    <h1>O Propósito, em cinco jeitos</h1>
+    <p>A seção que explica o que é o AME e por que vale a pena ir. Cada opção é uma tela que roda no celular: role dentro dela. Antes, o ajuste do ingresso com as quantidades separadas.</p>
+    <div class="ok"><span>Frase: "Você não precisa chegar inteira…"</span><span>Camisas em grade</span><span>Ingressos e camisas separados</span><span>Monica vai para patrocinadoras</span></div>
+  </header>
+
+  <!-- INGRESSO -->
+  <section class="sec" aria-labelledby="tk-h">
+    <div class="sec-h">
+      <span class="eyebrow">Ajuste pedido</span>
+      <h2 id="tk-h">Ingressos e camisas separados</h2>
+      <p>Primeiro a pessoa escolhe quantos ingressos quer. Depois decide se quer camisa e quantas, sem depender do número de ingressos. Cada camisa é personalizada na grade.</p>
+    </div>
+    <div id="tkroot"></div>
+  </section>
+
+  <!-- P1 -->
+  <section class="sec">
+    <div class="var-h"><span class="n">Opção 1</span><h3>Manifesto</h3><p>A tela para, e frases curtas vão aparecendo uma de cada vez, falando direto com quem lê, até chegar em "O AME é para você." Segue o mesmo estilo da frase que acende, que você aprovou.</p></div>
+    <div class="mock" data-mock>
+      <div class="bar"><i></i><i></i><i></i><span>ame27.com.br · propósito</span><em>role ↓</em></div>
+      <div class="screen">
+        <div class="ctx pad"><small>Logo acima: frase aprovada</small><p>Você não precisa chegar inteira. Venha como está e saia refeita.</p></div>
+        <section class="mf" data-mf>
+          <div class="mf-st pad">
+            <span class="kick">Propósito</span>
+            <div class="mf-lines">
+              <span>Para a mulher que se sente em pedaços.</span>
+              <span>Para a que acha que já passou do ponto.</span>
+              <span>Para a que só quer recomeçar.</span>
+              <span class="last">O AME é <i>para você.</i></span>
+            </div>
+            <div class="mf-prog"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </section>
+        <section class="end pad">
+          <div class="pillars"><div><b>Palavra</b><small>Jeremias 18:4 guia a tarde inteira.</small></div><div><b>Louvor</b><small>Jayana Moreira e Anielly e Banda.</small></div><div><b>Conversas reais</b><small>Recomeço, carreira, tabus e fé.</small></div></div>
+        </section>
+      </div>
+    </div>
+    <p class="verdict"><b>Na prática:</b> é o que mais emociona e o mais fácil de ler no celular. Depende de um texto muito bem escrito.</p>
+  </section>
+
+  <!-- P2 -->
+  <section class="sec">
+    <div class="var-h"><span class="n">Opção 2</span><h3>O vaso</h3><p>O vaso da camisa aparece quebrado em pedaços. Conforme a pessoa rola, os pedaços voltam para o lugar e as rachaduras acendem em rosa. O texto acompanha: quebrado, nas mãos do oleiro, refeito.</p></div>
+    <div class="mock" data-mock>
+      <div class="bar"><i></i><i></i><i></i><span>ame27.com.br · propósito</span><em>role ↓</em></div>
+      <div class="screen">
+        <div class="ctx pad"><small>Logo acima: frase aprovada</small><p>Você não precisa chegar inteira. Venha como está e saia refeita.</p></div>
+        <section class="vs" data-vase>
+          <div class="vs-st pad">
+            <svg class="vase" viewBox="0 0 120 150" aria-label="Vaso de barro se reconstruindo">
+              <defs>
+                <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A5A48"/><stop offset=".55" stop-color="#6A4334"/><stop offset="1" stop-color="#48281C"/></linearGradient>
+                <path id="vp" d="M44 22 Q60 17 76 22 L74 30 Q72 36 79 42 Q106 60 104 96 Q102 130 75 142 L45 142 Q18 130 16 96 Q14 60 41 42 Q48 36 46 30 Z"/>
+                <clipPath id="k1"><polygon points="0,0 120,0 120,30 0,30"/></clipPath>
+                <clipPath id="k2"><polygon points="0,30 60,30 56,58 65,72 58,90 40,100 10,97 0,97"/></clipPath>
+                <clipPath id="k3"><polygon points="0,97 10,97 40,100 58,90 67,108 62,150 0,150"/></clipPath>
+                <clipPath id="k4"><polygon points="60,30 120,30 120,77 110,77 82,80 65,72 56,58"/></clipPath>
+                <clipPath id="k5"><polygon points="65,72 82,80 110,77 120,77 120,150 62,150 67,108 58,90"/></clipPath>
+              </defs>
+              <g class="sh" style="--tx:-6;--ty:-34;--r:-18"><use href="#vp" clip-path="url(#k1)" fill="url(#clay)"/></g>
+              <g class="sh" style="--tx:-40;--ty:-12;--r:-24"><use href="#vp" clip-path="url(#k2)" fill="url(#clay)"/></g>
+              <g class="sh" style="--tx:-34;--ty:30;--r:16"><use href="#vp" clip-path="url(#k3)" fill="url(#clay)"/></g>
+              <g class="sh" style="--tx:42;--ty:-18;--r:22"><use href="#vp" clip-path="url(#k4)" fill="url(#clay)"/></g>
+              <g class="sh" style="--tx:36;--ty:34;--r:-14"><use href="#vp" clip-path="url(#k5)" fill="url(#clay)"/></g>
+              <path class="crk" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M60 30 L56 58 L65 72 L58 90 L67 108 L62 141 M65 72 L82 80 L103 77 M58 90 L40 100 L17 97"/>
+            </svg>
+            <div class="vs-txt">
+              <div><b>Quebrada.</b><p>Tem dias em que a gente se sente assim: em pedaços, sem saber por onde começar.</p></div>
+              <div><b>Nas mãos do oleiro.</b><p>Ele não joga fora o vaso que quebrou. Ele pega cada pedaço de volta.</p></div>
+              <div><b>Refeita.</b><em>"Ele o refaz em um novo vaso, conforme sua vontade." Jeremias 18:4</em></div>
+            </div>
+          </div>
+        </section>
+        <section class="end pad"><span class="btn">Quero participar</span><p>15 de março de 2027 · 13h30</p></section>
+      </div>
+    </div>
+    <p class="verdict"><b>Na prática:</b> transforma o tema do evento numa animação que a pessoa faz acontecer. É a mais marcante e a que mais conversa com a camisa.</p>
+  </section>
+
+  <!-- P3 -->
+  <section class="sec">
+    <div class="var-h"><span class="n">Opção 3</span><h3>Conversa</h3><p>O propósito contado por quem viveu a 1ª edição, no formato de uma conversa. As mensagens aparecem com o "digitando…" conforme a pessoa rola, como no WhatsApp. São trechos do depoimento real que está no Drive, sem o nome.</p></div>
+    <div class="mock" data-mock>
+      <div class="bar"><i></i><i></i><i></i><span>ame27.com.br · propósito</span><em>role ↓</em></div>
+      <div class="screen" data-chat>
+        <div class="ctx pad"><small>Logo acima: frase aprovada</small><p>Você não precisa chegar inteira. Venha como está e saia refeita.</p></div>
+        <section class="chat pad">
+          <span class="kick">O que ficou da 1ª edição</span>
+          <h3>Ela veio do jeito que estava.</h3>
+          <div class="thread">
+            <div class="who"><i>P</i><div><b>Participante da 1ª edição</b><small>mensagem enviada depois do AME</small></div></div>
+            <div class="bub"><span class="typing"><i></i><i></i><i></i></span><span class="msg">Naquele dia, eu tava necessitada de Cristo.</span></div>
+            <div class="bub"><span class="typing"><i></i><i></i><i></i></span><span class="msg">Eu senti cada angústia e tristeza sendo tirada do peito.</span></div>
+            <div class="bub"><span class="typing"><i></i><i></i><i></i></span><span class="msg">Depois do AME, eu vejo Deus em cada detalhe da minha vida hoje.</span></div>
+            <div class="bub"><span class="typing"><i></i><i></i><i></i></span><span class="msg">Já tô ansiosa pra essa 2ª edição. Por mim, podia ser amanhã.</span></div>
+            <div class="bub me"><span class="typing"><i></i><i></i><i></i></span><span class="msg">Te esperamos em 15 de março.</span></div>
+          </div>
+          <p class="consent">Depoimento real. Publicar só com a autorização dela.</p>
+        </section>
+        <section class="end pad"><span class="btn">Quero viver isso</span></section>
+      </div>
+    </div>
+    <p class="verdict"><b>Na prática:</b> é o que mais gera confiança, porque é a voz de quem foi. Precisa de autorização, e de preferência de mais de um depoimento.</p>
+  </section>
+
+  <!-- P4 -->
+  <section class="sec">
+    <div class="var-h"><span class="n">Opção 4</span><h3>De 2024 a 2027</h3><p>A história do AME correndo para o lado enquanto a pessoa rola para baixo, como nas páginas da Apple: a 1ª edição, o que ficou dela, a 2ª edição e, por último, um convite.</p></div>
+    <div class="mock" data-mock>
+      <div class="bar"><i></i><i></i><i></i><span>ame27.com.br · propósito</span><em>role ↓</em></div>
+      <div class="screen">
+        <div class="ctx pad"><small>Logo acima: frase aprovada</small><p>Você não precisa chegar inteira. Venha como está e saia refeita.</p></div>
+        <section class="tl" data-tl>
+          <div class="tl-st">
+            <span class="kick pad">A história do AME</span>
+            <div class="tl-track">
+              <article class="tl-card t1"><span class="yr">2024</span><div><h4>A primeira tarde.</h4><p>Mulheres reunidas para ouvir a Palavra, orar umas pelas outras e recomeçar.</p></div></article>
+              <article class="tl-card t2"><span class="kick">O que ficou</span><em>"Depois do AME, eu vejo Deus em cada detalhe da minha vida hoje."</em><p>Participante da 1ª edição</p></article>
+              <article class="tl-card t3"><span class="yr">2027</span><div><h4>A mais excelente, 2ª edição.</h4><p>15 de março, 13h30. Cinco palestrantes, louvor e Jeremias 18:4.</p></div></article>
+              <article class="tl-card t4"><span class="yr">Você</span><div><h4>A próxima história pode ser a sua.</h4><p>Garanta seu lugar enquanto há vagas.</p></div></article>
+            </div>
+            <div class="tl-bar"><i></i></div>
+          </div>
+        </section>
+        <section class="end pad"><span class="btn">Garantir meu lugar</span></section>
+      </div>
+    </div>
+    <p class="verdict"><b>Na prática:</b> mostra que o AME já tem história, o que passa confiança. Precisa de fotos da 1ª edição para ficar completo.</p>
+  </section>
+
+  <!-- P5 -->
+  <section class="sec">
+    <div class="var-h"><span class="n">Opção 5</span><h3>Blocos</h3><p>O propósito resumido numa grade de blocos, como a Apple faz: o versículo, a edição, as palestrantes, o horário e um depoimento. Os blocos entram um depois do outro e, no computador, a borda acende onde o mouse passa.</p></div>
+    <div class="mock" data-mock>
+      <div class="bar"><i></i><i></i><i></i><span>ame27.com.br · propósito</span><em>role ↓</em></div>
+      <div class="screen" data-bento>
+        <div class="ctx pad"><small>Logo acima: frase aprovada</small><p>Você não precisa chegar inteira. Venha como está e saia refeita.</p></div>
+        <section class="bento-wrap pad">
+          <span class="kick">Propósito</span>
+          <h3>Uma tarde inteira para ser refeita.</h3>
+          <div class="bento">
+            <div class="bx verse w2"><small>Jeremias 18:4</small><em>"Quando o vaso se quebra nas mãos do oleiro, ele o refaz em um novo vaso, conforme sua vontade."</em></div>
+            <div class="bx pink"><small>Edição</small><span class="big">2ª</span></div>
+            <div class="bx"><small>Data</small><span class="big">15.03</span></div>
+            <div class="bx w2"><small>Palestrantes</small><div class="faces"><span><img src="img/joana.webp" alt="Joana Lopo" width="640" height="800"></span><span><img src="img/mabel.webp" alt="Mabel Souza" width="640" height="800"></span><span>CG</span><span><img src="img/jailana.webp" alt="Jailana Reis" width="640" height="800"></span><span>IG</span></div><p>Joana, Mabel, Carli, Jailana e Itila.</p></div>
+            <div class="bx"><small>Horário</small><p>13h30 às 18h45</p></div>
+            <div class="bx"><small>Louvor</small><p>Jayana Moreira e Anielly e Banda</p></div>
+            <div class="bx w2"><small>Quem foi, conta</small><p>"Depois do AME, eu vejo Deus em cada detalhe da minha vida hoje."</p></div>
+          </div>
+        </section>
+        <section class="end pad"><span class="btn">Garantir meu lugar</span></section>
+      </div>
+    </div>
+    <p class="verdict"><b>Na prática:</b> a mais objetiva: em poucos segundos a pessoa entende tudo. É menos emocionante que as outras.</p>
+  </section>
+
+  <section class="next">
+    <span class="eyebrow">Para a rodada 6</span>
+    <h2>Me diga o que ficou</h2>
+    <ol>
+      <li>Qual Propósito você mais gostou? Pode juntar dois, tipo "o vaso com a conversa embaixo".</li>
+      <li>O ingresso com quantidades separadas ficou claro?</li>
+      <li>Dá para pedir à participante a autorização para usar o depoimento? E vocês têm fotos da 1ª edição?</li>
+      <li>Próxima parte: informações e local, perguntas frequentes ou patrocinadoras?</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+
+  // visibilidade
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("run", e.isIntersecting); }); }, { threshold: 0.05 });
+    $$("[data-mock]").forEach(function (m) { io.observe(m); });
+  } else { $$("[data-mock]").forEach(function (m) { m.classList.add("run"); }); }
+
+  function onScroll(sc, fn) { var q = false; sc.addEventListener("scroll", function () { if (!q) { q = true; requestAnimationFrame(function () { q = false; fn(); }); } }, { passive: true }); fn(); }
+  function prog(sc, sec) { var t = sec.getBoundingClientRect().top - sc.getBoundingClientRect().top; return clamp(-t / (sec.offsetHeight - sc.clientHeight)); }
+
+  // P1 manifesto
+  $$("[data-mf]").forEach(function (sec) {
+    var sc = sec.closest(".screen"), lines = $$(".mf-lines span", sec), bars = $$(".mf-prog i", sec);
+    onScroll(sc, function () {
+      var p = reduce ? 1 : prog(sc, sec), k = Math.min(lines.length - 1, Math.floor(p * lines.length * 0.999));
+      lines.forEach(function (l, i) { l.classList.toggle("on", i === k); l.classList.toggle("out", i < k); });
+      bars.forEach(function (b, i) { b.classList.toggle("on", i <= k); });
+    });
+  });
+
+  // P2 vaso
+  $$("[data-vase]").forEach(function (sec) {
+    var sc = sec.closest(".screen"), svg = sec.querySelector(".vase"), crk = sec.querySelector(".crk"), txt = $$(".vs-txt div", sec);
+    onScroll(sc, function () {
+      var p = reduce ? 1 : prog(sc, sec), a = clamp(p / 0.75);
+      var e = 1 - Math.pow(1 - a, 3);
+      svg.style.setProperty("--p", e.toFixed(3));
+      crk.style.strokeDashoffset = (1 - clamp((p - 0.7) / 0.25)).toFixed(3);
+      var k = p < 0.3 ? 0 : p < 0.7 ? 1 : 2;
+      txt.forEach(function (t, i) { t.classList.toggle("on", i === k); });
+    });
+  });
+
+  // P3 conversa
+  $$("[data-chat]").forEach(function (sc) {
+    var bubs = $$(".bub", sc), shown = 0, busy = false;
+    function step() {
+      if (busy || shown >= bubs.length) return;
+      var b = bubs[shown], t = b.getBoundingClientRect().top - sc.getBoundingClientRect().top;
+      if (t > sc.clientHeight * 0.9) return;
+      busy = true; shown++;
+      if (reduce) { b.classList.add("in"); busy = false; step(); return; }
+      b.classList.add("in", "typing-on");
+      setTimeout(function () { b.classList.remove("typing-on"); busy = false; setTimeout(step, 250); }, 900);
+    }
+    onScroll(sc, step);
+  });
+
+  // P4 linha do tempo
+  $$("[data-tl]").forEach(function (sec) {
+    var sc = sec.closest(".screen"), track = sec.querySelector(".tl-track"), bar = sec.querySelector(".tl-bar i");
+    onScroll(sc, function () {
+      var p = reduce ? 0 : prog(sc, sec), max = Math.max(0, track.scrollWidth - sc.clientWidth);
+      track.style.transform = "translateX(" + (-p * max).toFixed(1) + "px)";
+      bar.style.width = (p * 100).toFixed(1) + "%";
+    });
+  });
+
+  // P5 blocos
+  $$("[data-bento]").forEach(function (sc) {
+    var bx = $$(".bx", sc);
+    onScroll(sc, function () {
+      var H = sc.clientHeight, top0 = sc.getBoundingClientRect().top;
+      bx.forEach(function (b, i) { if (b.classList.contains("in")) return; if (b.getBoundingClientRect().top - top0 < H * 0.92) { b.style.transitionDelay = (i % 4) * 80 + "ms"; b.classList.add("in"); } });
+    });
+    bx.forEach(function (b) {
+      b.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; var r = b.getBoundingClientRect(); b.style.setProperty("--mx", (e.clientX - r.left) + "px"); b.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+      b.addEventListener("pointerleave", function () { b.style.setProperty("--mx", "-999px"); });
+    });
+  });
+
+  // ===== ingresso
+  var SIZES = ["P", "M", "G", "GG", "XG"], COR = { rosa: "Rosa", marrom: "Marrom" };
+  var S = { ing: 2, camisa: "sim", vista: "frente", act: 0, shirts: [{ cor: "rosa", tam: "M" }, { cor: "marrom", tam: "G" }, { cor: "rosa", tam: "G" }] };
+  var root = document.getElementById("tkroot");
+  root.innerHTML =
+    '<form class="tk" novalidate><h4>Garanta seu lugar</h4>' +
+    '<div class="blk"><span class="lg"><span class="step">1</span>Ingressos</span><div class="line"><div><strong>Ingresso AME 27</strong><em>R$ — cada</em></div><div class="stepper"><button type="button" data-act="ing-" aria-label="Menos ingressos">−</button><output id="qIng" aria-live="polite"></output><button type="button" data-act="ing+" aria-label="Mais ingressos">+</button></div></div></div>' +
+    '<div class="blk"><span class="lg"><span class="step">2</span>Camisa</span><div class="opts">' +
+    '<input class="sr" type="radio" name="camisa" id="cm-nao" value="nao"><label class="opt" for="cm-nao"><strong>Sem camisa</strong><em>Só os ingressos</em></label>' +
+    '<input class="sr" type="radio" name="camisa" id="cm-sim" value="sim" checked><label class="opt" for="cm-sim"><strong>Quero camisa</strong><em>R$ — cada</em></label>' +
+    '</div></div>' +
+    '<div class="reveal"><div><div class="reveal-in">' +
+    '<div class="stage-wrap"><div class="stage-top"><span>Prévia</span><b id="who"></b></div><div class="stage"><div class="glow"></div>' +
+    '<img class="shirt s-rf" src="img/camisa-rosa.webp" alt="Camisa rosa, frente" width="720" height="703"><img class="shirt s-rc" src="img/camisa-rosa-costas.webp" alt="Camisa rosa, costas" width="720" height="703">' +
+    '<img class="shirt s-mf" src="img/camisa-marrom.webp" alt="Camisa marrom, frente" width="720" height="703"><img class="shirt s-mc" src="img/camisa-marrom-costas.webp" alt="Camisa marrom, costas" width="720" height="703">' +
+    '</div><div class="seg"><button type="button" data-act="vista" data-v="frente">Frente</button><button type="button" data-act="vista" data-v="costas">Costas</button></div></div>' +
+    '<div class="blk"><span class="lg"><span class="step">3</span>Quantas camisas</span><div class="line"><div><strong>Camisas</strong><em>Não precisa ser o mesmo número de ingressos</em></div><div class="stepper"><button type="button" data-act="cam-" aria-label="Menos camisas">−</button><output id="qCam" aria-live="polite"></output><button type="button" data-act="cam+" aria-label="Mais camisas">+</button></div></div></div>' +
+    '<div class="blk"><span class="lg"><span class="step">4</span>Personalize cada camisa</span><div id="pers"></div></div>' +
+    '</div></div></div>' +
+    '<div class="sum"><p>Seu pedido<b id="sumT"></b><span id="sumD"></span></p><button class="cta" type="submit">Continuar para pagamento</button></div></form>';
+  var tk = root.querySelector(".tk"), pers = document.getElementById("pers");
+  function desc(i) { var s = S.shirts[i]; return COR[s.cor] + " · " + s.tam; }
+  function render() {
+    var s = S.shirts[S.act], n = S.shirts.length;
+    tk.setAttribute("data-camisa", S.camisa); tk.setAttribute("data-cor", s.cor); tk.setAttribute("data-vista", S.vista);
+    document.getElementById("who").textContent = "Camisa " + (S.act + 1) + " · " + desc(S.act);
+    document.getElementById("qIng").textContent = S.ing; document.getElementById("qCam").textContent = n;
+    tk.querySelector('[data-act="ing-"]').disabled = S.ing <= 1; tk.querySelector('[data-act="ing+"]').disabled = S.ing >= 10;
+    tk.querySelector('[data-act="cam-"]').disabled = n <= 1; tk.querySelector('[data-act="cam+"]').disabled = n >= 10;
+    $$(".seg button", tk).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === S.vista); });
+    pers.innerHTML = '<div class="grid">' + S.shirts.map(function (x, i) { return '<button type="button" class="gcard" data-act="act" data-i="' + i + '" aria-pressed="' + (i === S.act) + '"><img src="img/mini-' + x.cor + '.webp" alt="" width="160" height="156"><b>Camisa ' + (i + 1) + "</b><small>" + desc(i) + "</small></button>"; }).join("") + "</div>" +
+      '<div class="panel" style="margin-top:10px"><span class="lg" style="letter-spacing:.1em">Editando a camisa ' + (S.act + 1) + '</span><div class="colors">' +
+      ["rosa", "marrom"].map(function (c) { return '<button type="button" class="sw" data-act="cor" data-v="' + c + '" aria-pressed="' + (s.cor === c) + '"><i class="c-' + c + '"></i>' + COR[c] + "</button>"; }).join("") + '</div><div class="sizes">' +
+      SIZES.map(function (t) { return '<button type="button" class="size" data-act="tam" data-v="' + t + '" aria-pressed="' + (s.tam === t) + '">' + t + "</button>"; }).join("") + '<span class="measure">Tabela de medidas</span></div>' +
+      (n > 1 ? '<button type="button" class="link" data-act="todas">Repetir ' + desc(S.act).toLowerCase() + " em todas</button>" : "") + "</div>";
+    var t = S.ing + (S.ing === 1 ? " ingresso" : " ingressos");
+    if (S.camisa === "sim") {
+      t += " + " + n + (n === 1 ? " camisa" : " camisas");
+      var g = {}; S.shirts.forEach(function (x) { var k = COR[x.cor] + " " + x.tam; g[k] = (g[k] || 0) + 1; });
+      document.getElementById("sumD").textContent = Object.keys(g).map(function (k) { return g[k] + "× " + k; }).join(" · ");
+    } else document.getElementById("sumD").textContent = "";
+    document.getElementById("sumT").textContent = t;
+  }
+  tk.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]"); if (!b) return;
+    var a = b.getAttribute("data-act"), v = b.getAttribute("data-v"), n = S.shirts.length, s = S.shirts[S.act];
+    if (a === "ing-" && S.ing > 1) S.ing--;
+    else if (a === "ing+" && S.ing < 10) S.ing++;
+    else if (a === "cam+" && n < 10) { S.shirts.push({ cor: S.shirts[n - 1].cor, tam: S.shirts[n - 1].tam }); S.act = n; }
+    else if (a === "cam-" && n > 1) { S.shirts.pop(); S.act = Math.min(S.act, n - 2); }
+    else if (a === "vista") S.vista = v;
+    else if (a === "act") S.act = +b.getAttribute("data-i");
+    else if (a === "cor") s.cor = v;
+    else if (a === "tam") s.tam = v;
+    else if (a === "todas") S.shirts.forEach(function (x) { x.cor = s.cor; x.tam = s.tam; });
+    else return;
+    render();
+  });
+  tk.addEventListener("change", function (e) { if (e.target.name === "camisa") { S.camisa = e.target.value; render(); } });
+  tk.addEventListener("submit", function (e) { e.preventDefault(); });
+  render();
+})();
+</script>
