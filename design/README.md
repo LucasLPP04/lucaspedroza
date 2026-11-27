@@ -38,9 +38,15 @@ no lugar da foto.
 - **Alinhamento:** coluna de leitura centralizada, com o texto alinhado à esquerda e uma margem confortável.
 - **Local:** Teatro Tupinambá, dentro do Colégio Estadual de Tempo Integral de Vila de Abrantes,
   Av. Tiradentes, 960, Vila de Abrantes, Camaçari, BA, 42827-762 (confirmar com a organização).
-- **Rosa:** seções com fundo rosa (Manifesto, "O que você vai viver" e ingressos), e o fundo muda
-  de cor aos poucos conforme a rolagem, sem corte seco.
-- **Palestrantes:** fotos maiores, com sombra de card flutuando (efeito que o Lucas gosta).
+- **Rosa:** seções com fundo rosa (Manifesto, "O que você vai viver" e ingressos). Entre uma cor e
+  outra há uma faixa longa de degradê suave, que acompanha a rolagem nativa.
+- **Manifesto:** a barra de progresso fica na vertical, ao lado do texto, e vai se enchendo
+  continuamente conforme a pessoa desce.
+- **Onde e quando:** com uma foto real do Teatro Tupinambá de fundo (falta a foto).
+- **Camisa:** a prévia acompanha a rolagem (fica presa no topo) enquanto a pessoa escolhe, e
+  muda de tamanho conforme o tamanho escolhido (P menor, XG maior).
+- **Palestrantes:** só a foto principal fica grande; as laterais ficam pequenas, e a troca
+  cresce e diminui de forma contínua. Sombra "projetada" (como no Canva), deslocada para baixo e à direita.
 - **Combo:** escolher uma camisa de cada cor junta as duas na prévia, com estrelas e um selo.
 - **Pedido:** recibo com miniaturas, quantidades, aviso do combo e total.
 - **Monica Rodrigues** é patrocinadora, não palestrante.
