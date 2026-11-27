@@ -19,6 +19,7 @@
 :root[data-theme="dark"] { --bg: #17110E; --fg: #F1E8E0; --muted: #B5A398; --line: #352822; --surface: #211915; color-scheme: dark; }
 
 * { box-sizing: border-box; }
+html, body { overflow-x: clip; overscroll-behavior-x: none; }
 body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans);
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px; }
 .wrap { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px; }
@@ -43,7 +44,7 @@ button, input { font: inherit; }
 .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
 .bar span { margin-left: 8px; font: 600 11px/1 var(--sans); color: var(--muted); }
 .bar em { margin-left: auto; font: 500 11px/1 var(--sans); font-style: normal; color: var(--muted); }
-.screen { position: relative; height: 640px; overflow-y: auto; overscroll-behavior: contain; container-type: inline-size; background: var(--beach); color: var(--choc); scrollbar-width: thin; }
+.screen { position: relative; height: 640px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; container-type: inline-size; background: var(--beach); color: var(--choc); scrollbar-width: thin; }
 .pad { padding-inline: clamp(18px, 6cqw, 60px); }
 .hero { position: relative; height: 640px; overflow: hidden; color: var(--beach); }
 .logo { font-family: var(--display); font-weight: 500; letter-spacing: -.025em; line-height: .78; position: relative; display: inline-block; }
@@ -113,7 +114,9 @@ button, input { font: inherit; }
 .face img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 .face.empty { display: grid; place-items: center; background: linear-gradient(160deg, #8E5F4E, #48281C 70%); color: var(--pink); }
 .face.empty b { font: 500 clamp(44px, 9cqw, 72px)/1 var(--display); }
-.cf { position: relative; height: clamp(300px, 64cqw, 420px); perspective: 1100px; touch-action: pan-y; cursor: grab; }
+.cf { position: relative; height: clamp(300px, 64cqw, 420px); perspective: 1100px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.cf.dragging { cursor: grabbing; }
+.cf.dragging .cf-card { transition: none; }
 .cf-card { position: absolute; left: 50%; top: 0; width: clamp(180px, 34cqw, 270px); aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden;
   transform: translateX(-50%) translateX(calc(var(--d) * 64%)) translateZ(calc(var(--ad) * -150px)) rotateY(calc(var(--d) * -30deg));
   transition: transform .75s var(--ease), opacity .5s, filter .5s; box-shadow: 0 30px 50px -28px rgba(42, 23, 16, .6); }
@@ -377,24 +380,27 @@ button, input { font: inherit; }
     root.innerHTML = '<div class="spk-h"><h3>Palestrantes</h3><small>Arraste ou use as setas</small></div><div class="cf"></div><div class="ctl"><div class="info"></div><div class="arrows"><button class="arr" type="button" aria-label="Anterior">←</button><button class="arr" type="button" aria-label="Próxima">→</button></div></div><div class="dots">' + dots + "</div>";
     var cf = root.querySelector(".cf"), info = root.querySelector(".info"), dl = $$(".dot", root), cur = 0;
     SPK.forEach(function (s, i) { var c = document.createElement("div"); c.className = "cf-card"; c.innerHTML = face(s); c.addEventListener("click", function () { go(i); }); cf.appendChild(c); });
-    var cards = $$(".cf-card", cf);
-    function go(i) {
-      cur = (i + SPK.length) % SPK.length;
+    var cards = $$(".cf-card", cf), N = SPK.length;
+    function place(pos) {
       cards.forEach(function (c, k) {
-        var d = k - cur; if (d > SPK.length / 2) d -= SPK.length; if (d < -SPK.length / 2) d += SPK.length;
-        var ad = Math.abs(d); c.style.setProperty("--d", d); c.style.setProperty("--ad", ad);
-        c.style.zIndex = 10 - ad; c.style.opacity = ad > 2 ? 0 : 1; c.style.filter = "brightness(" + (1 - ad * 0.18) + ")";
+        var d = k - pos; d = ((d % N) + N) % N; if (d > N / 2) d -= N;
+        var ad = Math.abs(d); c.style.setProperty("--d", d.toFixed(3)); c.style.setProperty("--ad", ad.toFixed(3));
+        c.style.zIndex = Math.round(10 - ad * 2); c.style.opacity = ad > 2.2 ? 0 : 1; c.style.filter = "brightness(" + (1 - Math.min(ad, 2) * 0.18).toFixed(2) + ")";
       });
+    }
+    function go(i) {
+      cur = (i + N) % N;
+      place(cur);
       dl.forEach(function (d, k) { d.classList.toggle("on", k === cur); });
       var s = SPK[cur]; info.innerHTML = "<b>" + s.n + "</b><em>" + s.t + "</em><time>" + s.h + "</time>"; info.classList.remove("swap"); void info.offsetWidth; info.classList.add("swap");
     }
     var b = $$(".arr", root); b[0].onclick = function () { go(cur - 1); }; b[1].onclick = function () { go(cur + 1); };
     dl.forEach(function (d, k) { d.onclick = function () { go(k); }; });
-    var x0 = null, dx = 0;
-    cf.addEventListener("pointerdown", function (e) { x0 = e.clientX; dx = 0; });
-    cf.addEventListener("pointermove", function (e) { if (x0 !== null) dx = e.clientX - x0; });
-    function end() { if (x0 === null) return; if (dx < -40) go(cur + 1); else if (dx > 40) go(cur - 1); x0 = null; }
-    cf.addEventListener("pointerup", end); cf.addEventListener("pointercancel", end); cf.addEventListener("pointerleave", end);
+    var x0 = null, dx = 0, pid = null;
+    cf.addEventListener("pointerdown", function (e) { x0 = e.clientX; dx = 0; pid = e.pointerId; try { cf.setPointerCapture(pid); } catch (er) {} cf.classList.add("dragging"); });
+    cf.addEventListener("pointermove", function (e) { if (x0 === null || e.pointerId !== pid) return; dx = e.clientX - x0; place(cur - dx / (cards[0].offsetWidth * 0.75)); });
+    function end() { if (x0 === null) return; cf.classList.remove("dragging"); var w = cards[0].offsetWidth * 0.75, steps = Math.round(-dx / w); if (steps === 0 && Math.abs(dx) > 30) steps = dx < 0 ? 1 : -1; x0 = null; go(cur + steps); }
+    cf.addEventListener("pointerup", end); cf.addEventListener("pointercancel", end);
     go(0);
   })(document.getElementById("cover"));
 
