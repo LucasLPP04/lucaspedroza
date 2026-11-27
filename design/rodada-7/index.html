@@ -57,7 +57,7 @@ button, input { font: inherit; }
 
 /* ===== 5 sistemas de tipografia ===== */
 .screen[data-t="1"] { --fd: "Italiana", "Didot", Georgia, serif; --fd-w: 400; --fd-ls: .005em; --fd-k: 1.12;
-  --ft: "Jost", "Futura", Arial, sans-serif; --ft-w: 300; --fl: "Jost", Arial, sans-serif; --fl-w: 500; --fl-ls: .3em; --fl-s: 10.5px; --fi: "Italiana", Georgia, serif; --fi-st: normal; }
+  --ft: "Jost", "Futura", Arial, sans-serif; --ft-w: 400; --fl: "Jost", Arial, sans-serif; --fl-w: 500; --fl-ls: .3em; --fl-s: 10.5px; --fi: "Italiana", Georgia, serif; --fi-st: normal; }
 .screen[data-t="2"] { --fd: "Gilda Display", "Didot", Georgia, serif; --fd-w: 400; --fd-ls: -.01em; --fd-k: 1;
   --ft: "Tenor Sans", "Gill Sans", Arial, sans-serif; --ft-w: 400; --fl: "Tenor Sans", Arial, sans-serif; --fl-w: 400; --fl-ls: .26em; --fl-s: 10.5px; --fi: "Gilda Display", Georgia, serif; --fi-st: normal; }
 .screen[data-t="3"] { --fd: "Instrument Serif", Georgia, serif; --fd-w: 400; --fd-ls: -.02em; --fd-k: 1.12;
@@ -241,6 +241,10 @@ button, input { font: inherit; }
 .next h2 { font: 500 clamp(22px, 3.2vw, 28px)/1.1 var(--ui); letter-spacing: -.02em; }
 .next ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 70ch; }
 
+/* espessura dos títulos na Ateliê (a Italiana só tem um peso, então o contorno engrossa) */
+.screen { --fd-stroke: .022em; }
+.screen[data-t="1"] :is(.say p, .mf-lines, .pillars b, .spk-h h3, .info b, .buy-h h3, .face.empty b) { -webkit-text-stroke: var(--fd-stroke) currentColor; }
+
 /* ===== 5 jeitos de usar o rosa ===== */
 .screen { --rose-d: #C97C96; transition: background-color .6s var(--ease); }
 .screen section, .foot { transition: background-color .6s var(--ease); }
@@ -290,7 +294,7 @@ button, input { font: inherit; }
   <header class="intro">
     <span class="eyebrow">AME 27 · rodada 7</span>
     <h1>O rosa de volta, de cinco jeitos</h1>
-    <p>O Oh So Pink é uma das três cores da paleta oficial, ao lado do chocolate e do creme. Quando tiramos o brilho, ele quase sumiu do site. Agora são dois seletores: um para o uso do rosa e outro para a tipografia, que você ainda não escolheu. Combine os dois e role a tela.</p>
+    <p>O Oh So Pink é uma das três cores da paleta oficial, ao lado do chocolate e do creme. Quando tiramos o brilho, ele quase sumiu do site. A tipografia agora é a Ateliê, que você aprovou, com os títulos um pouco mais grossos. Escolha o uso do rosa e role a tela. Se quiser os títulos mais finos ou mais grossos, o ajuste está logo abaixo.</p>
     <div class="ok"><span>Logo oficial</span><span>Cantos retos</span><span>Sem reflexos e brilhos</span><span>Propósito: Manifesto</span></div>
   </header>
 
@@ -300,7 +304,11 @@ button, input { font: inherit; }
       <button type="button" data-r="0">Sem rosa</button><button type="button" data-r="1">1 · Seções</button><button type="button" data-r="2">2 · Detalhes</button><button type="button" data-r="3">3 · Fundo rosa</button><button type="button" data-r="4">4 · Faixas</button><button type="button" data-r="5">5 · Vídeo e botões</button>
     </div>
     <p class="now" id="nowR"></p>
-    <div class="sec-h"><h2 id="p-h">Escolha a tipografia</h2></div>
+    <div class="sec-h"><h2>Espessura dos títulos</h2></div>
+    <div class="pick" id="pickW" role="group" aria-label="Espessura dos títulos">
+      <button type="button" data-w="0px">Fina (original)</button><button type="button" data-w=".022em">Média</button><button type="button" data-w=".04em">Mais grossa</button>
+    </div>
+    <div class="sec-h"><h2 id="p-h">Tipografia (aprovada: 1 · Ateliê)</h2></div>
     <div class="pick" id="pick" role="group" aria-label="Tipografia">
       <button type="button" data-t="1">1 · Ateliê</button><button type="button" data-t="2">2 · Galeria</button><button type="button" data-t="3">3 · Futuro</button><button type="button" data-t="4">4 · Suave</button><button type="button" data-t="5">5 · Inscrição</button>
     </div>
@@ -410,6 +418,14 @@ button, input { font: inherit; }
   }
   document.getElementById("pickR").addEventListener("click", function (e) { var b = e.target.closest("button[data-r]"); if (b) setRosa(b.getAttribute("data-r")); });
   setRosa(1);
+
+  // espessura
+  function setW(v) {
+    scr.style.setProperty("--fd-stroke", v);
+    $$("#pickW button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-w") === v); });
+  }
+  document.getElementById("pickW").addEventListener("click", function (e) { var b = e.target.closest("button[data-w]"); if (b) setW(b.getAttribute("data-w")); });
+  setW(".022em");
 
   // visibilidade
   if ("IntersectionObserver" in window) {
