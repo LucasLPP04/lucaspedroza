@@ -36,10 +36,13 @@ no lugar da foto.
   "Sem camisa" ou "Quero camisa", quantas camisas e a grade de personalização.
 - **Monica Rodrigues** é patrocinadora, não palestrante.
 - **Celular:** a página não pode correr para os lados, e os carrosséis seguem o dedo.
+- **Propósito:** Manifesto (opção 1 da rodada 5), frases curtas que aparecem uma por vez.
+- **Estilo:** cantos retos (sem arredondado), sem reflexos nem brilho rosa, e o logo oficial
+  (`img/logo-creme.png` e `img/logo-choc.png`) no lugar de fonte parecida.
 
 ## Pendente
 
-1. Escolher uma das 5 opções de Propósito (rodada 5): manifesto, vaso, conversa, linha do tempo ou blocos.
+1. Escolher a tipografia (rodada 6): Ateliê, Galeria, Futuro, Suave ou Inscrição.
 2. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
 3. Escolher a próxima seção: informações e local, perguntas frequentes ou patrocinadoras.
 
@@ -52,6 +55,7 @@ no lugar da foto.
 | 3 | 5 variações do Vidro com 5 carrosséis de palestrantes | https://claude.ai/artifact/VKowdPsxeoo2eC3pvRSqsu |
 | 4 | Versão montada, 5 frases e 5 jeitos de personalizar as camisas | https://claude.ai/artifact/QvPwUvyJZKDR4DXVkzv7du |
 | 5 | Ingressos e camisas separados e 5 opções de Propósito | https://claude.ai/artifact/7MkwWkCzE6UKmPjNNf5w9Z |
+| 6 | Site montado, cantos retos, sem brilho, logo oficial e 5 tipografias | https://claude.ai/artifact/3FrMvZZ1JNNg8qgp2ccFHv |
 
 As páginas publicadas são privadas da conta do Lucas no Claude.
 
