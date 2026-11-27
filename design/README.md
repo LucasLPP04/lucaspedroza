@@ -30,8 +30,8 @@ no lugar da foto.
 - **Ingresso:** card escuro com brilho rosa. A camisa aparece só depois de escolher
   "Ingresso + camisa", entre esse passo e a cor. Camisa rosa ou marrom, com frente e costas.
 - **Quantidade e personalização:** a quantidade fica logo abaixo da camisa, e cada camisa
-  é personalizada no formato **grade** (opção 4 da rodada 4), com miniaturas e o botão
-  "Repetir em todas".
+  é personalizada no formato **grade** (opção 4 da rodada 4), com miniaturas. Sem o botão
+  "Repetir em todas" e sem título em cima da cor e do tamanho: a escolha já é intuitiva.
 - **Ingressos e camisas com quantidades separadas:** primeiro quantos ingressos, depois
   "Sem camisa" ou "Quero camisa", quantas camisas e a grade de personalização.
 - **Monica Rodrigues** é patrocinadora, não palestrante.
