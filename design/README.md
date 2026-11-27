@@ -35,7 +35,14 @@ no lugar da foto.
 - **Ingressos e camisas com quantidades separadas:** primeiro quantos ingressos, depois
   "Sem camisa" ou "Quero camisa", quantas camisas e a grade de personalização.
 - **Ingresso sem títulos:** nenhum título dentro do card de ingresso (nem os números dos passos).
-- **Página centralizada:** textos, palestrantes, ingresso e rodapé alinhados ao centro.
+- **Alinhamento:** coluna de leitura centralizada, com o texto alinhado à esquerda e uma margem confortável.
+- **Local:** Teatro Tupinambá, dentro do Colégio Estadual de Tempo Integral de Vila de Abrantes,
+  Av. Tiradentes, 960, Vila de Abrantes, Camaçari, BA, 42827-762 (confirmar com a organização).
+- **Rosa:** seções com fundo rosa (Manifesto, "O que você vai viver" e ingressos), e o fundo muda
+  de cor aos poucos conforme a rolagem, sem corte seco.
+- **Palestrantes:** fotos maiores, com sombra de card flutuando (efeito que o Lucas gosta).
+- **Combo:** escolher uma camisa de cada cor junta as duas na prévia, com estrelas e um selo.
+- **Pedido:** recibo com miniaturas, quantidades, aviso do combo e total.
 - **Monica Rodrigues** é patrocinadora, não palestrante.
 - **Celular:** a página não pode correr para os lados, e os carrosséis seguem o dedo.
 - **Propósito:** Manifesto (opção 1 da rodada 5), frases curtas que aparecem uma por vez.
@@ -44,7 +51,8 @@ no lugar da foto.
 
 ## Pendente
 
-1. Escolher o uso do rosa (rodada 7): seções, detalhes, fundo rosa, faixas ou vídeo e botões.
+1. Escolher a versão de "O que você vai viver" (rodada 8): cartas empilhadas, palavras que acendem,
+   cards flutuantes, vídeo nas letras ou faixa para o lado.
 2. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
 3. Escolher a próxima seção: informações e local, perguntas frequentes ou patrocinadoras.
 
@@ -59,6 +67,7 @@ no lugar da foto.
 | 5 | Ingressos e camisas separados e 5 opções de Propósito | https://claude.ai/artifact/7MkwWkCzE6UKmPjNNf5w9Z |
 | 6 | Site montado, cantos retos, sem brilho, logo oficial e 5 tipografias | https://claude.ai/artifact/3FrMvZZ1JNNg8qgp2ccFHv |
 | 7 | 5 jeitos de usar o rosa da paleta, combinados com as 5 tipografias | https://claude.ai/artifact/2aH9BQTEhEzqoCTXTyHqhP |
+| 8 | Local, palestrantes flutuando, fundo gradual, combo, recibo e 5 versões de "O que você vai viver" | https://claude.ai/artifact/V2uzgkszBYnuMaJF7piAZz |
 
 As páginas publicadas são privadas da conta do Lucas no Claude.
 
