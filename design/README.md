@@ -34,6 +34,8 @@ no lugar da foto.
   "Repetir em todas" e sem título em cima da cor e do tamanho: a escolha já é intuitiva.
 - **Ingressos e camisas com quantidades separadas:** primeiro quantos ingressos, depois
   "Sem camisa" ou "Quero camisa", quantas camisas e a grade de personalização.
+- **Ingresso sem títulos:** nenhum título dentro do card de ingresso (nem os números dos passos).
+- **Página centralizada:** textos, palestrantes, ingresso e rodapé alinhados ao centro.
 - **Monica Rodrigues** é patrocinadora, não palestrante.
 - **Celular:** a página não pode correr para os lados, e os carrosséis seguem o dedo.
 - **Propósito:** Manifesto (opção 1 da rodada 5), frases curtas que aparecem uma por vez.
