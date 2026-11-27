@@ -308,7 +308,7 @@ button, input { font: inherit; }
 
     <div class="mock" data-mock id="main">
       <div class="bar"><i></i><i></i><i></i><span>ame27.com.br</span><em>role ↓</em></div>
-      <div class="screen" id="scr" data-t="3" data-rosa="1">
+      <div class="screen" id="scr" data-t="1" data-rosa="1">
         <section class="hero" id="hero">
           <div class="vid"><div class="k"><i></i><i></i><i></i><i></i><i></i></div></div>
           <div class="shade"></div>
@@ -391,7 +391,7 @@ button, input { font: inherit; }
     now.innerHTML = "<b>" + TYPES[k].n + ":</b> " + TYPES[k].d + " <span>(" + TYPES[k].fonts + ")</span>";
   }
   document.addEventListener("click", function (e) { var b = e.target.closest("button[data-t]"); if (b) setType(b.getAttribute("data-t")); });
-  setType(3);
+  setType(1);
 
   // ===== rosa
   var ROSA = {

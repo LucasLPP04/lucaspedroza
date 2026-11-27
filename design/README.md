@@ -15,8 +15,8 @@ no lugar da foto.
 - Tudo é pensado primeiro para a tela do celular.
 - Paleta oficial: Bitter Chocolate `#48281C`, Oh So Pink `#F3C9D5`, White Beach `#F5F1E6`.
   O vinho `#5E1B2E` dos cards ainda não foi aprovado como cor de apoio.
-- Fontes de trabalho: Bodoni Moda (logo e títulos), Cormorant Garamond itálico
-  (versículos) e Manrope (texto e interface). Falta confirmar a fonte original do logo.
+- Tipografia aprovada: **Ateliê**, com Italiana nos títulos e Jost no texto (leve, 300)
+  e nas etiquetas (500, maiúsculas, bem espaçadas). O logo é sempre o arquivo oficial.
 - Estilo buscado: minimalismo futurista, interfaces animadas, clima de Apple com moda
   editorial, fundo creme.
 
@@ -43,9 +43,8 @@ no lugar da foto.
 ## Pendente
 
 1. Escolher o uso do rosa (rodada 7): seções, detalhes, fundo rosa, faixas ou vídeo e botões.
-2. Escolher a tipografia (rodadas 6 e 7): Ateliê, Galeria, Futuro, Suave ou Inscrição.
-3. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
-4. Escolher a próxima seção: informações e local, perguntas frequentes ou patrocinadoras.
+2. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
+3. Escolher a próxima seção: informações e local, perguntas frequentes ou patrocinadoras.
 
 ## Rodadas
 
