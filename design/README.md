@@ -24,18 +24,21 @@ no lugar da foto.
 
 - **Topo:** vídeo de anúncio em tela cheia atrás, o logo surgindo e as opções numa
   barra de vidro embaixo (direção 1 da rodada 3, **sem** o vidro em cima).
-- **Frase que acende ao rolar**, palavra por palavra (o texto ainda vai mudar, veja a rodada 4).
+- **Frase que acende ao rolar**, palavra por palavra, com o texto: "Você não precisa chegar
+  inteira. Venha como está e saia refeita." (opção 2 da rodada 4).
 - **Palestrantes:** carrossel 3D (coverflow) da direção 1 da rodada 3.
 - **Ingresso:** card escuro com brilho rosa. A camisa aparece só depois de escolher
   "Ingresso + camisa", entre esse passo e a cor. Camisa rosa ou marrom, com frente e costas.
+- **Quantidade e personalização:** a quantidade fica logo abaixo da camisa, e cada camisa
+  é personalizada no formato **grade** (opção 4 da rodada 4), com miniaturas e o botão
+  "Repetir em todas".
+- **Celular:** a página não pode correr para os lados, e os carrosséis seguem o dedo.
 
-## Pendente (rodada 4)
+## Pendente
 
-1. Escolher uma das 5 frases, ou mandar um texto próprio.
-2. Escolher o jeito de personalizar cada camisa: abas, lista, deslizar, grade ou passo a passo.
-3. Definir se a quantidade é de camisas para a mesma pessoa ou de ingressos com camisa.
-4. Confirmar se a Monica Rodrigues é palestrante.
-5. Escolher a próxima seção a desenhar: propósito, informações e local, ou perguntas frequentes.
+1. Definir se a quantidade é de camisas para a mesma pessoa ou de ingressos com camisa.
+2. Confirmar se a Monica Rodrigues é palestrante.
+3. Escolher a próxima seção a desenhar: propósito, informações e local, ou perguntas frequentes.
 
 ## Rodadas
 
