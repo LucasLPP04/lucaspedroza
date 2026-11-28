@@ -42,7 +42,12 @@ no lugar da foto.
   outra há uma faixa longa de degradê suave, que acompanha a rolagem nativa.
 - **Manifesto:** a barra de progresso fica na vertical, ao lado do texto, e vai se enchendo
   continuamente conforme a pessoa desce.
-- **Onde e quando:** com uma foto real do Teatro Tupinambá de fundo (falta a foto).
+- **Onde e quando:** foto real da fachada do Teatro Tupinambá no topo da seção, com o card do
+  endereço por cima (fotos no Drive, em AME 2027 › Fotos do Teatro Tupinambá).
+- **Topo:** "2ª edição" e a data em Italiana (a letra bonita).
+- **Compra:** toda a área do ingresso e do recibo em Jost (fonte normal), para passar seriedade.
+  Começa com uma camisa só; o combo e a animação aparecem só quando há uma de cada cor, com o
+  selo em vidro líquido.
 - **Camisa:** a prévia acompanha a rolagem (fica presa no topo) enquanto a pessoa escolhe, e
   muda de tamanho conforme o tamanho escolhido (P menor, XG maior).
 - **Palestrantes:** só a foto principal fica grande; as laterais ficam pequenas e empilhadas
@@ -75,7 +80,7 @@ no lugar da foto.
 
 ## Pendente
 
-1. Foto do Teatro Tupinambá para o fundo do "Onde e quando".
+1. Vídeo de anúncio para o fundo do topo (10 a 20 s, sem som, de preferência vertical).
 2. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
 
 ## Rodadas
