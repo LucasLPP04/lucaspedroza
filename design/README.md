@@ -45,6 +45,11 @@ no lugar da foto.
 - **Onde e quando:** foto real da fachada do Teatro Tupinambá no topo da seção, com o card do
   endereço por cima (fotos no Drive, em AME 2027 › Fotos do Teatro Tupinambá).
 - **Topo:** "2ª edição" e a data em Italiana (a letra bonita).
+- **Estrelas:** fluxo de estrelinhas da AME (desenho do logo) nos espaços vazios, em chocolate e
+  creme; o fluxo do rodapé mais transparente. Só animam quando estão na tela.
+- **Espaçamento:** seções mais próximas (degradês de 220px e paddings menores).
+- **Cartas empilhadas:** parecem flutuar uma sobre a outra: sombra projetada para cima sobre a
+  carta de baixo, e as cartas de baixo um pouco mais estreitas.
 - **Compra:** toda a área do ingresso e do recibo em Jost (fonte normal), para passar seriedade.
   Começa com uma camisa só; o combo e a animação aparecem só quando há uma de cada cor, com o
   selo em vidro líquido.
@@ -80,9 +85,8 @@ no lugar da foto.
 
 ## Pendente
 
-1. Escolher as estrelas nos espaços vazios: uma estrela da AME ou fluxo de estrelinhas.
-2. Vídeo de anúncio para o fundo do topo (10 a 20 s, sem som, de preferência vertical).
-3. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
+1. Vídeo de anúncio para o fundo do topo (10 a 20 s, sem som, de preferência vertical).
+2. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
 
 ## Rodadas
 

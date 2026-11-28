@@ -45,7 +45,7 @@ a { color: inherit; }
 .pick button:focus-visible { outline: 2px solid var(--fg); outline-offset: -4px; }
 .now { font-size: 14px; color: var(--muted); min-height: 3em; }
 .now b { color: var(--fg); font-weight: 500; }
-#pick, #now { display: none; }
+#pick, #now, #pickS, #nowS { display: none; }
 .jump { display: flex; gap: 8px; flex-wrap: wrap; }
 .jump button { border: 1px solid var(--line); background: transparent; color: var(--fg); padding: 8px 12px; font: 500 12px/1 var(--ft); cursor: pointer; }
 
@@ -100,11 +100,11 @@ a { color: inherit; }
 .play { width: 0; height: 0; border-left: 7px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
 
 /* frase e manifesto */
-.say { padding-block: 100px 40px; }
+.say { padding-block: 80px 10px; }
 .say p { font-size: clamp(36px, 8.4cqw, 74px); line-height: 1.04; max-width: 13ch; }
 .say .w { color: rgba(72, 40, 28, .14); transition: color .4s var(--ease); }
 .say .w.on { color: var(--choc); }
-.mf { position: relative; height: 2300px; }
+.mf { position: relative; height: 1800px; }
 .mf-st { position: sticky; top: 0; height: 700px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
 .mf-lines { position: relative; min-height: 3.4em; font-size: clamp(34px, 7.6cqw, 68px); line-height: 1.06; }
 .mf-lines span { position: absolute; left: 0; right: 0; top: 0; max-width: 13ch; opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .9s var(--ease); }
@@ -136,13 +136,14 @@ a { color: inherit; }
   100% { transform: translate(calc(100cqw + 30px), 0) rotate(180deg); opacity: 0; }
 }
 .deco:not(.vis) svg { animation-play-state: paused; }
+.foot .flow { opacity: .4; }
 .screen[data-stars="0"] .deco { display: none; }
 .screen[data-stars="1"] .flow, .screen[data-stars="2"] .one { display: none; }
 .mf-st > *:not(.deco), .foot > .col { position: relative; z-index: 1; }
 
 /* fundos e transições suaves entre cores (acompanham a rolagem nativa) */
 [data-bg="beach"] { background: var(--beach); } [data-bg="pink"] { background: var(--pink); }
-.blend { height: 420px; }
+.blend { height: 220px; }
 .bl-bp { background: linear-gradient(180deg, var(--beach), var(--pink)); }
 .bl-bp { background: linear-gradient(180deg, var(--beach) 0%, color-mix(in oklab, var(--pink) 3%, var(--beach)) 12%, color-mix(in oklab, var(--pink) 12%, var(--beach)) 26%, color-mix(in oklab, var(--pink) 32%, var(--beach)) 40%, color-mix(in oklab, var(--pink) 68%, var(--beach)) 60%, color-mix(in oklab, var(--pink) 88%, var(--beach)) 74%, color-mix(in oklab, var(--pink) 97%, var(--beach)) 88%, var(--pink) 100%); }
 .bl-pb { background: linear-gradient(180deg, var(--pink), var(--beach)); }
@@ -166,8 +167,10 @@ a { color: inherit; }
 .st-head { position: sticky; top: 0; z-index: 1; height: 176px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding-bottom: 22px; background: var(--pink); }
 .st-head h3 { font-size: clamp(34px, 7.4cqw, 60px); line-height: 1.02; }
 .sta { position: relative; }
-.sta::after { content: ""; display: block; height: 280px; }
-.scard { position: sticky; top: calc(176px + var(--i) * 78px); z-index: 2; margin-bottom: 36px; padding: 22px 24px 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--float); }
+.sta::after { content: ""; display: block; height: 150px; }
+.scard { position: sticky; top: calc(176px + var(--i) * 78px); z-index: 2; margin-bottom: 36px; padding: 22px 24px 28px; display: flex; flex-direction: column; gap: 16px;
+  box-shadow: 0 -14px 24px -14px rgba(30, 14, 8, .5), 0 -2px 6px -3px rgba(30, 14, 8, .25), 14px 18px 22px -8px rgba(30, 14, 8, .45), 3px 5px 8px -2px rgba(30, 14, 8, .2), inset 0 1px 0 rgba(255, 255, 255, .55); }
+.scard.c1 { margin-inline: 16px; } .scard.c2 { margin-inline: 8px; box-shadow: 0 -14px 24px -14px rgba(0, 0, 0, .55), 0 -2px 6px -3px rgba(0, 0, 0, .3), 14px 18px 22px -8px rgba(30, 14, 8, .5), 3px 5px 8px -2px rgba(30, 14, 8, .22), inset 0 1px 0 rgba(255, 255, 255, .12); }
 .scard:last-child { margin-bottom: 0; }
 .scard.c1 { background: var(--paper); } .scard.c2 { background: var(--choc); color: var(--beach); } .scard.c3 { background: var(--beach); }
 .scard .word { font-size: clamp(36px, 8cqw, 60px); }
@@ -212,7 +215,7 @@ a { color: inherit; }
 .hz-bar i { display: block; height: 2px; width: 0; background: var(--choc); }
 
 /* local */
-.loc { position: relative; padding-block: calc(min(100cqw, 900px) * .56) 60px; overflow: hidden; }
+.loc { position: relative; padding-block: calc(min(100cqw, 900px) * .56) 30px; overflow: hidden; }
 .loc-bg { position: absolute; left: 0; right: 0; top: 0; height: calc(min(100cqw, 900px) * .8);
   background: linear-gradient(180deg, var(--beach) 0%, rgba(245, 241, 230, 0) 14%, rgba(245, 241, 230, 0) 56%, var(--beach) 100%), url("img/teatro.webp") 72% 45% / cover no-repeat; }
 .loc-bg span { display: none; }
@@ -232,7 +235,7 @@ a { color: inherit; }
 .go a:focus-visible { outline: 2px solid var(--choc); outline-offset: 2px; }
 
 /* palestrantes */
-.spk { padding-block: 60px 30px; display: flex; flex-direction: column; gap: 22px; }
+.spk { padding-block: 40px 10px; display: flex; flex-direction: column; gap: 22px; }
 .spk-h { display: flex; flex-direction: column; gap: 8px; }
 .spk-h h3 { font-size: clamp(38px, 8.6cqw, 62px); line-height: 1; }
 .cf { position: relative; height: calc(var(--cw, 130px) * 2.5 + 60px); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
@@ -261,7 +264,7 @@ a { color: inherit; }
 @keyframes swapIn { from { opacity: 0; transform: translateY(6px); } }
 
 /* ingresso */
-.buy { padding-block: 90px 70px; display: flex; flex-direction: column; gap: 26px; }
+.buy { padding-block: 40px 50px; display: flex; flex-direction: column; gap: 26px; }
 .buy-h h3 { font-size: clamp(38px, 8.6cqw, 62px); line-height: 1; margin-top: 10px; }
 .tk { --bg: var(--choc); --fg: var(--beach); --ln: rgba(245, 241, 230, .18); --ln2: rgba(245, 241, 230, .4); --ac: var(--pink); --acf: var(--choc); --cta: var(--pink); --ctaf: var(--choc); --pad: clamp(22px, 5cqw, 32px);
   position: relative; width: 100%; background: var(--bg); color: var(--fg); padding: var(--pad); display: flex; flex-direction: column; gap: 20px; box-shadow: var(--float); }
@@ -413,7 +416,7 @@ a { color: inherit; }
 .tk[data-tv="5"][data-st="1"] [data-step]:not([data-step="1"]), .tk[data-tv="5"][data-st="2"] [data-step]:not([data-step="2"]), .tk[data-tv="5"][data-st="3"] [data-step]:not([data-step="3"]) { display: none !important; }
 .tk[data-tv="5"][data-st="3"] .wz-nav .nx { display: none; }
 
-.foot { padding-block: 60px 110px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.foot { padding-block: 30px 100px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .foot img { width: 120px; height: auto; }
 
 .mock:not(.run) *, .mock:not(.run) *::before, .mock:not(.run) *::after { animation-play-state: paused !important; }
@@ -440,7 +443,7 @@ a { color: inherit; }
   </header>
 
   <section class="sec" aria-labelledby="v-h">
-    <h2 id="v-h">Estrelas da AME nos espaços vazios</h2>
+    <h2 id="v-h">O site montado</h2>
     <div class="pick" id="pick" role="group" aria-label="Versão do ingresso">
       <button type="button" data-tv="1">1 · Barra fixa</button><button type="button" data-tv="2">2 · Ingresso em destaque</button><button type="button" data-tv="3">3 · Compra primeiro</button><button type="button" data-tv="4">4 · Card claro</button><button type="button" data-tv="5">5 · Passo a passo</button>
     </div>
@@ -453,7 +456,7 @@ a { color: inherit; }
 
     <div class="mock" data-mock id="main">
       <div class="bar"><i></i><i></i><i></i><span>ame27.com.br</span><em>role ↓</em></div>
-      <div class="screen" id="scr" data-pv="1" data-stars="1">
+      <div class="screen" id="scr" data-pv="1" data-stars="2">
         <section class="hero" id="hero" data-bg="beach">
           <div class="vid"><div class="k"><i></i><i></i><i></i><i></i><i></i></div></div>
           <div class="shade"></div>
@@ -848,7 +851,7 @@ a { color: inherit; }
     nowS.innerHTML = "<b>" + STARS[k].n + ":</b> " + STARS[k].d;
   }
   document.getElementById("pickS").addEventListener("click", function (e) { var b = e.target.closest("button[data-s]"); if (b) setStars(b.getAttribute("data-s")); });
-  setStars(1);
+  setStars(2);
 
   setPV(1);
   setTimeout(function () { measure(); upd(); }, 400);
