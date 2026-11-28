@@ -80,8 +80,9 @@ no lugar da foto.
 
 ## Pendente
 
-1. Vídeo de anúncio para o fundo do topo (10 a 20 s, sem som, de preferência vertical).
-2. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
+1. Escolher as estrelas nos espaços vazios: uma estrela da AME ou fluxo de estrelinhas.
+2. Vídeo de anúncio para o fundo do topo (10 a 20 s, sem som, de preferência vertical).
+3. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
 
 ## Rodadas
 

@@ -85,7 +85,7 @@ a { color: inherit; }
 .mock.in .hero-in .lbl { animation: fadeUp 1.2s .9s var(--ease) both; }
 @keyframes wipe { from { clip-path: inset(0 100% 0 0); opacity: .2; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } }
-.ht { font-size: 22px; line-height: 1; }
+.ht { font-size: 15px; line-height: 1; letter-spacing: .03em; }
 .hero-top { position: absolute; top: 18px; left: 0; right: 0; display: flex; justify-content: space-between; padding-inline: 22px; }
 
 .dock { position: sticky; bottom: 16px; z-index: 50; width: max-content; max-width: calc(100% - 24px); margin: 0 auto 16px; display: flex; align-items: stretch; color: var(--beach);
@@ -116,6 +116,29 @@ a { color: inherit; }
 .mf-rail { display: flex; flex-direction: column; gap: 8px; }
 .mf-rail i { flex: 1; position: relative; background: rgba(72, 40, 28, .16); overflow: hidden; }
 .mf-rail i::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--f, 0) * 100%); background: var(--choc); }
+
+/* estrelas da AME nos espaços vazios */
+.blend, .foot { position: relative; }
+.deco { position: absolute; inset: 0; pointer-events: none; color: var(--choc); z-index: 0; }
+.deco svg { fill: currentColor; }
+.one { position: absolute; width: var(--s, 56px); height: calc(var(--s, 56px) * 1.33); animation: twinkle 7s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0deg); opacity: .95; } 50% { transform: scale(.84) rotate(10deg); opacity: .72; } }
+.flow { position: absolute; left: 0; right: 0; top: var(--ft, 0%); height: var(--fh, 100%); overflow: hidden; }
+.flow svg { position: absolute; left: 0; top: var(--y); width: var(--s); height: calc(var(--s) * 1.33); opacity: 0; animation: drift var(--d) linear var(--dl) infinite; will-change: transform, opacity; }
+.flow svg.lt { color: var(--paper); }
+@keyframes drift {
+  0% { transform: translate(-30px, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: var(--o); }
+  25% { transform: translate(25cqw, calc(var(--a) * -1)) rotate(45deg); }
+  50% { transform: translate(50cqw, 0) rotate(90deg); }
+  75% { transform: translate(75cqw, var(--a)) rotate(135deg); }
+  90% { opacity: var(--o); }
+  100% { transform: translate(calc(100cqw + 30px), 0) rotate(180deg); opacity: 0; }
+}
+.deco:not(.vis) svg { animation-play-state: paused; }
+.screen[data-stars="0"] .deco { display: none; }
+.screen[data-stars="1"] .flow, .screen[data-stars="2"] .one { display: none; }
+.mf-st > *:not(.deco), .foot > .col { position: relative; z-index: 1; }
 
 /* fundos e transições suaves entre cores (acompanham a rolagem nativa) */
 [data-bg="beach"] { background: var(--beach); } [data-bg="pink"] { background: var(--pink); }
@@ -404,6 +427,7 @@ a { color: inherit; }
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 0C12.9 8 16 11.1 24 12C16 12.9 12.9 16 12 24C11.1 16 8 12.9 0 12C8 11.1 11.1 8 12 0Z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-6.6-6.3-6.6-11.4a6.6 6.6 0 0 1 13.2 0c0 5.1-6.6 11.4-6.6 11.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10.1" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-waze" viewBox="0 0 24 24"><path d="M5 15.2c-1.3-.3-2-1.4-1.8-2.5.7.2 1.4-.1 1.7-.7C5.3 7.6 8.7 4.6 13 4.6c4.6 0 8.1 3.4 8.1 7.6 0 3.3-2.3 5.7-5.4 6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="18.6" r="1.7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14.4" cy="18.8" r="1.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.7 18.8h3" stroke="currentColor" stroke-width="1.6"/><circle cx="10.8" cy="10.6" r="1" fill="currentColor"/><circle cx="15.4" cy="10.6" r="1" fill="currentColor"/><path d="M10.6 13.4c1 1.1 3.2 1.1 4.2 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="star2" viewBox="0 0 24 32"><path d="M12 0C12.8 11 14 14.6 22 16C14 17.4 12.8 21 12 32C11.2 21 10 17.4 2 16C10 14.6 11.2 11 12 0Z"/></symbol>
 </defs></svg>
 
 <div class="wrap">
@@ -416,16 +440,20 @@ a { color: inherit; }
   </header>
 
   <section class="sec" aria-labelledby="v-h">
-    <h2 id="v-h">Ingresso aprovado: em destaque</h2>
+    <h2 id="v-h">Estrelas da AME nos espaços vazios</h2>
     <div class="pick" id="pick" role="group" aria-label="Versão do ingresso">
       <button type="button" data-tv="1">1 · Barra fixa</button><button type="button" data-tv="2">2 · Ingresso em destaque</button><button type="button" data-tv="3">3 · Compra primeiro</button><button type="button" data-tv="4">4 · Card claro</button><button type="button" data-tv="5">5 · Passo a passo</button>
     </div>
     <p class="now" id="now"></p>
+    <div class="pick" id="pickS" role="group" aria-label="Estrelas">
+      <button type="button" data-s="1">1 · Uma estrela</button><button type="button" data-s="2">2 · Fluxo de estrelas</button><button type="button" data-s="0">Sem estrelas</button>
+    </div>
+    <p class="now" id="nowS"></p>
     <div class="jump"><button type="button" data-go="pv">Ir para a seção</button><button type="button" data-go="loc">Ir para o local</button><button type="button" data-go="spk">Ir para as palestrantes</button><button type="button" data-go="buy">Ir para o ingresso</button><button type="button" data-go="top">Voltar ao topo</button></div>
 
     <div class="mock" data-mock id="main">
       <div class="bar"><i></i><i></i><i></i><span>ame27.com.br</span><em>role ↓</em></div>
-      <div class="screen" id="scr" data-pv="1">
+      <div class="screen" id="scr" data-pv="1" data-stars="1">
         <section class="hero" id="hero" data-bg="beach">
           <div class="vid"><div class="k"><i></i><i></i><i></i><i></i><i></i></div></div>
           <div class="shade"></div>
@@ -434,10 +462,11 @@ a { color: inherit; }
         </section>
 
         <section class="say" data-bg="beach"><div class="col"><p class="disp" id="say">Você não precisa chegar inteira. Venha como está e saia refeita.</p></div></section>
-        <div class="blend bl-bp" aria-hidden="true"></div>
+        <div class="blend bl-bp" aria-hidden="true"><div class="deco" aria-hidden="true"><svg class="one" style="--s:64px;right:14%;top:38%"><use href="#star2"/></svg><div class="flow" style=""></div></div></div>
 
         <section class="mf" id="mf" data-bg="pink">
           <div class="mf-st col">
+            <div class="deco" aria-hidden="true"><svg class="one" style="--s:80px;right:4%;top:11%"><use href="#star2"/></svg><div class="flow" style="--ft:74%;--fh:22%"></div></div>
             <span class="lbl">Propósito</span>
             <div class="mf-body">
               <div class="mf-rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -470,7 +499,7 @@ a { color: inherit; }
           <div class="hz" id="hz"><div class="hz-st"><div class="col"><span class="lbl">O que você vai viver</span></div><div class="hz-track" id="hzTrack"></div><div class="col"><div class="hz-bar"><i id="hzBar"></i></div></div></div></div>
         </section>
 
-        <div class="blend bl-pb" aria-hidden="true"></div>
+        <div class="blend bl-pb" aria-hidden="true"><div class="deco" aria-hidden="true"><svg class="one" style="--s:48px;left:16%;top:42%"><use href="#star2"/></svg><div class="flow" style=""></div></div></div>
         <section class="loc" id="loc" data-bg="beach">
           <div class="loc-bg" aria-hidden="true"><span class="lbl">Foto do Teatro Tupinambá aqui</span></div>
           <div class="col">
@@ -485,7 +514,7 @@ a { color: inherit; }
         </section>
 
         <section class="spk" id="spk" data-bg="beach"><div class="col" id="cover"></div></section>
-        <div class="blend bl-bp" aria-hidden="true"></div>
+        <div class="blend bl-bp" aria-hidden="true"><div class="deco" aria-hidden="true"><svg class="one" style="--s:56px;right:20%;top:34%"><use href="#star2"/></svg><div class="flow" style=""></div></div></div>
 
         <section class="buy" id="buy" data-bg="pink">
           <div class="col">
@@ -495,7 +524,7 @@ a { color: inherit; }
         </section>
 
         <div class="blend bl-pb" aria-hidden="true"></div>
-        <footer class="foot" data-bg="beach"><div class="col" style="display:flex;flex-direction:column;gap:16px"><img src="img/logo-choc.png" alt="ame" width="1400" height="441"><span class="lbl">15 de março de 2027 · 13h30 · Teatro Tupinambá, Vila de Abrantes</span></div></footer>
+        <footer class="foot" data-bg="beach"><div class="deco" aria-hidden="true"><svg class="one" style="--s:40px;right:16%;top:34%"><use href="#star2"/></svg><div class="flow" style="--ft:10%;--fh:60%"></div></div><div class="col" style="display:flex;flex-direction:column;gap:16px"><img src="img/logo-choc.png" alt="ame" width="1400" height="441"><span class="lbl">15 de março de 2027 · 13h30 · Teatro Tupinambá, Vila de Abrantes</span></div></footer>
 
         <div class="dock lbl" id="dock"><span class="b1">Inscrever-se</span><span class="b2"><span class="play"></span>Trailer</span></div>
       </div>
@@ -793,6 +822,33 @@ a { color: inherit; }
   }
   document.getElementById("pick").addEventListener("click", function (e) { var b = e.target.closest("button[data-tv]"); if (b) { setTV(b.getAttribute("data-tv")); scrollTo("buy"); } });
   setTV(2);
+
+  // ===== estrelas
+  $$(".flow").forEach(function (f) {
+    var h = "";
+    for (var i = 0; i < 12; i++) {
+      var s = 6 + Math.round(Math.random() * 12), d = 10 + Math.random() * 10;
+      h += '<svg class="' + (i % 3 === 0 ? "lt" : "") + '" style="--s:' + s + "px;--y:" + Math.round(6 + Math.random() * 82) + "%;--a:" + Math.round(10 + Math.random() * 34) + "px;--d:" + d.toFixed(1) + "s;--dl:" + (-Math.random() * d).toFixed(1) + "s;--o:" + (0.45 + Math.random() * 0.55).toFixed(2) + '"><use href="#star2"/></svg>';
+    }
+    f.innerHTML = h;
+  });
+  if ("IntersectionObserver" in window) {
+    var dio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("vis", e.isIntersecting); }); }, { root: scr });
+    $$(".deco").forEach(function (d) { dio.observe(d); });
+  } else $$(".deco").forEach(function (d) { d.classList.add("vis"); });
+  var STARS = {
+    1: { n: "Uma estrela", d: "Uma estrela da AME, do mesmo desenho do logo, em cada espaço vazio. Ela pisca devagar e gira um pouquinho." },
+    2: { n: "Fluxo de estrelas", d: "Várias estrelinhas da AME atravessando os espaços vazios em ondas, em chocolate e creme, como um fluxo." },
+    0: { n: "Sem estrelas", d: "Como estava antes, para comparar." }
+  };
+  var nowS = document.getElementById("nowS");
+  function setStars(k) {
+    scr.setAttribute("data-stars", k);
+    $$("#pickS button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-s") === String(k)); });
+    nowS.innerHTML = "<b>" + STARS[k].n + ":</b> " + STARS[k].d;
+  }
+  document.getElementById("pickS").addEventListener("click", function (e) { var b = e.target.closest("button[data-s]"); if (b) setStars(b.getAttribute("data-s")); });
+  setStars(1);
 
   setPV(1);
   setTimeout(function () { measure(); upd(); }, 400);
