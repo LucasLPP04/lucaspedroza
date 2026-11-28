@@ -50,6 +50,8 @@ no lugar da foto.
 - **Espaçamento:** seções mais próximas (degradês de 220px e paddings menores).
 - **Cartas empilhadas:** parecem flutuar uma sobre a outra: sombra projetada para cima sobre a
   carta de baixo, e as cartas de baixo um pouco mais estreitas.
+- **Perguntas frequentes:** lista que abre (opção 1 de 5), com 10 perguntas e o bloco "Não achou
+  sua resposta? Falar com a gente" no fim.
 - **Programação:** linha do tempo (opção 1 de 5). Uma linha vertical que se enche enquanto a
   pessoa desce, acendendo cada momento da tarde. Horários do documento PROGRAMAÇÃO do Drive.
 - **Compra:** toda a área do ingresso e do recibo em Jost (fonte normal), para passar seriedade.
@@ -90,8 +92,7 @@ no lugar da foto.
 
 ## Pendente
 
-- Escolher a versão das Perguntas frequentes (lista que abre, conversa, com busca, cartões que
-  viram ou uma por vez) e completar as respostas destacadas em rosa: idade mínima, plataforma e formas
+- Perguntas frequentes: completar as respostas destacadas em rosa: idade mínima, plataforma e formas
   de pagamento, nome no ingresso, prazo e retirada da camisa, medidas, política de cancelamento e
   troca, lanche incluso, estacionamento, acessibilidade e o contato (WhatsApp ou Instagram).
 0. Programação: faltam o horário da oração de abertura, o término da palestra da Jailana, o horário

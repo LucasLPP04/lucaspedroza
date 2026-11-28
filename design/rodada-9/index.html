@@ -45,7 +45,7 @@ a { color: inherit; }
 .pick button:focus-visible { outline: 2px solid var(--fg); outline-offset: -4px; }
 .now { font-size: 14px; color: var(--muted); min-height: 3em; }
 .now b { color: var(--fg); font-weight: 500; }
-#pick, #now, #pickS, #nowS, #pickP, #nowP { display: none; }
+#pick, #now, #pickS, #nowS, #pickP, #nowP, #pickF, #nowF { display: none; }
 .jump { display: flex; gap: 8px; flex-wrap: wrap; }
 .jump button { border: 1px solid var(--line); background: transparent; color: var(--fg); padding: 8px 12px; font: 500 12px/1 var(--ft); cursor: pointer; }
 
@@ -626,7 +626,7 @@ mark { background: var(--pink); color: inherit; }
   </header>
 
   <section class="sec" aria-labelledby="v-h">
-    <h2 id="v-h">Perguntas frequentes em 5 versões</h2>
+    <h2 id="v-h">O site montado</h2>
     <div class="pick" id="pick" role="group" aria-label="Versão do ingresso">
       <button type="button" data-tv="1">1 · Barra fixa</button><button type="button" data-tv="2">2 · Ingresso em destaque</button><button type="button" data-tv="3">3 · Compra primeiro</button><button type="button" data-tv="4">4 · Card claro</button><button type="button" data-tv="5">5 · Passo a passo</button>
     </div>
