@@ -50,6 +50,8 @@ no lugar da foto.
 - **Espaçamento:** seções mais próximas (degradês de 220px e paddings menores).
 - **Cartas empilhadas:** parecem flutuar uma sobre a outra: sombra projetada para cima sobre a
   carta de baixo, e as cartas de baixo um pouco mais estreitas.
+- **Programação:** linha do tempo (opção 1 de 5). Uma linha vertical que se enche enquanto a
+  pessoa desce, acendendo cada momento da tarde. Horários do documento PROGRAMAÇÃO do Drive.
 - **Compra:** toda a área do ingresso e do recibo em Jost (fonte normal), para passar seriedade.
   Começa com uma camisa só; o combo e a animação aparecem só quando há uma de cada cor, com o
   selo em vidro líquido.
@@ -88,8 +90,8 @@ no lugar da foto.
 
 ## Pendente
 
-0. Escolher a versão da Programação: linha do tempo, programa impresso, por horário, por momentos
-   ou dia em blocos. Faltam o horário da oração de abertura, o término da Jailana e o horário do lanche.
+0. Programação: faltam o horário da oração de abertura, o término da palestra da Jailana, o horário
+   do lanche e o tema da Itila Graciela.
 1. Vídeo de anúncio para o fundo do topo (10 a 20 s, sem som, de preferência vertical).
 2. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
 
