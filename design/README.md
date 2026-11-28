@@ -45,10 +45,12 @@ no lugar da foto.
 - **Onde e quando:** com uma foto real do Teatro Tupinambá de fundo (falta a foto).
 - **Camisa:** a prévia acompanha a rolagem (fica presa no topo) enquanto a pessoa escolhe, e
   muda de tamanho conforme o tamanho escolhido (P menor, XG maior).
-- **Palestrantes:** só a foto principal fica grande; as laterais ficam pequenas, e a troca
-  cresce e diminui de forma contínua. Sombra "projetada" (como no Canva), deslocada para baixo e à direita.
+- **Palestrantes:** só a foto principal fica grande; as laterais ficam pequenas e empilhadas
+  atrás dela (sobrepostas, levemente giradas), e a troca cresce e diminui de forma contínua. Sombra "projetada" (como no Canva), deslocada para baixo e à direita.
 - **Combo:** escolher uma camisa de cada cor junta as duas na prévia, com estrelas e um selo.
-- **Pedido:** recibo com miniaturas, quantidades, aviso do combo e total.
+- **Pedido:** recibo com miniaturas, quantidades e total (sem a frase "Você montou o combo").
+- **Mapas:** botões do Google Maps e do Waze com ícones desenhados, nunca emoji.
+- **Cards de conteúdo:** sem espaço vazio no meio; a altura acompanha o conteúdo.
 - **Monica Rodrigues** é patrocinadora, não palestrante.
 - **Celular:** a página não pode correr para os lados, e os carrosséis seguem o dedo.
 - **Propósito:** Manifesto (opção 1 da rodada 5), frases curtas que aparecem uma por vez.
