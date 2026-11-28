@@ -51,6 +51,11 @@ no lugar da foto.
 - **Pedido:** recibo com miniaturas, quantidades e total (sem a frase "Você montou o combo").
 - **Mapas:** botões do Google Maps e do Waze com ícones desenhados, nunca emoji.
 - **Cards de conteúdo:** sem espaço vazio no meio; a altura acompanha o conteúdo.
+- **O que você vai viver:** cartas empilhadas. O título fica parado no topo e as cartas sobem
+  e se empilham logo abaixo dele, deixando sempre o nome de cada carta visível.
+- **Nitidez:** nunca ampliar imagem com CSS. Desenhar no tamanho maior e só reduzir, e usar
+  as fotos na resolução original.
+- **Barra de baixo:** some quando a pessoa chega na parte de ingressos.
 - **Monica Rodrigues** é patrocinadora, não palestrante.
 - **Celular:** a página não pode correr para os lados, e os carrosséis seguem o dedo.
 - **Propósito:** Manifesto (opção 1 da rodada 5), frases curtas que aparecem uma por vez.
@@ -59,10 +64,10 @@ no lugar da foto.
 
 ## Pendente
 
-1. Escolher a versão de "O que você vai viver" (rodada 8): cartas empilhadas, palavras que acendem,
-   cards flutuantes, vídeo nas letras ou faixa para o lado.
-2. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
-3. Escolher a próxima seção: informações e local, perguntas frequentes ou patrocinadoras.
+1. Escolher a versão do ingresso (rodada 9): barra fixa, ingresso em destaque, compra primeiro,
+   card claro ou passo a passo.
+2. Foto do Teatro Tupinambá para o fundo do "Onde e quando".
+3. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
 
 ## Rodadas
 
@@ -76,6 +81,7 @@ no lugar da foto.
 | 6 | Site montado, cantos retos, sem brilho, logo oficial e 5 tipografias | https://claude.ai/artifact/3FrMvZZ1JNNg8qgp2ccFHv |
 | 7 | 5 jeitos de usar o rosa da paleta, combinados com as 5 tipografias | https://claude.ai/artifact/2aH9BQTEhEzqoCTXTyHqhP |
 | 8 | Local, palestrantes flutuando, fundo gradual, combo, recibo e 5 versões de "O que você vai viver" | https://claude.ai/artifact/V2uzgkszBYnuMaJF7piAZz |
+| 9 | 5 versões do ingresso para destacar a compra, pilha de cartas no título e fotos nítidas | https://claude.ai/artifact/4cSxj5SnpQjs7LVNFQ9UMY |
 
 As páginas publicadas são privadas da conta do Lucas no Claude.
 
