@@ -51,11 +51,16 @@ no lugar da foto.
 - **Pedido:** recibo com miniaturas, quantidades e total (sem a frase "Você montou o combo").
 - **Mapas:** botões do Google Maps e do Waze com ícones desenhados, nunca emoji.
 - **Cards de conteúdo:** sem espaço vazio no meio; a altura acompanha o conteúdo.
-- **O que você vai viver:** cartas empilhadas. O título fica parado no topo e as cartas sobem
-  e se empilham logo abaixo dele, deixando sempre o nome de cada carta visível.
+- **O que você vai viver:** cartas empilhadas com `position: sticky` nativo (sem script na rolagem).
+  O título fica parado no topo, as cartas se empilham logo abaixo dele mostrando sempre o nome
+  de cada uma, e título e cartas saem juntos.
+- **Ingresso (tipografia):** uma escala só: títulos em Italiana ~44px, texto em Jost 400 16px,
+  detalhes em Jost 300 13px e etiquetas em maiúsculas espaçadas. Sem "Um por pessoa".
+  Botões de quantidade preenchidos (chocolate no ingresso, rosa nas camisas).
+- **Prévia da camisa:** o card que acompanha a rolagem termina num degradê transparente.
 - **Nitidez:** nunca ampliar imagem com CSS. Desenhar no tamanho maior e só reduzir, e usar
   as fotos na resolução original.
-- **Barra de baixo:** some quando a pessoa chega na parte de ingressos. Sem desfoque de fundo
+- **Barra de baixo (Inscrever-se):** sempre visível e na frente de tudo. Sem desfoque de fundo
   (pesa na rolagem do iPhone).
 - **Ingresso:** versão "em destaque" (opção 2 da rodada 9). O topo é um ingresso de papel com o
   preço grande e a quantidade; a camisa é um extra que liga num botão.
