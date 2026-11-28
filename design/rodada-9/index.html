@@ -210,6 +210,94 @@ a { color: inherit; }
 .day-n { margin-top: 16px; font-size: 13px; font-weight: 300; }
 .day-n b { font-weight: 500; }
 
+/* ===== perguntas frequentes (5 opções) ===== */
+.faq { padding-block: 40px 40px; }
+.fq-h { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.fq-h h3 { font-size: clamp(36px, 8cqw, 58px); line-height: 1; }
+.fqv { display: none; }
+.faq[data-fq="1"] .fq1, .faq[data-fq="2"] .fq2, .faq[data-fq="3"] .fq3, .faq[data-fq="4"] .fq4, .faq[data-fq="5"] .fq5 { display: block; }
+.ph { background: rgba(243, 201, 213, .7); box-shadow: 0 0 0 2px rgba(243, 201, 213, .7); color: var(--choc); font-style: normal; }
+.fq-note { margin-top: 18px; font-size: 12.5px; font-weight: 300; opacity: .8; }
+.fq-cta { margin-top: 26px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; background: var(--paper); box-shadow: var(--float); }
+.fq-cta b { display: block; font: 400 24px/1.1 var(--fd); -webkit-text-stroke: .02em currentColor; }
+.fq-cta small { font-size: 13px; font-weight: 300; }
+.fq-cta span.btn { background: var(--choc); color: var(--beach); padding: 14px 16px; font: 500 11.5px/1 var(--ft); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.ans { font-size: 15.5px; font-weight: 300; line-height: 1.6; }
+
+/* 1 acordeão */
+.acc1 { border-top: 1px solid rgba(72, 40, 28, .25); }
+.acc1 > div { border-bottom: 1px solid rgba(72, 40, 28, .25); }
+.acc1 button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border: 0; background: transparent; color: var(--choc); text-align: left; cursor: pointer; font: 400 17px/1.35 var(--ft); }
+.acc1 button i { width: 14px; height: 14px; position: relative; flex: none; }
+.acc1 button i::before, .acc1 button i::after { content: ""; position: absolute; left: 0; right: 0; top: 6.5px; height: 1px; background: currentColor; transition: transform .4s var(--ease); }
+.acc1 button i::after { transform: rotate(90deg); }
+.acc1 .open button i::after { transform: rotate(0deg); }
+.acc1 button:focus-visible { outline: 2px solid var(--choc); outline-offset: 2px; }
+.acc1 .pn { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+.acc1 .open .pn { grid-template-rows: 1fr; }
+.acc1 .pn > div { overflow: hidden; min-height: 0; }
+.acc1 .pn p { padding-bottom: 18px; max-width: 54ch; }
+
+/* 2 conversa */
+.chat2 { background: var(--paper); box-shadow: var(--float); padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 260px; max-height: 470px; overflow-y: auto; overscroll-behavior: contain; }
+.chat2 .who { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(72, 40, 28, .12); }
+.chat2 .who img { width: 54px; height: auto; }
+.chat2 .who small { font-size: 12px; font-weight: 300; opacity: .75; }
+.b2 { max-width: 86%; padding: 11px 14px; font-size: 15px; line-height: 1.5; font-weight: 300; animation: bIn .4s var(--ease) both; }
+.b2.a { align-self: flex-start; background: var(--beach); }
+.b2.q { align-self: flex-end; background: var(--choc); color: var(--beach); font-weight: 400; }
+.b2.typing { display: inline-flex; gap: 4px; }
+.b2.typing i { width: 6px; height: 6px; background: rgba(72, 40, 28, .5); animation: tdot 1s ease-in-out infinite; }
+.b2.typing i:nth-child(2) { animation-delay: .15s; } .b2.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes tdot { 50% { transform: translateY(-3px); opacity: .4; } }
+@keyframes bIn { from { opacity: 0; transform: translateY(8px); } }
+.qs2 { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 14px 0 2px; }
+.qs2::-webkit-scrollbar { display: none; }
+.qs2 button { flex: none; border: 1px solid rgba(72, 40, 28, .4); background: transparent; color: var(--choc); padding: 10px 13px; font: 400 13.5px/1 var(--ft); cursor: pointer; white-space: nowrap; }
+.qs2 button:disabled { opacity: .35; cursor: default; }
+
+/* 3 busca */
+.srch { display: flex; align-items: center; gap: 10px; border: 1px solid rgba(72, 40, 28, .4); padding: 0 14px; background: var(--paper); }
+.srch svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--choc); stroke-width: 1.6; }
+.srch input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 15px 0; font: 400 16px/1 var(--ft); color: var(--choc); outline: none; }
+.srch:focus-within { outline: 2px solid var(--choc); outline-offset: 2px; }
+.tags3 { display: flex; gap: 0; margin: 12px 0 8px; overflow-x: auto; scrollbar-width: none; border: 1px solid rgba(72, 40, 28, .25); }
+.tags3::-webkit-scrollbar { display: none; }
+.tags3 button { flex: 1 0 auto; border: 0; border-right: 1px solid rgba(72, 40, 28, .2); background: transparent; color: var(--choc); padding: 10px 12px; font: 500 11px/1 var(--ft); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+.tags3 button:last-child { border-right: 0; }
+.tags3 button[aria-pressed="true"] { background: var(--choc); color: var(--beach); }
+.res3 { font-size: 12.5px; font-weight: 300; opacity: .75; margin: 6px 0 4px; }
+mark { background: var(--pink); color: inherit; }
+.empty3 { padding: 22px 0; font-size: 15px; font-weight: 300; }
+
+/* 4 cartões que viram */
+.flip4 { display: flex; flex-direction: column; gap: 16px; }
+.fc { display: grid; perspective: 1200px; cursor: pointer; border: 0; padding: 0; background: transparent; text-align: left; color: var(--choc); font: inherit; }
+.fc > div { grid-area: 1 / 1; padding: 22px 22px 24px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .8s var(--ease); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; box-shadow: var(--float); min-height: 150px; }
+.fc .fr { background: var(--paper); }
+.fc .bk { background: var(--choc); color: var(--beach); transform: rotateY(180deg); }
+.fc .bk .ph { color: var(--choc); }
+.fc.on .fr { transform: rotateY(-180deg); }
+.fc.on .bk { transform: rotateY(0deg); }
+.fc b { font: 400 clamp(24px, 5.6cqw, 30px)/1.15 var(--fd); -webkit-text-stroke: .02em currentColor; }
+.fc .hint { display: flex; justify-content: space-between; align-items: center; }
+.fc .hint svg { width: 14px; height: 18px; fill: currentColor; }
+.fc:focus-visible { outline: 2px solid var(--choc); outline-offset: 4px; }
+
+/* 5 uma por vez */
+.one5 { background: var(--paper); box-shadow: var(--float); padding: 26px 22px 22px; display: flex; flex-direction: column; gap: 16px; min-height: 330px; }
+.one5 .cnt { display: flex; justify-content: space-between; align-items: center; }
+.one5 .bar5 { height: 2px; background: rgba(72, 40, 28, .12); }
+.one5 .bar5 i { display: block; height: 100%; background: var(--choc); transition: width .5s var(--ease); }
+.one5 b { font: 400 clamp(28px, 6.6cqw, 40px)/1.1 var(--fd); -webkit-text-stroke: .022em currentColor; }
+.one5 .body5 { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.one5 .body5.swap { animation: swapIn .5s var(--ease); }
+.one5 .nav5 { display: flex; justify-content: space-between; align-items: center; }
+.list5 { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; }
+.list5 button { width: 100%; text-align: left; border: 0; border-bottom: 1px solid rgba(72, 40, 28, .14); background: transparent; color: var(--choc); padding: 12px 0; font: 400 14.5px/1.35 var(--ft); cursor: pointer; display: flex; gap: 12px; opacity: .7; }
+.list5 button span { font: 500 11px/1.6 var(--ft); letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+.list5 button[aria-current="true"] { opacity: 1; font-weight: 500; }
+
 /* estrelas da AME nos espaços vazios */
 .blend, .foot { position: relative; }
 .deco { position: absolute; inset: 0; pointer-events: none; color: var(--choc); z-index: 0; }
@@ -538,7 +626,7 @@ a { color: inherit; }
   </header>
 
   <section class="sec" aria-labelledby="v-h">
-    <h2 id="v-h">O site montado</h2>
+    <h2 id="v-h">Perguntas frequentes em 5 versões</h2>
     <div class="pick" id="pick" role="group" aria-label="Versão do ingresso">
       <button type="button" data-tv="1">1 · Barra fixa</button><button type="button" data-tv="2">2 · Ingresso em destaque</button><button type="button" data-tv="3">3 · Compra primeiro</button><button type="button" data-tv="4">4 · Card claro</button><button type="button" data-tv="5">5 · Passo a passo</button>
     </div>
@@ -551,7 +639,11 @@ a { color: inherit; }
       <button type="button" data-g="1">1 · Linha do tempo</button><button type="button" data-g="2">2 · Programa impresso</button><button type="button" data-g="3">3 · Por horário</button><button type="button" data-g="4">4 · Por momentos</button><button type="button" data-g="5">5 · Dia em blocos</button>
     </div>
     <p class="now" id="nowP"></p>
-    <div class="jump"><button type="button" data-go="pv">Ir para a seção</button><button type="button" data-go="loc">Ir para o local</button><button type="button" data-go="spk">Ir para as palestrantes</button><button type="button" data-go="prog">Ir para a programação</button><button type="button" data-go="buy">Ir para o ingresso</button><button type="button" data-go="top">Voltar ao topo</button></div>
+    <div class="pick" id="pickF" role="group" aria-label="Versão das perguntas frequentes">
+      <button type="button" data-f="1">1 · Lista que abre</button><button type="button" data-f="2">2 · Conversa</button><button type="button" data-f="3">3 · Com busca</button><button type="button" data-f="4">4 · Cartões que viram</button><button type="button" data-f="5">5 · Uma por vez</button>
+    </div>
+    <p class="now" id="nowF"></p>
+    <div class="jump"><button type="button" data-go="pv">Ir para a seção</button><button type="button" data-go="loc">Ir para o local</button><button type="button" data-go="spk">Ir para as palestrantes</button><button type="button" data-go="prog">Ir para a programação</button><button type="button" data-go="buy">Ir para o ingresso</button><button type="button" data-go="faq">Ir para as perguntas</button><button type="button" data-go="top">Voltar ao topo</button></div>
 
     <div class="mock" data-mock id="main">
       <div class="bar"><i></i><i></i><i></i><span>ame27.com.br</span><em>role ↓</em></div>
@@ -638,6 +730,18 @@ a { color: inherit; }
         </section>
 
         <div class="blend bl-pb" aria-hidden="true"></div>
+        <section class="faq" id="faq" data-bg="beach" data-fq="1">
+          <div class="col">
+            <div class="fq-h"><span class="lbl">Perguntas frequentes</span><h3 class="disp">Ficou alguma dúvida?</h3></div>
+            <div class="fqv fq1"><div class="acc1" id="acc1"></div></div>
+            <div class="fqv fq2"><div class="chat2" id="chat2"><div class="who"><img src="img/logo-choc.png" alt="ame" width="1400" height="441"><small>Toque numa pergunta abaixo</small></div></div><div class="qs2" id="qs2"></div></div>
+            <div class="fqv fq3"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q3" type="search" placeholder="Buscar: camisa, Pix, estacionamento…" aria-label="Buscar nas perguntas"></label><div class="tags3" id="tags3"></div><p class="res3" id="res3"></p><div class="acc1" id="acc3"></div></div>
+            <div class="fqv fq4"><div class="flip4" id="flip4"></div></div>
+            <div class="fqv fq5"><div class="one5"><div class="cnt"><span class="lbl" id="c5"></span><span class="lbl" id="t5"></span></div><div class="bar5"><i id="b5"></i></div><div class="body5" id="body5"></div><div class="nav5"><span class="lbl">Deslize ou use as setas</span><div class="arrows"><button class="arr" type="button" data-p5="-1" aria-label="Anterior">←</button><button class="arr" type="button" data-p5="1" aria-label="Próxima">→</button></div></div></div><ol class="list5" id="list5"></ol></div>
+            <p class="fq-note">Os trechos <span class="ph">destacados em rosa</span> ainda dependem da organização.</p>
+            <div class="fq-cta"><div><b>Não achou sua resposta?</b><small>A gente responde pelo <span class="ph">WhatsApp ou Instagram</span>.</small></div><span class="btn">Falar com a gente</span></div>
+          </div>
+        </section>
         <footer class="foot" data-bg="beach"><div class="deco" aria-hidden="true"><svg class="one" style="--s:40px;right:16%;top:34%"><use href="#star2"/></svg><div class="flow" style="--ft:10%;--fh:60%"></div></div><div class="col" style="display:flex;flex-direction:column;gap:16px"><img src="img/logo-choc.png" alt="ame" width="1400" height="441"><span class="lbl">15 de março de 2027 · 13h30 · Teatro Tupinambá, Vila de Abrantes</span></div></footer>
 
         <div class="dock lbl" id="dock"><span class="b1">Inscrever-se</span><span class="b2"><span class="play"></span>Trailer</span></div>
@@ -1027,6 +1131,101 @@ a { color: inherit; }
   }
   document.getElementById("pickP").addEventListener("click", function (e) { var b = e.target.closest("button[data-g]"); if (b) { setPG(b.getAttribute("data-g")); scrollTo("prog"); } });
 
+  // ===== perguntas frequentes
+  var FAQ = [
+    { tg: "dia", q: "Quando e onde vai ser o AME?", a: "No dia 15 de março de 2027, das 13h30 às 18h45, no Teatro Tupinambá, dentro do Colégio Estadual de Tempo Integral de Vila de Abrantes (Av. Tiradentes, 960, Camaçari, BA)." },
+    { tg: "dia", q: "Quem pode participar?", a: "O AME é uma tarde para mulheres. [[Idade mínima e se menores precisam de acompanhante]]." },
+    { tg: "ingresso", q: "Como compro o ingresso?", a: "Pelo botão Inscrever-se, aqui no site. Você escolhe quantos ingressos quer e finaliza o pagamento em [[plataforma de pagamento]], por [[formas de pagamento]]." },
+    { tg: "ingresso", q: "Posso comprar para outras pessoas?", a: "Pode. É só escolher a quantidade de ingressos na hora da compra. [[Se cada pessoa precisa de um nome no ingresso]]." },
+    { tg: "camisa", q: "Como funciona a camisa?", a: "A camisa é opcional e vem em rosa ou marrom, do P ao XG. Dá para levar mais de uma e escolher a cor e o tamanho de cada. Os pedidos vão até [[data limite]] e a retirada é [[local e horário da retirada]]." },
+    { tg: "camisa", q: "Qual tamanho escolher?", a: "Confira a tabela de medidas antes de escolher: [[medidas de cada tamanho]]." },
+    { tg: "ingresso", q: "Posso cancelar ou trocar?", a: "[[Política de cancelamento, reembolso e troca de tamanho da camisa]]." },
+    { tg: "dia", q: "Vai ter comida?", a: "A programação tem uma pausa de 30 minutos para o lanche. [[Se o lanche está incluso no ingresso]]." },
+    { tg: "local", q: "Como chego lá?", a: "O teatro fica na Av. Tiradentes, 960, em Vila de Abrantes. Os botões de Google Maps e Waze, na parte Onde e quando, abrem a rota no seu celular. [[Estacionamento]]." },
+    { tg: "local", q: "O local tem acessibilidade?", a: "[[Acessibilidade do teatro: rampa, banheiro adaptado e lugares reservados]]." }
+  ];
+  function ans(s) { return s.replace(/\[\[(.+?)\]\]/g, '<span class="ph">$1</span>'); }
+  function accHTML(list, openFirst, term) {
+    return list.map(function (x, i) {
+      var q = x.q, a = ans(x.a);
+      if (term) { var re = new RegExp("(" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"); q = q.replace(re, "<mark>$1</mark>"); a = a.replace(/(<[^>]+>)|([^<]+)/g, function (m0, tag, txt) { return tag || txt.replace(re, "<mark>$1</mark>"); }); }
+      return '<div class="' + (openFirst && i === 0 ? "open" : "") + '"><button type="button" aria-expanded="' + (openFirst && i === 0) + '"><span>' + q + '</span><i aria-hidden="true"></i></button><div class="pn"><div><p class="ans">' + a + "</p></div></div></div>";
+    }).join("");
+  }
+  function accClicks(root) {
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var it = b.parentElement, open = !it.classList.contains("open");
+      it.classList.toggle("open", open); b.setAttribute("aria-expanded", open);
+      setTimeout(function () { measure(); upd(); }, 550);
+    });
+  }
+  // 1 lista que abre
+  var acc1 = document.getElementById("acc1"); acc1.innerHTML = accHTML(FAQ, true); accClicks(acc1);
+  // 2 conversa
+  var chat2 = document.getElementById("chat2"), qs2 = document.getElementById("qs2"), busy2 = false;
+  qs2.innerHTML = FAQ.map(function (x, i) { return '<button type="button" data-i="' + i + '">' + x.q + "</button>"; }).join("");
+  function say2(cls, html) { var d = document.createElement("div"); d.className = "b2 " + cls; d.innerHTML = html; chat2.appendChild(d); chat2.scrollTop = chat2.scrollHeight; return d; }
+  say2("a", "Oi! Escolhe uma pergunta aqui embaixo que eu te respondo.");
+  qs2.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-i]"); if (!b || busy2) return;
+    var x = FAQ[+b.getAttribute("data-i")]; busy2 = true; b.disabled = true;
+    say2("q", x.q);
+    var ty = say2("a typing", "<i></i><i></i><i></i>");
+    setTimeout(function () { ty.remove(); say2("a", ans(x.a)); busy2 = false; }, reduce ? 0 : 800);
+  });
+  // 3 com busca
+  var TAGS = [["todas", "Todas"], ["ingresso", "Ingresso"], ["camisa", "Camisa"], ["dia", "O dia"], ["local", "Local"]], tag3 = "todas";
+  var tags3 = document.getElementById("tags3"), q3 = document.getElementById("q3"), acc3 = document.getElementById("acc3"), res3 = document.getElementById("res3");
+  tags3.innerHTML = TAGS.map(function (x) { return '<button type="button" data-t="' + x[0] + '">' + x[1] + "</button>"; }).join("");
+  function norm(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function render3() {
+    var term = q3.value.trim(), nt = norm(term);
+    $$("button", tags3).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === tag3); });
+    var list = FAQ.filter(function (x) { return (tag3 === "todas" || x.tg === tag3) && (!nt || norm(x.q + " " + x.a).indexOf(nt) >= 0); });
+    acc3.innerHTML = list.length ? accHTML(list, !!term, term) : '<p class="empty3">Nada encontrado para "' + term.replace(/</g, "&lt;") + '". Fale com a gente pelo botão abaixo.</p>';
+    res3.textContent = list.length + (list.length === 1 ? " pergunta" : " perguntas");
+  }
+  tags3.addEventListener("click", function (e) { var b = e.target.closest("button[data-t]"); if (b) { tag3 = b.getAttribute("data-t"); render3(); } });
+  q3.addEventListener("input", render3); accClicks(acc3); render3();
+  // 4 cartões que viram
+  var flip4 = document.getElementById("flip4");
+  flip4.innerHTML = FAQ.map(function (x) {
+    return '<button type="button" class="fc" aria-pressed="false"><div class="fr"><b>' + x.q + '</b><span class="hint"><span class="lbl">Toque para ver</span><svg viewBox="0 0 24 32" aria-hidden="true"><use href="#star2"/></svg></span></div><div class="bk"><p class="ans">' + ans(x.a) + '</p><span class="lbl">Toque para voltar</span></div></button>';
+  }).join("");
+  flip4.addEventListener("click", function (e) { var c = e.target.closest(".fc"); if (!c) return; var on = !c.classList.contains("on"); c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
+  // 5 uma por vez
+  var c5 = 0, body5 = document.getElementById("body5"), list5 = document.getElementById("list5");
+  list5.innerHTML = FAQ.map(function (x, i) { return '<li><button type="button" data-i="' + i + '"><span>' + (i < 9 ? "0" : "") + (i + 1) + "</span>" + x.q + "</button></li>"; }).join("");
+  function show5(i) {
+    c5 = (i + FAQ.length) % FAQ.length; var x = FAQ[c5];
+    document.getElementById("c5").textContent = (c5 < 9 ? "0" : "") + (c5 + 1) + " / " + FAQ.length;
+    document.getElementById("t5").textContent = TAGS.filter(function (t) { return t[0] === x.tg; })[0][1];
+    document.getElementById("b5").style.width = ((c5 + 1) / FAQ.length * 100) + "%";
+    body5.innerHTML = "<b>" + x.q + '</b><p class="ans">' + ans(x.a) + "</p>";
+    body5.classList.remove("swap"); void body5.offsetWidth; body5.classList.add("swap");
+    $$("button", list5).forEach(function (b, k) { b.setAttribute("aria-current", k === c5); });
+  }
+  list5.addEventListener("click", function (e) { var b = e.target.closest("button[data-i]"); if (b) show5(+b.getAttribute("data-i")); });
+  $$("[data-p5]").forEach(function (b) { b.addEventListener("click", function () { show5(c5 + +b.getAttribute("data-p5")); }); });
+  (function () { var x0 = null; body5.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true }); body5.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show5(c5 + (dx < 0 ? 1 : -1)); x0 = null; }); })();
+  show5(0);
+  var FQV = {
+    1: { n: "Lista que abre", d: "As perguntas em lista; tocando numa, a resposta se abre embaixo. É o formato mais conhecido e o mais rápido de usar." },
+    2: { n: "Conversa", d: "A pessoa toca numa pergunta e ela aparece como mensagem, com o AME respondendo logo depois, como no WhatsApp." },
+    3: { n: "Com busca", d: "Uma busca no topo e filtros por assunto (Ingresso, Camisa, O dia, Local). A palavra buscada fica marcada na resposta." },
+    4: { n: "Cartões que viram", d: "Cada pergunta é um cartão. Tocando, ele gira e mostra a resposta do outro lado." },
+    5: { n: "Uma por vez", d: "Uma pergunta grande de cada vez, com setas e deslize para passar, e a lista completa embaixo para pular direto." }
+  };
+  var faqEl = document.getElementById("faq"), nowF = document.getElementById("nowF");
+  function setFQ(k) {
+    faqEl.setAttribute("data-fq", k);
+    $$("#pickF button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-f") === String(k)); });
+    nowF.innerHTML = "<b>" + FQV[k].n + ":</b> " + FQV[k].d;
+    measure(); upd();
+  }
+  document.getElementById("pickF").addEventListener("click", function (e) { var b = e.target.closest("button[data-f]"); if (b) { setFQ(b.getAttribute("data-f")); scrollTo("faq"); } });
+
   // ===== estrelas
   $$(".flow").forEach(function (f) {
     var h = "";
@@ -1055,6 +1254,7 @@ a { color: inherit; }
   setStars(2);
 
   setPG(1);
+  setFQ(1);
   setPV(1);
   setTimeout(function () { measure(); upd(); }, 400);
 })();

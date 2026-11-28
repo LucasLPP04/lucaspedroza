@@ -90,6 +90,10 @@ no lugar da foto.
 
 ## Pendente
 
+- Escolher a versão das Perguntas frequentes (lista que abre, conversa, com busca, cartões que
+  viram ou uma por vez) e completar as respostas destacadas em rosa: idade mínima, plataforma e formas
+  de pagamento, nome no ingresso, prazo e retirada da camisa, medidas, política de cancelamento e
+  troca, lanche incluso, estacionamento, acessibilidade e o contato (WhatsApp ou Instagram).
 0. Programação: faltam o horário da oração de abertura, o término da palestra da Jailana, o horário
    do lanche e o tema da Itila Graciela.
 1. Vídeo de anúncio para o fundo do topo (10 a 20 s, sem som, de preferência vertical).
