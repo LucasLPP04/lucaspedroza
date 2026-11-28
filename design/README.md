@@ -9,6 +9,21 @@ arquivos esperados são `img/joana.webp`, `img/mabel.webp`, `img/jailana.webp` e
 ficam no Drive, na pasta "AME 2027". Sem elas, os carrosséis mostram um espaço vazio
 no lugar da foto.
 
+## Dados do evento (confirmados)
+
+- **Data:** 20 de março de 2027, das 13h30 às 18h45, no Teatro Tupinambá (Vila de Abrantes, Camaçari).
+- **Preços:** ingresso R$ 97; camisa R$ 70; combo de uma rosa + uma marrom R$ 120.
+- **Compra:** ingressos e camisas separados, sem limite de quantidade. Ingresso nominal, com QR code
+  para entrar na recepção. O carrinho fica salvo no navegador se a pessoa sair e voltar.
+- **Camisa:** retirada por Uber Flash pedido pela cliente ou na Barbearia Dhuiack (Rua do Cemitério,
+  Vila de Abrantes, Camaçari).
+- **Cancelamento e trocas:** antes de pagar, pode desistir a qualquer momento; depois, reembolso,
+  devolução e troca de tamanho por mensagem no Instagram.
+- **Lanche:** vendido no local e pago na hora (áudio da Sara).
+- **Instagram:** @amexcelente.
+- **Vozes do AME (carrossel):** Sara Fathel (idealizadora), Jayana Moreira (louvor), Joana Lopo,
+  Mabel Souza, Carli Guardiani, Jailana Reis (palestrantes), Anielly e Banda (louvor), Itila Graciela.
+
 ## Como trabalhamos
 
 - Toda rodada traz **5 opções**. O Lucas diz o que gostou e a próxima rodada parte disso.
