@@ -67,7 +67,10 @@ no lugar da foto.
 - **Ingresso (tipografia):** uma escala só: títulos em Italiana ~44px, texto em Jost 400 16px,
   detalhes em Jost 300 13px e etiquetas em maiúsculas espaçadas. Sem "Um por pessoa".
   Botões de quantidade preenchidos (chocolate no ingresso, rosa nas camisas).
-- **Prévia da camisa:** o card que acompanha a rolagem termina num degradê transparente.
+- **Prévia da camisa:** o card que acompanha a rolagem termina num degradê transparente que não
+  bloqueia os toques nos botões de baixo. A camisa não muda de tamanho; o tamanho escolhido
+  aparece embaixo, à direita, na linha do Frente/Costas.
+- **Linhas:** nas linhas de texto do card, só a linha de baixo (sem linha em cima).
 - **Nitidez:** nunca ampliar imagem com CSS. Desenhar no tamanho maior e só reduzir, e usar
   as fotos na resolução original.
 - **Barra de baixo (Inscrever-se):** sempre visível e na frente de tudo. Sem desfoque de fundo
