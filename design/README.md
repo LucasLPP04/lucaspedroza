@@ -55,7 +55,13 @@ no lugar da foto.
   e se empilham logo abaixo dele, deixando sempre o nome de cada carta visível.
 - **Nitidez:** nunca ampliar imagem com CSS. Desenhar no tamanho maior e só reduzir, e usar
   as fotos na resolução original.
-- **Barra de baixo:** some quando a pessoa chega na parte de ingressos.
+- **Barra de baixo:** some quando a pessoa chega na parte de ingressos. Sem desfoque de fundo
+  (pesa na rolagem do iPhone).
+- **Ingresso:** versão "em destaque" (opção 2 da rodada 9). O topo é um ingresso de papel com o
+  preço grande e a quantidade; a camisa é um extra que liga num botão.
+- **Carrossel:** cada arraste passa só uma palestrante.
+- **Fluidez:** nada de medir a página durante a rolagem (só conta com medidas guardadas), o
+  vídeo do topo pausa quando sai da tela e a pilha de cartas é curta, para chegar logo na próxima seção.
 - **Monica Rodrigues** é patrocinadora, não palestrante.
 - **Celular:** a página não pode correr para os lados, e os carrosséis seguem o dedo.
 - **Propósito:** Manifesto (opção 1 da rodada 5), frases curtas que aparecem uma por vez.
@@ -64,10 +70,8 @@ no lugar da foto.
 
 ## Pendente
 
-1. Escolher a versão do ingresso (rodada 9): barra fixa, ingresso em destaque, compra primeiro,
-   card claro ou passo a passo.
-2. Foto do Teatro Tupinambá para o fundo do "Onde e quando".
-3. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
+1. Foto do Teatro Tupinambá para o fundo do "Onde e quando".
+2. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
 
 ## Rodadas
 

@@ -45,6 +45,7 @@ a { color: inherit; }
 .pick button:focus-visible { outline: 2px solid var(--fg); outline-offset: -4px; }
 .now { font-size: 14px; color: var(--muted); min-height: 3em; }
 .now b { color: var(--fg); font-weight: 500; }
+#pick, #now { display: none; }
 .jump { display: flex; gap: 8px; flex-wrap: wrap; }
 .jump button { border: 1px solid var(--line); background: transparent; color: var(--fg); padding: 8px 12px; font: 500 12px/1 var(--ft); cursor: pointer; }
 
@@ -75,6 +76,8 @@ a { color: inherit; }
 @keyframes d1 { to { transform: translate(14%, -8%) scale(1.1); } }
 @keyframes d2 { to { transform: translate(-16%, 10%) scale(.9); } }
 @keyframes d3 { to { transform: translate(-10%, -6%) scale(1.15); } }
+.screen.past-hero .hero .vid { visibility: hidden; }
+.screen.past-hero .hero .vid * { animation-play-state: paused; }
 .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25, 12, 8, .25), rgba(25, 12, 8, .05) 40%, rgba(25, 12, 8, .55)); }
 .hero-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding-bottom: 50px; text-align: center; }
 .hero-in img { width: min(78%, 560px); height: auto; }
@@ -85,7 +88,7 @@ a { color: inherit; }
 .hero-top { position: absolute; top: 18px; left: 0; right: 0; display: flex; justify-content: space-between; padding-inline: 22px; }
 
 .dock { position: sticky; bottom: 16px; z-index: 6; width: max-content; max-width: calc(100% - 24px); margin: 0 auto 16px; display: flex; align-items: stretch; color: var(--beach);
-  background: rgba(30, 16, 11, .28); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(245, 241, 230, .35); transition: background .5s, color .5s, border-color .5s; }
+  background: rgba(30, 16, 11, .55); border: 1px solid rgba(245, 241, 230, .35); transition: background .5s, color .5s, border-color .5s; }
 .dock > * { display: flex; align-items: center; padding: 14px 16px; white-space: nowrap; }
 .dock .b1 { background: var(--beach); color: var(--choc); cursor: pointer; transition: background .5s, color .5s; }
 .dock .b2 { cursor: pointer; gap: 8px; }
@@ -135,13 +138,13 @@ a { color: inherit; }
 .thumbs img { width: 100%; height: 100%; object-fit: cover; }
 
 /* 1 cartas empilhadas: o título fica parado e as cartas sobem e se empilham embaixo dele */
-.stw { position: relative; height: 2200px; }
+.stw { position: relative; height: 1450px; }
 .stp { position: sticky; top: 0; height: 700px; overflow: hidden; display: flex; flex-direction: column; }
 .stp .pv-h { padding-block: 52px 22px; flex: none; }
 .stp > .col { flex: 1; display: flex; }
 .stp > .col.pv-h { flex: none; }
 .sta { position: relative; flex: 1; }
-.scard { position: absolute; left: 0; right: 0; top: 0; padding: 22px 24px 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--float); will-change: transform; }
+.scard { position: absolute; left: 0; right: 0; top: 0; backface-visibility: hidden; padding: 22px 24px 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--float); will-change: transform; }
 .scard.c1 { background: var(--paper); } .scard.c2 { background: var(--choc); color: var(--beach); } .scard.c3 { background: var(--beach); }
 .scard .word { font-size: clamp(36px, 8cqw, 60px); }
 
@@ -403,11 +406,11 @@ a { color: inherit; }
     <span class="eyebrow">AME 27 · rodada 9</span>
     <h1>A compra em primeiro plano</h1>
     <p>A parte de ingressos ganhou 5 versões para dar destaque ao que mais importa: comprar. Troque nos botões abaixo, e a tela vai direto para o ingresso. Também arrumei a pilha de cartas, que agora começa logo abaixo do título, e a nitidez das fotos.</p>
-    <div class="ok"><span>Pilha começa no título</span><span>Fotos nítidas de novo</span><span>Barra de baixo some no ingresso</span><span>5 versões da compra</span></div>
+    <div class="ok"><span>Ingresso em destaque</span><span>Pilha começa no título</span><span>Fotos nítidas de novo</span><span>Barra de baixo some no ingresso</span><span>5 versões da compra</span></div>
   </header>
 
   <section class="sec" aria-labelledby="v-h">
-    <h2 id="v-h">O ingresso em 5 versões</h2>
+    <h2 id="v-h">Ingresso aprovado: em destaque</h2>
     <div class="pick" id="pick" role="group" aria-label="Versão do ingresso">
       <button type="button" data-tv="1">1 · Barra fixa</button><button type="button" data-tv="2">2 · Ingresso em destaque</button><button type="button" data-tv="3">3 · Compra primeiro</button><button type="button" data-tv="4">4 · Card claro</button><button type="button" data-tv="5">5 · Passo a passo</button>
     </div>
@@ -553,60 +556,50 @@ a { color: inherit; }
     new IntersectionObserver(function (es) { es.forEach(function (e) { main.classList.toggle("run", e.isIntersecting); if (e.isIntersecting) main.classList.add("in"); }); }, { threshold: 0.05 }).observe(main);
   } else main.classList.add("run", "in");
 
-  // ===== fundo que muda aos poucos
-  var COL = { beach: [245, 241, 230], pink: [243, 201, 213] };
-  var secs = [];
-  function measure() { secs = $$("[data-bg]", scr).filter(function (s) { return s.offsetHeight > 0; }).map(function (s) { return { top: s.offsetTop, h: s.offsetHeight, c: COL[s.getAttribute("data-bg")] }; }); }
-  function smooth(t) { return t * t * (3 - 2 * t); }
-  function bg() {
-    var H = scr.clientHeight, y = scr.scrollTop + H * 0.6, W = H * 0.45, c = secs[0].c;
-    for (var i = 0; i < secs.length; i++) { if (y >= secs[i].top) c = secs[i].c; }
-    for (var j = 1; j < secs.length; j++) {
-      var b = secs[j].top;
-      if (y > b - W && y < b + W) { var t = smooth(clamp((y - (b - W)) / (2 * W))), a = secs[j - 1].c, z = secs[j].c; c = [0, 1, 2].map(function (k) { return Math.round(a[k] + (z[k] - a[k]) * t); }); break; }
-    }
-    scr.style.backgroundColor = "rgb(" + c.join(",") + ")";
-  }
-
-  // ===== rolagem
+  // ===== rolagem (as medidas ficam guardadas; durante a rolagem só se faz conta)
   var say = document.getElementById("say");
   say.innerHTML = say.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w">' + w + "</span>"; }).join(" ");
+  var ws = $$(".w", say);
   var dock = document.getElementById("dock"), hero = document.getElementById("hero"), mf = document.getElementById("mf");
   var lines = $$(".mf-lines span", mf), bars = $$(".mf-rail i", mf);
-  function prog(sec) { var t = sec.getBoundingClientRect().top - scr.getBoundingClientRect().top; return clamp(-t / (sec.offsetHeight - scr.clientHeight)); }
+  var M = {}, last = {};
+  function measure() {
+    var stw = document.getElementById("stw"), buy = document.getElementById("buy");
+    M.H = scr.clientHeight; M.heroH = hero.offsetHeight;
+    M.sayT = say.offsetTop; M.sayH = say.offsetHeight;
+    M.mfT = mf.offsetTop; M.mfH = mf.offsetHeight;
+    M.stT = stw.offsetTop; M.stH = stw.offsetHeight;
+    M.cards = $$(".scard"); M.AH = document.getElementById("stack").clientHeight;
+    M.buyT = buy.offsetTop; M.buyH = buy.offsetHeight;
+    last = {};
+  }
+  function prog(T, Hs) { return clamp((scr.scrollTop - T) / (Hs - M.H)); }
   function upd() {
-    var H = scr.clientHeight, top0 = scr.getBoundingClientRect().top;
-    var ws = say.querySelectorAll(".w"), t = say.getBoundingClientRect().top - top0;
-    var p = reduce ? 1 : clamp((H * 0.92 - t) / (say.offsetHeight + H * 0.35)), k = Math.round(p * ws.length * 1.08);
-    for (var i = 0; i < ws.length; i++) ws[i].classList.toggle("on", i < k);
-    var pm = reduce ? 1 : prog(mf), km = Math.min(lines.length - 1, Math.floor(pm * lines.length * 0.999));
-    lines.forEach(function (l, i) { l.classList.toggle("on", i === km); l.classList.toggle("out", i < km); });
-    bars.forEach(function (b, i) { b.style.setProperty("--f", clamp(pm * bars.length - i).toFixed(3)); });
-    dock.classList.toggle("light", scr.scrollTop > hero.offsetHeight - H + 40);
-    var bz = document.getElementById("buy").getBoundingClientRect(), bt = bz.top - top0;
-    dock.classList.toggle("away", bt < H * 0.75 && bt + bz.height > H * 0.25);
-    var pv = scr.getAttribute("data-pv");
-    if (pv === "1") {
-      var stw = document.getElementById("stw"), cs = $$(".scard"), area = document.getElementById("stack"), AH = area.clientHeight, ps = reduce ? 1 : prog(stw), STRIP = 78;
-      cs.forEach(function (c, i) {
-        var tt = i === 0 ? 1 : clamp((ps - 0.06 - (i - 1) * 0.38) / 0.32); tt = 1 - Math.pow(1 - tt, 3);
-        var y = i * STRIP + (1 - tt) * (AH + 30 - i * STRIP);
-        c.style.transform = "translateY(" + y.toFixed(1) + "px)";
+    if (!M.H) measure();
+    var st = scr.scrollTop, H = M.H;
+    var past = st > M.heroH; if (past !== last.past) { scr.classList.toggle("past-hero", past); last.past = past; }
+    var tt0 = M.sayT - st, p = reduce ? 1 : clamp((H * 0.92 - tt0) / (M.sayH + H * 0.35)), k = Math.round(p * ws.length * 1.08);
+    if (k !== last.k) { for (var i = 0; i < ws.length; i++) ws[i].classList.toggle("on", i < k); last.k = k; }
+    if (st > M.mfT - H && st < M.mfT + M.mfH) {
+      var pm = reduce ? 1 : prog(M.mfT, M.mfH), km = Math.min(lines.length - 1, Math.floor(pm * lines.length * 0.999));
+      if (km !== last.km) { lines.forEach(function (l, i) { l.classList.toggle("on", i === km); l.classList.toggle("out", i < km); }); last.km = km; }
+      bars.forEach(function (b, i) { b.style.setProperty("--f", clamp(pm * bars.length - i).toFixed(3)); });
+    }
+    var light = st > M.heroH - H + 40; if (light !== last.light) { dock.classList.toggle("light", light); last.light = light; }
+    var bt = M.buyT - st, away = bt < H * 0.75 && bt + M.buyH > H * 0.25; if (away !== last.away) { dock.classList.toggle("away", away); last.away = away; }
+    var ps = reduce ? 1 : prog(M.stT, M.stH);
+    if (ps !== last.ps) {
+      last.ps = ps;
+      M.cards.forEach(function (c, i) {
+        var tt = i === 0 ? 1 : clamp((ps - (i - 1) * 0.45) / 0.4); tt = 1 - Math.pow(1 - tt, 3);
+        var y = i * 78 + (1 - tt) * (M.AH + 30 - i * 78);
+        c.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
       });
-    } else if (pv === "2") {
-      var pb = document.getElementById("pb"), li = $$("#pbList li"), pp = reduce ? 0 : prog(pb), a = Math.min(li.length - 1, Math.floor(pp * li.length * 0.999));
-      li.forEach(function (l, i) { l.classList.toggle("on", i === a); });
-    } else if (pv === "3") {
-      $$(".fcard").forEach(function (c, i) { if (!c.classList.contains("in") && c.getBoundingClientRect().top - top0 < H * 0.88) { c.style.transitionDelay = (i % 3) * 90 + "ms"; c.classList.add("in"); } });
-    } else if (pv === "4") {
-      $$(".vword").forEach(function (v) { var r = v.getBoundingClientRect().top - top0; v.style.setProperty("--vx", (20 + clamp(1 - r / H) * 60).toFixed(1) + "%"); });
-    } else if (pv === "5") {
-      var hz = document.getElementById("hz"), tr = document.getElementById("hzTrack"), ph = reduce ? 0 : prog(hz), max = Math.max(0, tr.scrollWidth - scr.clientWidth);
-      tr.style.transform = "translateX(" + (-ph * max).toFixed(1) + "px)"; document.getElementById("hzBar").style.width = (ph * 100).toFixed(1) + "%";
     }
   }
   var q = false; scr.addEventListener("scroll", function () { if (!q) { q = true; requestAnimationFrame(function () { q = false; upd(); }); } }, { passive: true });
   window.addEventListener("resize", function () { measure(); upd(); });
+  window.addEventListener("load", function () { measure(); upd(); });
 
   // inclinação dos cards flutuantes
   $$("[data-tilt]").forEach(function (c) {
@@ -657,8 +650,8 @@ a { color: inherit; }
     dl.forEach(function (d, k) { d.onclick = function () { go(k); }; });
     var x0 = null, dx = 0, pid = null;
     cf.addEventListener("pointerdown", function (e) { x0 = e.clientX; dx = 0; pid = e.pointerId; try { cf.setPointerCapture(pid); } catch (er) {} cf.classList.add("dragging"); });
-    cf.addEventListener("pointermove", function (e) { if (x0 === null || e.pointerId !== pid) return; dx = e.clientX - x0; place(cur - dx / (CW * 0.9)); });
-    function end() { if (x0 === null) return; cf.classList.remove("dragging"); var w = CW * 0.9, st = Math.round(-dx / w); if (st === 0 && Math.abs(dx) > 30) st = dx < 0 ? 1 : -1; x0 = null; go(cur + st); }
+    cf.addEventListener("pointermove", function (e) { if (x0 === null || e.pointerId !== pid) return; dx = e.clientX - x0; place(cur - Math.max(-1, Math.min(1, dx / (CW * 2.2)))); });
+    function end() { if (x0 === null) return; cf.classList.remove("dragging"); var st = Math.abs(dx) > 30 ? (dx < 0 ? 1 : -1) : 0; x0 = null; go(cur + st); }
     cf.addEventListener("pointerup", end); cf.addEventListener("pointercancel", end);
     go(0);
   })(document.getElementById("cover"));
@@ -666,7 +659,7 @@ a { color: inherit; }
   // ===== ingresso
   var SIZES = ["P", "M", "G", "GG", "XG"], COR = { rosa: "Rosa", marrom: "Marrom" };
   var SZ = { P: 0.74, M: 0.81, G: 0.88, GG: 0.94, XG: 1 };
-  var S = { tv: 1, st: 1, ing: 1, camisa: "sim", vista: "frente", act: 0, shirts: [{ cor: "rosa", tam: "M" }, { cor: "marrom", tam: "G" }] };
+  var S = { tv: 2, st: 1, ing: 1, camisa: "sim", vista: "frente", act: 0, shirts: [{ cor: "rosa", tam: "M" }, { cor: "marrom", tam: "G" }] };
   var TICKET_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7v10" stroke-dasharray="1.5 1.5"/></svg>';
   var AR = '<span class="ar" aria-hidden="true">→</span>';
   var root = document.getElementById("tkroot");
@@ -782,7 +775,7 @@ a { color: inherit; }
     render(); relayout();
   }
   document.getElementById("pick").addEventListener("click", function (e) { var b = e.target.closest("button[data-tv]"); if (b) { setTV(b.getAttribute("data-tv")); scrollTo("buy"); } });
-  setTV(1);
+  setTV(2);
 
   setPV(1);
   setTimeout(function () { measure(); upd(); }, 400);
