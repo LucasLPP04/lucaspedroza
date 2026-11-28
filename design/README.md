@@ -12,7 +12,7 @@ no lugar da foto.
 ## Como trabalhamos
 
 - Toda rodada traz **5 opções**. O Lucas diz o que gostou e a próxima rodada parte disso.
-- Tudo é pensado primeiro para a tela do celular.
+- Tudo é pensado primeiro para a tela do celular; a prévia abre sempre na largura de um celular.
 - Paleta oficial: Bitter Chocolate `#48281C`, Oh So Pink `#F3C9D5`, White Beach `#F5F1E6`.
   O vinho `#5E1B2E` dos cards ainda não foi aprovado como cor de apoio.
 - Tipografia aprovada: **Ateliê**, com Italiana nos títulos e Jost no texto (leve, 300)
@@ -50,8 +50,8 @@ no lugar da foto.
 - **Espaçamento:** seções mais próximas (degradês de 220px e paddings menores).
 - **Cartas empilhadas:** parecem flutuar uma sobre a outra: sombra projetada para cima sobre a
   carta de baixo, e as cartas de baixo um pouco mais estreitas.
-- **Perguntas frequentes:** lista que abre (opção 1 de 5), com 10 perguntas e o bloco "Não achou
-  sua resposta? Falar com a gente" no fim.
+- **Perguntas frequentes:** lista que abre (opção 1 de 5), todas fechadas no início, com 10 perguntas
+  e o bloco "Não achou sua resposta? Falar com a gente" no fim (texto em cima, botão embaixo).
 - **Programação:** linha do tempo (opção 1 de 5). Uma linha vertical que se enche enquanto a
   pessoa desce, acendendo cada momento da tarde. Horários do documento PROGRAMAÇÃO do Drive.
 - **Compra:** toda a área do ingresso e do recibo em Jost (fonte normal), para passar seriedade.
@@ -73,7 +73,7 @@ no lugar da foto.
   Botões de quantidade preenchidos (chocolate no ingresso, rosa nas camisas).
 - **Prévia da camisa:** o card que acompanha a rolagem termina num degradê transparente que não
   bloqueia os toques nos botões de baixo. A camisa não muda de tamanho; o tamanho escolhido
-  aparece embaixo, à direita, na linha do Frente/Costas.
+  aparece logo acima do Frente/Costas, centralizado.
 - **Linhas:** nas linhas de texto do card, só a linha de baixo (sem linha em cima).
 - **Nitidez:** nunca ampliar imagem com CSS. Desenhar no tamanho maior e só reduzir, e usar
   as fotos na resolução original.
