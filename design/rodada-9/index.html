@@ -243,12 +243,12 @@ a { color: inherit; }
 .chat2 .who { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(72, 40, 28, .12); }
 .chat2 .who img { width: 54px; height: auto; }
 .chat2 .who small { font-size: 12px; font-weight: 300; opacity: .75; }
-.b2 { max-width: 86%; padding: 11px 14px; font-size: 15px; line-height: 1.5; font-weight: 300; animation: bIn .4s var(--ease) both; }
-.b2.a { align-self: flex-start; background: var(--beach); }
-.b2.q { align-self: flex-end; background: var(--choc); color: var(--beach); font-weight: 400; }
-.b2.typing { display: inline-flex; gap: 4px; }
-.b2.typing i { width: 6px; height: 6px; background: rgba(72, 40, 28, .5); animation: tdot 1s ease-in-out infinite; }
-.b2.typing i:nth-child(2) { animation-delay: .15s; } .b2.typing i:nth-child(3) { animation-delay: .3s; }
+.bb { max-width: 86%; padding: 11px 14px; font-size: 15px; line-height: 1.5; font-weight: 300; animation: bIn .4s var(--ease) both; }
+.bb.a { align-self: flex-start; background: var(--beach); }
+.bb.q { align-self: flex-end; background: var(--choc); color: var(--beach); font-weight: 400; }
+.bb.typing { display: inline-flex; gap: 4px; }
+.bb.typing i { width: 6px; height: 6px; background: rgba(72, 40, 28, .5); animation: tdot 1s ease-in-out infinite; }
+.bb.typing i:nth-child(2) { animation-delay: .15s; } .bb.typing i:nth-child(3) { animation-delay: .3s; }
 @keyframes tdot { 50% { transform: translateY(-3px); opacity: .4; } }
 @keyframes bIn { from { opacity: 0; transform: translateY(8px); } }
 .qs2 { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 14px 0 2px; }
@@ -511,7 +511,7 @@ mark { background: var(--pink); color: inherit; }
 .tk[data-combo] .duo .d-m { transform: translateX(2%) rotate(9deg); }
 .tk[data-combo][data-cor="rosa"] .duo .d-r, .tk[data-combo][data-cor="marrom"] .duo .d-m { z-index: 2; filter: drop-shadow(8px 12px 10px rgba(0, 0, 0, .35)); }
 .tk[data-combo][data-cor="rosa"] .duo .d-m, .tk[data-combo][data-cor="marrom"] .duo .d-r { filter: brightness(.82); }
-.badge { position: absolute; left: 12px; top: 12px; z-index: 3; transform: translateY(-8px) scale(.96); opacity: 0; display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px; font-size: 9.5px; letter-spacing: .16em; white-space: nowrap; overflow: hidden; color: var(--beach);
+.badge { position: absolute; left: 0; right: 0; margin-inline: auto; width: max-content; top: 12px; z-index: 3; transform: translateY(-8px) scale(.96); opacity: 0; display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px; font-size: 9.5px; letter-spacing: .16em; white-space: nowrap; overflow: hidden; color: var(--beach);
   background: linear-gradient(135deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .06)); -webkit-backdrop-filter: blur(10px) saturate(170%); backdrop-filter: blur(10px) saturate(170%);
   border: 1px solid rgba(255, 255, 255, .38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -1px 0 rgba(255, 255, 255, .12), 0 8px 18px -8px rgba(0, 0, 0, .45);
   transition: opacity .5s .3s, transform .7s .3s var(--ease); }
@@ -537,16 +537,16 @@ mark { background: var(--pink); color: inherit; }
 .gcard small { font-size: 11px; opacity: .6; }
 .gcard[aria-pressed="true"] { background: rgba(127, 110, 100, .14); box-shadow: inset 0 -2px 0 var(--ac); }
 .panel { display: flex; flex-direction: column; gap: 14px; padding-top: 16px; }
-.colors { display: flex; gap: 8px; flex-wrap: wrap; }
+.colors { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .sw { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border: 1px solid var(--ln2); background: transparent; color: var(--fg); cursor: pointer; font: 500 13px/1 var(--ft); }
-.sw i { width: 24px; height: 24px; }
+.sw i { width: 24px; height: 24px; border-radius: 5px; }
 .c-rosa { background: #F2C5D2; } .c-marrom { background: #5A3123; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
 .sw[aria-pressed="true"] { border-color: var(--ac); box-shadow: inset 0 0 0 1px var(--ac); }
-.sizes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; }
+.sizes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 0; }
 .size { min-width: 44px; height: 40px; border: 1px solid var(--ln2); background: transparent; color: var(--fg); cursor: pointer; font: 500 13px/1 var(--ft); }
 .size + .size { border-left: 0; }
 .size[aria-pressed="true"] { background: var(--ac); color: var(--acf); border-color: var(--ac); }
-.measure { margin-left: 14px; font-size: 12px; color: var(--ac); text-decoration: underline; text-underline-offset: 3px; }
+.measure { flex-basis: 100%; text-align: center; margin: 4px 0 0; font-size: 12px; color: var(--ac); text-decoration: underline; text-underline-offset: 3px; }
 
 /* pedido */
 .rcpt { position: relative; background: var(--paper); color: var(--choc); padding: 24px 20px 20px; margin-top: 4px; }
@@ -711,7 +711,7 @@ mark { background: var(--pink); color: inherit; }
 
         <section class="prog" id="prog" data-bg="beach" data-pg="1">
           <div class="col">
-            <div class="pg-h"><span class="lbl">Programação</span><h3 class="disp">Como vai ser a tarde</h3><small>15 de março de 2027 · prévia, alguns horários ainda a confirmar</small></div>
+            <div class="pg-h"><span class="lbl">Programação</span><h3 class="disp">Como vai ser a tarde?</h3><small>15 de março de 2027 · prévia, alguns horários ainda a confirmar</small></div>
             <div class="pgv pg1"><ol class="tl1" id="tl1"><span class="fill" id="tl1f"></span></ol></div>
             <div class="pgv pg2"><div class="pp"><div class="pp-t"><svg aria-hidden="true"><use href="#star2"/></svg><span class="lbl">AME 27 · 2ª edição</span><b>Programa</b></div><ul id="pp"></ul><p class="pp-f">Teatro Tupinambá · Vila de Abrantes</p></div></div>
             <div class="pgv pg3"><div class="chips3" id="chips3" role="group" aria-label="Horários"></div><div class="big3" id="big3"></div><div class="nav3"><span class="lbl" id="n3"></span><div class="arrows"><button class="arr" type="button" data-p3="-1" aria-label="Anterior">←</button><button class="arr" type="button" data-p3="1" aria-label="Próximo">→</button></div></div></div>
@@ -1165,7 +1165,7 @@ mark { background: var(--pink); color: inherit; }
   // 2 conversa
   var chat2 = document.getElementById("chat2"), qs2 = document.getElementById("qs2"), busy2 = false;
   qs2.innerHTML = FAQ.map(function (x, i) { return '<button type="button" data-i="' + i + '">' + x.q + "</button>"; }).join("");
-  function say2(cls, html) { var d = document.createElement("div"); d.className = "b2 " + cls; d.innerHTML = html; chat2.appendChild(d); chat2.scrollTop = chat2.scrollHeight; return d; }
+  function say2(cls, html) { var d = document.createElement("div"); d.className = "bb " + cls; d.innerHTML = html; chat2.appendChild(d); chat2.scrollTop = chat2.scrollHeight; return d; }
   say2("a", "Oi! Escolhe uma pergunta aqui embaixo que eu te respondo.");
   qs2.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-i]"); if (!b || busy2) return;
