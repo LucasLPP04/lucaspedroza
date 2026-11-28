@@ -88,6 +88,8 @@ no lugar da foto.
 
 ## Pendente
 
+0. Escolher a versão da Programação: linha do tempo, programa impresso, por horário, por momentos
+   ou dia em blocos. Faltam o horário da oração de abertura, o término da Jailana e o horário do lanche.
 1. Vídeo de anúncio para o fundo do topo (10 a 20 s, sem som, de preferência vertical).
 2. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
 
