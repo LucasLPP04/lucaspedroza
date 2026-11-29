@@ -111,20 +111,21 @@ no lugar da foto.
 - **Propósito:** Manifesto (opção 1 da rodada 5), frases curtas que aparecem uma por vez.
 - **Estilo:** cantos retos (sem arredondado), sem reflexos nem brilho rosa, e o logo oficial
   (`img/logo-creme.png` e `img/logo-choc.png`) no lugar de fonte parecida.
+- **Patrocínio:** seção escura com a Elaamil (logo dourado com brilho, link da loja e @elaamiloficial), antes do rodapé, que também ficou escuro.
+- **Compra:** dados de quem compra e de cada ingresso, entrega das camisas, aceite dos termos e pagamento no Mercado Pago.
 - **Fotos em destaque:** tocar na foto do centro do carrossel ou nas miniaturas abre a foto grande, com
   efeito 3D de capa de álbum (inclina com o dedo e com o celular, com reflexo de luz).
 
 ## Pendente
 
-1. **Vídeo:** um trecho de 10 a 15 s, sem som, no fundo do topo. O botão "Assistir completo" leva ao post
-   do Instagram com o vídeo inteiro (falta o link do post; por enquanto abre o perfil @amexcelente).
-2. **Compra de verdade:** plataforma e formas de pagamento, dados de cada ingresso nominal (nome, CPF?,
-   WhatsApp/e-mail) e o envio do QR code.
-3. **Tabela de medidas das camisas.**
-4. **Horário da oração de abertura da Sara**, se ela continuar na programação.
-5. **Domínio e hospedagem**, a prévia do link no WhatsApp (imagem e texto), o ícone da aba e as políticas
-   (privacidade/LGPD e termos de compra) no rodapé.
-6. Patrocinadoras (Monica Rodrigues) e depoimentos da 1ª edição, com autorização.
+O site de verdade está em `site/` (veja `site/README.md`). Para lançar:
+
+1. Registrar `amaisexcelente.com.br` no registro.br e apontar o DNS para a Cloudflare.
+2. Contas: Cloudflare, Mercado Pago (credenciais de produção do Checkout Pro) e Resend (domínio verificado).
+3. Preencher o responsável pelos dados (nome ou razão social e CPF ou CNPJ) na política de privacidade.
+4. Vídeo do topo (10 a 15 s) e link do post do Instagram em "Assistir completo".
+5. Horário da oração de abertura da Sara, se ela continuar na programação.
+6. Até março: página da portaria para ler o QR code na entrada.
 
 ## Rodadas
 

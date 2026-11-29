@@ -1,0 +1,102 @@
+// Guarda os pedidos no banco (Cloudflare D1) e entrega os ingressos quando o pagamento é aprovado.
+import { buscaPagamento, pagamentosDoPedido } from "./mercadopago.js";
+import { pdfIngressos } from "./ingresso-pdf.js";
+import { emailsDoPedido } from "./email.js";
+import { conteudoQR, agoraISO } from "./util.js";
+
+export async function salvaPedido(env, pedido) {
+  const stmts = [
+    env.DB.prepare(`INSERT INTO pedidos (id, criado_em, status, total, n_ingressos, camisas, entrega, comprador, novidades) VALUES (?, ?, 'pendente', ?, ?, ?, ?, ?, ?)`)
+      .bind(pedido.id, agoraISO(), pedido.total, pedido.ingressos.length, JSON.stringify(pedido.camisas), pedido.entrega, JSON.stringify(pedido.comprador), pedido.novidades ? 1 : 0),
+  ];
+  for (const i of pedido.ingressos)
+    stmts.push(env.DB.prepare(`INSERT INTO ingressos (codigo, pedido_id, nome, cpf, nasc, tel, email) VALUES (?, ?, ?, ?, ?, ?, ?)`).bind(i.codigo, pedido.id, i.nome, i.cpf, i.nasc, i.tel, i.email));
+  await env.DB.batch(stmts);
+}
+
+export async function lePedido(env, id) {
+  const p = await env.DB.prepare("SELECT * FROM pedidos WHERE id = ?").bind(id).first();
+  if (!p) return null;
+  p.comprador = JSON.parse(p.comprador);
+  p.camisas = JSON.parse(p.camisas);
+  return p;
+}
+
+const SITUACAO = { approved: "pago", authorized: "pendente", pending: "pendente", in_process: "pendente", in_mediation: "pago", rejected: "recusado", cancelled: "cancelado", refunded: "reembolsado", charged_back: "reembolsado" };
+
+async function logoClaro(env, base) {
+  try {
+    const r = await env.ASSETS.fetch(new URL("/img/logo-ticket.png", base));
+    if (r.ok) return new Uint8Array(await r.arrayBuffer());
+  } catch { /* sem logo, o PDF usa texto */ }
+  return null;
+}
+
+// Aplica o que o Mercado Pago diz de um pagamento ao pedido. Entrega os ingressos uma única vez.
+export async function aplicaPagamento(env, pagamento, base) {
+  const id = pagamento.external_reference;
+  if (!id) return null;
+  const pedido = await lePedido(env, id);
+  if (!pedido) return null;
+  const nova = SITUACAO[pagamento.status] || "pendente";
+
+  if (nova === "pago") {
+    if (Number(pagamento.transaction_amount) + 0.001 < Number(pedido.total)) {
+      await env.DB.prepare("UPDATE pedidos SET mp_pagamento = ?, mp_status = ?, erro_email = ? WHERE id = ?")
+        .bind(String(pagamento.id), pagamento.status, "valor pago menor que o total", id).run();
+      return "pendente";
+    }
+    // só um aviso consegue passar o pedido para "pago": os outros param aqui
+    const r = await env.DB.prepare("UPDATE pedidos SET status = 'pago', mp_pagamento = ?, mp_status = ?, forma_pagamento = ?, pago_em = ? WHERE id = ? AND status != 'pago'")
+      .bind(String(pagamento.id), pagamento.status, pagamento.payment_type_id || null, agoraISO(), id).run();
+    if (r.meta && r.meta.changes === 1) await entrega(env, { ...pedido, status: "pago" }, base);
+    return "pago";
+  }
+
+  // pago e depois estornado: o ingresso deixa de valer
+  if (pedido.status === "pago" && (nova === "reembolsado" || nova === "cancelado")) {
+    await env.DB.prepare("UPDATE pedidos SET status = ?, mp_status = ? WHERE id = ?").bind(nova, pagamento.status, id).run();
+    return nova;
+  }
+  if (pedido.status !== "pago") {
+    await env.DB.prepare("UPDATE pedidos SET status = ?, mp_pagamento = ?, mp_status = ? WHERE id = ?").bind(nova, String(pagamento.id), pagamento.status, id).run();
+  }
+  return pedido.status === "pago" ? "pago" : nova;
+}
+
+// Gera os PDFs e manda os e-mails. Pode ser chamada de novo pelo relatório para reenviar.
+export async function entrega(env, pedido, base) {
+  const { results } = await env.DB.prepare("SELECT * FROM ingressos WHERE pedido_id = ? ORDER BY rowid").bind(pedido.id).all();
+  try {
+    const logo = await logoClaro(env, base);
+    const lista = [];
+    for (const i of results) lista.push({ ...i, qr: await conteudoQR(env, i.codigo) });
+    const pdfs = new Map();
+    for (const i of lista) pdfs.set(i.codigo, await pdfIngressos([i], logo));
+    const todos = lista.length ? await pdfIngressos(lista, logo) : null;
+    await emailsDoPedido(env, pedido, lista, pdfs, todos);
+    await env.DB.prepare("UPDATE pedidos SET emails_em = ?, erro_email = NULL WHERE id = ?").bind(agoraISO(), pedido.id).run();
+    return true;
+  } catch (e) {
+    await env.DB.prepare("UPDATE pedidos SET erro_email = ? WHERE id = ?").bind(String(e.message || e).slice(0, 500), pedido.id).run();
+    return false;
+  }
+}
+
+export async function processaAviso(env, pagamentoId, base) {
+  const pg = await buscaPagamento(env, pagamentoId);
+  return aplicaPagamento(env, pg, base);
+}
+
+// Quando a pessoa volta do Mercado Pago, confere o pedido direto na fonte (caso o aviso atrase).
+export async function sincroniza(env, id, base) {
+  const pedido = await lePedido(env, id);
+  if (!pedido) return null;
+  if (pedido.status === "pago") return "pago";
+  const lista = await pagamentosDoPedido(env, id);
+  let st = pedido.status;
+  const aprovado = lista.find((x) => x.status === "approved");
+  if (aprovado) return aplicaPagamento(env, aprovado, base);
+  if (lista[0]) st = await aplicaPagamento(env, lista[0], base);
+  return st;
+}

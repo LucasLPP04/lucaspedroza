@@ -1,0 +1,20 @@
+name = "amaisexcelente"
+pages_build_output_dir = "public"
+compatibility_date = "2025-09-01"
+
+[vars]
+SITE_URL = "https://amaisexcelente.com.br"
+EMAIL_FROM = "AME 27 <ingressos@amaisexcelente.com.br>"
+EMAIL_REPLY = "contato@amaisexcelente.com.br"
+
+# Banco de dados dos pedidos. O database_id aparece ao rodar: npx wrangler d1 create ame27
+[[d1_databases]]
+binding = "DB"
+database_name = "ame27"
+database_id = "PREENCHER"
+
+# Segredos (nunca ficam neste arquivo). Cadastre com: npx wrangler pages secret put NOME
+#   MP_ACCESS_TOKEN  chave de produção do Mercado Pago (APP_USR-...)
+#   RESEND_API_KEY   chave do Resend (re_...)
+#   TICKET_SECRET    texto aleatório longo, assina os QR codes
+#   ADMIN_KEY        texto aleatório longo, abre o relatório de pedidos

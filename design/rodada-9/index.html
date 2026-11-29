@@ -635,6 +635,86 @@ mark { background: var(--pink); color: inherit; }
 .lb-x { position: absolute; top: 44px; right: 16px; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center; background: none; border: 1px solid rgba(245, 241, 230, .35); color: var(--beach); font: 300 15px/1 var(--ft); cursor: pointer; opacity: 0; transition: opacity .4s; }
 .lb.on .lb-x { opacity: 1; }
 .lb-x:focus:not(:focus-visible) { outline: none; }
+
+/* ===== patrocínio e rodapé escuro */
+:root { --gold: #C49A45; }
+[data-bg="choc"] { background: var(--choc); color: var(--beach); }
+.bl-bc { height: 150px; background: linear-gradient(180deg, var(--beach) 0%, color-mix(in oklab, var(--choc) 6%, var(--beach)) 20%, color-mix(in oklab, var(--choc) 26%, var(--beach)) 42%, color-mix(in oklab, var(--choc) 62%, var(--beach)) 68%, color-mix(in oklab, var(--choc) 90%, var(--beach)) 88%, var(--choc) 100%); }
+.spon { padding-block: 26px 40px; }
+.spon .k { color: var(--gold); }
+.spon h3 { font-size: 40px; line-height: 1.02; font-weight: 400; margin: 12px 0 24px; }
+.sp-card { position: relative; display: flex; flex-direction: column; gap: 14px; overflow: hidden; padding: 30px 22px 24px; border: 1px solid rgba(196, 154, 69, .38); color: var(--beach); text-decoration: none;
+  background: radial-gradient(120% 90% at 90% 0%, rgba(196, 154, 69, .2), rgba(196, 154, 69, 0) 60%), #3D2118; box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .55); }
+.sp-sym { position: absolute; right: -14px; top: 10px; height: 92%; width: auto; opacity: .2; pointer-events: none; animation: spf 7s ease-in-out infinite alternate; }
+@keyframes spf { from { transform: translateY(-6px) rotate(-2deg); } to { transform: translateY(6px) rotate(2deg); } }
+.sp-wm { position: relative; display: block; width: 70%; }
+.sp-wm img { width: 100%; height: auto; display: block; }
+.sp-wm::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(255, 244, 214, 0) 40%, rgba(255, 244, 214, .9) 50%, rgba(255, 244, 214, 0) 60%) 150% 0 / 250% 100% no-repeat;
+  -webkit-mask: url("img/elaamil.webp") center / 100% 100% no-repeat; mask: url("img/elaamil.webp") center / 100% 100% no-repeat; animation: shine 5s ease-in-out infinite; }
+@keyframes shine { 0%, 45% { background-position: 150% 0; } 100% { background-position: -60% 0; } }
+.sp-tag { position: relative; font-size: 25px; line-height: 1.15; margin: 6px 0 0; max-width: 82%; }
+.sp-card small { position: relative; font: 300 13px/1.55 var(--ft); max-width: 78%; opacity: .85; }
+.sp-go { position: relative; color: var(--gold); margin-top: 6px; }
+.sp-ig { display: inline-block; margin-top: 16px; color: var(--beach); font: 400 13px/1 var(--ft); letter-spacing: .06em; text-underline-offset: 4px; opacity: .85; }
+.foot[data-bg="choc"] { color: var(--beach); padding-top: 10px; }
+.foot[data-bg="choc"] .deco { color: var(--gold); }
+.foot[data-bg="choc"] .flow { opacity: .25; }
+.foot[data-bg="choc"] .ig { color: var(--beach); }
+.legal { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 4px; }
+.legal a { color: var(--beach); font: 400 12px/1.4 var(--ft); text-underline-offset: 3px; opacity: .85; }
+.copy { font: 300 11px/1.4 var(--ft); opacity: .6; }
+button.measure { background: none; border: 0; padding: 0; font-family: var(--ft); cursor: pointer; }
+
+/* ===== painéis que sobem de baixo */
+.sh { position: absolute; inset: 0; z-index: 210; display: flex; flex-direction: column; justify-content: flex-end; }
+.sh[hidden] { display: none; }
+.sh-bg { position: absolute; inset: 0; background: rgba(42, 23, 16, .55); opacity: 0; transition: opacity .4s; touch-action: none; }
+.sh-p { position: relative; max-height: 92%; display: flex; flex-direction: column; background: var(--beach); color: var(--choc); transform: translateY(100%); transition: transform .5s var(--ease); box-shadow: 0 -20px 40px -20px rgba(0, 0, 0, .4); }
+.sh.on .sh-bg { opacity: 1; }
+.sh.on .sh-p { transform: none; }
+.sh-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 14px; border-bottom: 1px solid rgba(72, 40, 28, .14); }
+.sh-h b { font: 400 26px/1.1 var(--fd); -webkit-text-stroke: .02em currentColor; }
+.sh-x { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(72, 40, 28, .3); background: none; color: inherit; font: 300 15px/1 var(--ft); cursor: pointer; }
+.sh-c { overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 30px; font: 300 14px/1.65 var(--ft); }
+.sh-c h4 { font: 500 11px/1.4 var(--ft); letter-spacing: .2em; text-transform: uppercase; margin: 24px 0 8px; }
+.sh-c p { margin: 0 0 10px; }
+.sh-c ul { margin: 0 0 10px; padding-left: 18px; }
+.sh-c li { margin-bottom: 6px; }
+.sh-c a { color: inherit; text-underline-offset: 3px; }
+.sh-c .upd { font-size: 12px; opacity: .7; }
+.mt-fig { display: block; width: 150px; margin: 8px auto 4px; color: var(--choc); }
+.mt { width: 100%; border-collapse: collapse; margin: 8px 0 6px; font: 400 14px/1.2 var(--ft); }
+.mt th, .mt td { padding: 12px 6px; border-bottom: 1px solid rgba(72, 40, 28, .14); text-align: center; }
+.mt th { font: 500 10px/1.3 var(--ft); letter-spacing: .16em; text-transform: uppercase; }
+.mt td:first-child { font: 400 20px/1 var(--fd); -webkit-text-stroke: .02em currentColor; }
+
+/* ===== finalizar pedido */
+.co fieldset { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+.co legend { padding: 0; margin-bottom: 12px; font: 500 11px/1.4 var(--ft); letter-spacing: .2em; text-transform: uppercase; }
+.co-sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 16px; margin-bottom: 22px; background: var(--paper); font: 400 13px/1.3 var(--ft); }
+.co-sum b { font: 500 18px/1 var(--ft); }
+.fd { display: block; margin-bottom: 12px; }
+.fd > span { display: block; margin-bottom: 6px; font: 400 12px/1.3 var(--ft); opacity: .8; }
+.fd input { width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 1px solid rgba(72, 40, 28, .3); border-radius: 0; background: var(--paper); color: var(--choc); font: 400 16px/1 var(--ft); -webkit-appearance: none; appearance: none; }
+.fd input::placeholder { color: rgba(72, 40, 28, .35); }
+.fd input:focus { outline: none; border-color: var(--choc); box-shadow: inset 0 0 0 1px var(--choc); }
+.fd em, .co-err { display: none; margin-top: 6px; color: #A0362A; font: 400 12px/1.3 var(--ft); font-style: normal; }
+.fd.err input { border-color: #A0362A; }
+.fd.err em, .co-err.on { display: block; }
+.co-err { margin: -4px 0 12px 30px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ck { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; font: 400 13px/1.5 var(--ft); cursor: pointer; }
+.ck input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--choc); }
+.ck small { font-size: 12px; opacity: .75; }
+.tkf .ck { margin-bottom: 12px; }
+.co-hint { margin: -6px 0 18px; font-size: 12px; opacity: .75; }
+.co .pay { width: 100%; height: 56px; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 0; background: var(--choc); color: var(--beach); font: 500 12px/1 var(--ft); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+.co .pay[disabled] { opacity: .6; cursor: default; }
+.co .pay svg { width: 16px; height: 16px; }
+.co-note { margin: 10px 0 0; text-align: center; font-size: 12px; opacity: .75; }
+.co-msg { margin-top: 14px; padding: 14px 16px; background: var(--pink); font: 400 13px/1.5 var(--ft); }
+.ret p { font-size: 15px; }
+.ret .btn2 { display: inline-flex; margin-top: 8px; padding: 14px 16px; background: var(--choc); color: var(--beach); border: 0; font: 500 11.5px/1 var(--ft); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -674,7 +754,7 @@ mark { background: var(--pink); color: inherit; }
     <div class="jump"><button type="button" data-go="pv">Ir para a seção</button><button type="button" data-go="loc">Ir para o local</button><button type="button" data-go="spk">Ir para as palestrantes</button><button type="button" data-go="prog">Ir para a programação</button><button type="button" data-go="buy">Ir para o ingresso</button><button type="button" data-go="faq">Ir para as perguntas</button><button type="button" data-go="top">Voltar ao topo</button></div>
 
     <div class="mock" data-mock id="main">
-      <div class="bar"><i></i><i></i><i></i><span>ame27.com.br</span><em>role ↓</em></div>
+      <div class="bar"><i></i><i></i><i></i><span>amaisexcelente.com.br</span><em>role ↓</em></div>
       <div class="screen" id="scr" data-pv="1" data-stars="2">
         <section class="hero" id="hero" data-bg="beach">
           <div class="vid"><div class="k"><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -770,7 +850,20 @@ mark { background: var(--pink); color: inherit; }
             <div class="fq-cta"><div><b>Não achou sua resposta?</b><small>A gente responde pelo Instagram @amexcelente.</small></div><a class="btn" href="https://instagram.com/amexcelente" target="_blank" rel="noopener">Falar com a gente</a></div>
           </div>
         </section>
-        <footer class="foot" data-bg="beach"><div class="deco" aria-hidden="true"><svg class="one" style="--s:40px;right:16%;top:34%"><use href="#star2"/></svg><div class="flow" style="--ft:10%;--fh:60%"></div></div><div class="col" style="display:flex;flex-direction:column;gap:16px"><img src="img/logo-choc.png" alt="ame" width="1400" height="441"><span class="lbl">20 de março de 2027 · 13h30 · Teatro Tupinambá, Vila de Abrantes</span><a class="ig" href="https://instagram.com/amexcelente" target="_blank" rel="noopener">@amexcelente</a></div></footer>
+        <div class="blend bl-bc" aria-hidden="true"></div>
+        <section class="spon" id="spon" data-bg="choc"><div class="col">
+          <span class="lbl k">Patrocínio</span>
+          <h3 class="disp">Quem acredita no AME</h3>
+          <a class="sp-card" href="https://www.elaamil.com.br/loja/elaamil" target="_blank" rel="noopener">
+            <img class="sp-sym" src="img/elaamil-simbolo.webp" alt="" width="300" height="498">
+            <span class="sp-wm"><img src="img/elaamil.webp" alt="Elaamil" width="900" height="191"></span>
+            <p class="sp-tag disp">Cuidando da mulher enquanto ela cuida de tudo.</p>
+            <small>Dermocosméticos e suplementos femininos, para a pele, os cabelos e o equilíbrio do dia a dia.</small>
+            <span class="sp-go lbl">Conhecer a loja <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="sp-ig" href="https://instagram.com/elaamiloficial" target="_blank" rel="noopener">@elaamiloficial</a>
+        </div></section>
+        <footer class="foot" data-bg="choc"><div class="deco" aria-hidden="true"><svg class="one" style="--s:40px;right:16%;top:30%"><use href="#star2"/></svg><div class="flow" style="--ft:10%;--fh:60%"></div></div><div class="col" style="display:flex;flex-direction:column;gap:16px"><img src="img/logo-creme.png" alt="ame" width="1400" height="441"><span class="lbl">20 de março de 2027 · 13h30 · Teatro Tupinambá, Vila de Abrantes</span><a class="ig" href="https://instagram.com/amexcelente" target="_blank" rel="noopener">@amexcelente</a><nav class="legal"><a href="#" data-sheet="privacidade">Política de privacidade</a><a href="#" data-sheet="termos">Termos de compra</a></nav><small class="copy">© 2027 AME · A Mais Excelente</small></div></footer>
 
         <div class="dock lbl" id="dock"><span class="b1">Inscrever-se</span><a class="b2" href="https://instagram.com/amexcelente" target="_blank" rel="noopener"><span class="play"></span>Assistir completo</a></div>
       </div>
@@ -1029,6 +1122,145 @@ mark { background: var(--pink); color: inherit; }
     if (im) zoom(sp, im.currentSrc || im.src, im.alt);
   });
 
+  // ===== painéis: medidas, política, termos, finalizar pedido
+  var CONTATO = "contato@amaisexcelente.com.br";
+  var MEDIDAS = '<p>Modelagem tradicional, em malha. Medidas da camisa aberta sobre uma superfície plana, com variação de até 2 cm.</p>' +
+    '<svg class="mt-fig" viewBox="0 0 200 190" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M72 18 L46 28 L14 52 L32 80 L52 70 L52 180 L148 180 L148 70 L168 80 L186 52 L154 28 L128 18 Q100 38 72 18 Z"/><path d="M58 96 H142" stroke-dasharray="3 3"/><path d="M58 92 V100 M142 92 V100"/><text x="100" y="90" font-size="11" text-anchor="middle" fill="currentColor" stroke="none" font-family="Jost, sans-serif">A</text><path d="M120 26 V174" stroke-dasharray="3 3"/><path d="M116 26 H124 M116 174 H124"/><text x="130" y="140" font-size="11" fill="currentColor" stroke="none" font-family="Jost, sans-serif">B</text></svg>' +
+    '<table class="mt"><thead><tr><th>Tamanho</th><th>A · Largura</th><th>B · Comprimento</th></tr></thead><tbody>' +
+    [["P", 50, 70], ["M", 52, 72], ["G", 55, 74], ["GG", 58, 76], ["XG", 61, 78]].map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + " cm</td><td>" + r[2] + " cm</td></tr>"; }).join("") +
+    '</tbody></table><h4>Como escolher</h4><p>Estique numa mesa uma camiseta sua que veste bem. Meça de uma axila à outra (A) e do ombro até a barra (B), e escolha o tamanho com as medidas mais próximas. Se ficar entre dois, prefira o maior.</p>';
+  var PRIV = ans('<p class="upd">Atualizada em 29 de novembro de 2026</p>' +
+    '<p>Esta política explica como o AME, A Mais Excelente, cuida dos dados pessoais de quem compra ingressos e camisas neste site, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>' +
+    '<h4>Quem cuida dos seus dados</h4><p>O responsável pelos dados (controlador) é a organização do AME: [[nome completo ou razão social, e CPF ou CNPJ do responsável]]. Para qualquer assunto sobre seus dados, escreva para <a href="mailto:' + CONTATO + '">' + CONTATO + '</a>.</p>' +
+    '<h4>Quais dados coletamos</h4><ul><li><b>De quem compra e de cada pessoa com ingresso:</b> nome completo, CPF, data de nascimento, telefone e e-mail.</li><li><b>Do pedido:</b> quantidade de ingressos, cor e tamanho das camisas, forma de entrega e valor.</li><li><b>Do pagamento:</b> o pagamento é feito no Mercado Pago. Não recebemos nem guardamos dados do seu cartão; recebemos só a forma de pagamento, o valor e se foi aprovado.</li><li><b>Da navegação:</b> o site guarda o seu carrinho no próprio aparelho, para ele continuar lá se você sair e voltar. Não usamos cookies de rastreamento nem de publicidade.</li></ul>' +
+    '<h4>Para que usamos</h4><ul><li>Emitir o ingresso nominal com QR code e enviá-lo por e-mail.</li><li>Confirmar a idade mínima de 16 anos, pela data de nascimento.</li><li>Conferir a identidade na entrada e evitar fraudes e ingressos duplicados.</li><li>Falar com você sobre o pedido, a entrega da camisa e avisos do evento, por e-mail ou WhatsApp.</li><li>Atender pedidos de cancelamento, reembolso e troca.</li><li>Cumprir obrigações legais e fiscais.</li><li>Enviar novidades das próximas edições, só se você marcar essa opção.</li></ul>' +
+    '<h4>Bases legais</h4><p>Tratamos os dados para cumprir o contrato de compra (art. 7º, V), cumprir obrigações legais (art. 7º, II), garantir a segurança na entrada do evento, por legítimo interesse (art. 7º, IX), e, no caso das novidades, com o seu consentimento (art. 7º, I), que pode ser retirado quando quiser.</p>' +
+    '<h4>Com quem compartilhamos</h4><ul><li><b>Mercado Pago:</b> processa o pagamento.</li><li><b>Serviço de e-mail:</b> envia o ingresso para o endereço informado.</li><li><b>Hospedagem do site:</b> guarda os dados do pedido com segurança.</li><li><b>Equipe da recepção, no dia:</b> vê o nome e a situação do ingresso para liberar a entrada.</li></ul><p>Alguns desses serviços podem guardar dados fora do Brasil, sempre com garantias de proteção exigidas pela LGPD. Não vendemos nem alugamos seus dados.</p>' +
+    '<h4>Por quanto tempo guardamos</h4><p>Os dados do pedido e das pessoas com ingresso ficam guardados até 6 meses depois do evento. Registros de pagamento podem ser mantidos pelo prazo exigido pela lei fiscal, de até 5 anos. Depois disso, são apagados ou anonimizados.</p>' +
+    '<h4>Menores de idade</h4><p>A idade mínima do evento é 16 anos. Os dados de participantes entre 16 e 17 anos são tratados no melhor interesse deles, e recomendamos que a compra seja feita por um responsável.</p>' +
+    '<h4>Segurança</h4><p>Usamos conexão segura (HTTPS), acesso restrito aos dados e serviços reconhecidos de pagamento e hospedagem.</p>' +
+    '<h4>Seus direitos</h4><p>Você pode pedir, a qualquer momento: confirmação de que tratamos seus dados, acesso a eles, correção, anonimização ou exclusão do que não for mais necessário, portabilidade, informação sobre com quem compartilhamos e a retirada do consentimento. Basta escrever para <a href="mailto:' + CONTATO + '">' + CONTATO + '</a>. Respondemos em até 15 dias. Você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).</p>' +
+    '<h4>Mudanças nesta política</h4><p>Se esta política mudar, a nova versão será publicada aqui, com a data de atualização.</p>');
+  var TERMOS = '<p class="upd">Atualizados em 29 de novembro de 2026</p>' +
+    '<h4>O evento</h4><p>AME 27, A Mais Excelente: 20 de março de 2027, das 13h30 às 18h15, no Teatro Tupinambá (Av. Tiradentes, 960, Vila de Abrantes, Camaçari, BA). A programação pode ter pequenos ajustes de horário, que serão avisados no Instagram @amexcelente.</p>' +
+    '<h4>Ingresso</h4><ul><li>R$ 97,00 por pessoa, sem limite de quantidade por compra.</li><li>Cada ingresso é nominal e chega por e-mail, em PDF com QR code. Para trocar o nome de um ingresso, fale com a gente pelo Instagram.</li><li>Na entrada, apresente o QR code e um documento com foto. Cada QR code vale uma entrada.</li><li>Idade mínima: 16 anos. Crianças de até 3 anos podem entrar acompanhadas.</li></ul>' +
+    '<h4>Camisas</h4><ul><li>R$ 70,00 cada, ou R$ 120,00 no combo de uma rosa com uma marrom. Podem ser compradas com ou sem ingresso.</li><li>Pedidos até 6 de março de 2027.</li><li>Retirada na Barbearia Dhuiack (Rua do Cemitério, Vila de Abrantes) ou por Uber Flash, pedido e pago por você. Avisamos por WhatsApp quando estiverem prontas.</li></ul>' +
+    '<h4>Pagamento</h4><p>Pelo Mercado Pago, por Pix, cartão de crédito ou boleto. Pix e cartão são aprovados na hora; o boleto leva até 3 dias úteis para compensar. O ingresso é enviado depois da aprovação.</p>' +
+    '<h4>Cancelamento, reembolso e troca</h4><p>Você tem 7 dias, a partir da compra, para desistir com reembolso integral, como prevê o Código de Defesa do Consumidor (art. 49). Depois desse prazo, pedidos de reembolso, devolução ou troca de tamanho da camisa são feitos por mensagem no Instagram @amexcelente e analisados pela organização. O reembolso volta pela mesma forma de pagamento.</p>' +
+    '<h4>Lanche</h4><p>O lanche não está incluído no ingresso: é vendido no local, na pausa das 15h45 às 16h15, e pago na hora.</p>' +
+    '<h4>Imagem</h4><p>O evento será fotografado e filmado. Ao participar, você concorda com o uso dessas imagens na divulgação do AME.</p>' +
+    '<h4>Dados pessoais</h4><p>O uso dos seus dados segue a <a href="#" data-sheet="privacidade">Política de privacidade</a>.</p>';
+  var SH = {};
+  function sheet(id, title, html, onOpen) {
+    var mock = document.getElementById("main"), el = SH[id];
+    if (!el) {
+      el = document.createElement("div"); el.className = "sh"; el.hidden = true; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+      el.innerHTML = '<div class="sh-bg"></div><div class="sh-p"><div class="sh-h"><b></b><button type="button" class="sh-x" aria-label="Fechar">✕</button></div><div class="sh-c"></div></div>';
+      SH[id] = el;
+      el.querySelector(".sh-bg").addEventListener("click", function () { shut(el); });
+      el.querySelector(".sh-x").addEventListener("click", function () { shut(el); });
+      el.querySelector(".sh-bg").addEventListener("touchmove", function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
+    }
+    mock.appendChild(el);
+    el.querySelector(".sh-h b").textContent = title;
+    var c = el.querySelector(".sh-c"); if (html !== null) c.innerHTML = html; c.scrollTop = 0;
+    el.hidden = false; void el.offsetWidth; el.classList.add("on");
+    if (onOpen) onOpen(c);
+    return el;
+  }
+  function shut(el) { el.classList.remove("on"); setTimeout(function () { if (!el.classList.contains("on")) el.hidden = true; }, 520); }
+  document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var o = $$(".sh.on"); if (o.length) shut(o[o.length - 1]); });
+  document.getElementById("main").addEventListener("click", function (e) {
+    var g = e.target.closest(".sh [data-go]"); if (g) { shut(g.closest(".sh")); scrollTo(g.getAttribute("data-go")); return; }
+    var b = e.target.closest("[data-sheet]"); if (!b) return; e.preventDefault();
+    var k = b.getAttribute("data-sheet");
+    if (k === "medidas") sheet(k, "Tabela de medidas", MEDIDAS);
+    else if (k === "privacidade") sheet(k, "Política de privacidade", PRIV);
+    else if (k === "termos") sheet(k, "Termos de compra", TERMOS);
+  });
+
+  function soD(v) { return (v || "").replace(/\D/g, ""); }
+  function mask(d, pat) { var o = "", j = 0; for (var i = 0; i < pat.length && j < d.length; i++) o += pat[i] === "#" ? d[j++] : pat[i]; return o; }
+  function cpfOK(c) { c = soD(c); if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false; for (var n = 9; n < 11; n++) { var s = 0; for (var i = 0; i < n; i++) s += +c[i] * (n + 1 - i); if ((s * 10) % 11 % 10 !== +c[n]) return false; } return true; }
+  function nascOK(v) { var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v || ""); if (!m) return null; var d = +m[1], mo = +m[2], y = +m[3], dt = new Date(y, mo - 1, d); if (y < 1900 || dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d || dt > new Date()) return null; return { d: d, m: mo, y: y }; }
+  function idadeNoDia(n) { var a = 2027 - n.y; if (n.m > 3 || (n.m === 3 && n.d > 20)) a--; return a; }
+  function brl(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+  function campo(n, l, type, ac, im, ph) { return '<label class="fd" data-f="' + n + '"><span>' + l + '</span><input name="' + n + '" type="' + type + '" autocomplete="' + ac + '"' + (im ? ' inputmode="' + im + '"' : "") + (ph ? ' placeholder="' + ph + '"' : "") + "><em></em></label>"; }
+  function pessoaHTML(p, me) {
+    return campo(p + "nome", "Nome completo", "text", me ? "name" : "off") + campo(p + "cpf", "CPF", "text", "off", "numeric", "000.000.000-00") +
+      '<div class="two">' + campo(p + "nasc", "Nascimento", "text", me ? "bday" : "off", "numeric", "DD/MM/AAAA") + campo(p + "tel", "WhatsApp", "tel", me ? "tel" : "off", "tel", "(00) 00000-0000") + "</div>" +
+      campo(p + "email", "E-mail", "email", me ? "email" : "off", "email");
+  }
+  function checkout() {
+    var nI = S.ing, cams = S.camisa === "sim" ? S.shirts.map(function (x) { return { cor: x.cor, tam: x.tam }; }) : [], tot = total();
+    if (!nI && !cams.length) return;
+    var resumo = [nI ? nI + (nI > 1 ? " ingressos" : " ingresso") : "", cams.length ? cams.length + (cams.length > 1 ? " camisas" : " camisa") : ""].filter(Boolean).join(" · ");
+    var h = '<form class="co" novalidate><div class="co-sum"><span>' + resumo + "</span><b>" + brl(tot) + "</b></div>" +
+      "<fieldset><legend>Seus dados</legend>" + pessoaHTML("c_", true) + "</fieldset>";
+    for (var i = 0; i < nI; i++) h += '<fieldset class="tkf" data-i="' + i + '"><legend>Ingresso ' + (i + 1) + "</legend>" + (i === 0 ? '<label class="ck"><input type="checkbox" name="eu" checked><span>Este ingresso é meu</span></label>' : "") + '<div class="tkf-in"' + (i === 0 ? " hidden" : "") + ">" + pessoaHTML("t" + i + "_", false) + "</div></fieldset>";
+    if (nI) h += '<p class="co-hint">Cada pessoa recebe o próprio ingresso no e-mail informado. Idade mínima no dia do evento: 16 anos.</p>';
+    if (cams.length) h += '<fieldset><legend>Entrega das camisas</legend><label class="ck"><input type="radio" name="entrega" value="barbearia" checked><span>Retirar na Barbearia Dhuiack<br><small>Rua do Cemitério, Vila de Abrantes</small></span></label><label class="ck"><input type="radio" name="entrega" value="uber"><span>Uber Flash<br><small>Você pede e paga a corrida</small></span></label></fieldset>';
+    h += '<label class="ck"><input type="checkbox" name="aceite"><span>Li e aceito os <a href="#" data-sheet="termos">Termos de compra</a> e a <a href="#" data-sheet="privacidade">Política de privacidade</a>.</span></label><em class="co-err" id="coAc">Para continuar, aceite os termos.</em>' +
+      '<label class="ck"><input type="checkbox" name="novidades"><span>Quero receber novidades das próximas edições do AME.</span></label>' +
+      '<button class="pay" type="submit"><span>Pagar ' + brl(tot) + "</span>" + AR + '</button><p class="co-note">Pix, cartão ou boleto, no ambiente seguro do Mercado Pago.</p><div class="co-msg" hidden></div></form>';
+    sheet("co", "Finalizar pedido", h, function (c) {
+      var f = c.querySelector("form");
+      f.addEventListener("input", function (e) {
+        var x = e.target, n = x.name || "", del = e.inputType && e.inputType.indexOf("delete") === 0;
+        if (!del) { if (/cpf$/.test(n)) x.value = mask(soD(x.value).slice(0, 11), "###.###.###-##"); else if (/nasc$/.test(n)) x.value = mask(soD(x.value).slice(0, 8), "##/##/####"); else if (/tel$/.test(n)) { var d = soD(x.value).slice(0, 11); x.value = mask(d, d.length > 10 ? "(##) #####-####" : "(##) ####-####"); } }
+        var l = x.closest(".fd"); if (l) l.classList.remove("err");
+      });
+      f.addEventListener("change", function (e) { if (e.target.name === "eu") f.querySelector('.tkf[data-i="0"] .tkf-in').hidden = e.target.checked; if (e.target.name === "aceite") f.querySelector("#coAc").classList.remove("on"); });
+      f.addEventListener("submit", function (e) { e.preventDefault(); enviar(f, nI, cams); });
+    });
+  }
+  function enviar(f, nI, cams) {
+    function pessoa(p, ticket) {
+      var o = {}; ["nome", "cpf", "nasc", "tel", "email"].forEach(function (k) { o[k] = (f.elements[p + k].value || "").trim().replace(/\s+/g, " "); });
+      var bom = true; function bad(k, msg) { var l = f.querySelector('[data-f="' + p + k + '"]'); l.classList.add("err"); l.querySelector("em").textContent = msg; bom = false; }
+      var n = nascOK(o.nasc), td = soD(o.tel), em = o.email.toLowerCase();
+      if (o.nome.split(" ").filter(function (w) { return w.length > 1; }).length < 2) bad("nome", "Escreva o nome completo.");
+      if (!cpfOK(o.cpf)) bad("cpf", "Confira o CPF.");
+      if (!n) bad("nasc", "Use o formato DD/MM/AAAA."); else if (ticket && idadeNoDia(n) < 16) bad("nasc", "A idade mínima no dia do evento é 16 anos.");
+      if (td.length < 10) bad("tel", "Informe o telefone com DDD.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) bad("email", "Confira o e-mail.");
+      if (!bom) return null;
+      return { nome: o.nome, cpf: soD(o.cpf), nasc: n.y + "-" + ("0" + n.m).slice(-2) + "-" + ("0" + n.d).slice(-2), tel: td, email: em };
+    }
+    $$(".fd.err", f).forEach(function (l) { l.classList.remove("err"); });
+    var eu = f.elements.eu && f.elements.eu.checked, comp = pessoa("c_", eu), ings = [], ok = !!comp;
+    for (var i = 0; i < nI; i++) { var x = i === 0 && eu ? comp : pessoa("t" + i + "_", true); if (!x) ok = false; ings.push(x); }
+    var vistos = {}; ings.forEach(function (x, i) { if (!x) return; if (vistos[x.cpf] !== undefined) { var l = f.querySelector('[data-f="t' + i + '_cpf"]'); if (l) { l.classList.add("err"); l.querySelector("em").textContent = "Este CPF já está em outro ingresso."; ok = false; } } vistos[x.cpf] = i; });
+    if (!f.elements.aceite.checked) { f.querySelector("#coAc").classList.add("on"); ok = false; }
+    if (!ok) { var e1 = f.querySelector(".fd.err input") || f.elements.aceite; e1.focus(); e1.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+    var btn = f.querySelector(".pay"), lbl = btn.querySelector("span"), old = lbl.textContent, msg = f.querySelector(".co-msg");
+    btn.disabled = true; lbl.textContent = "Abrindo o Mercado Pago…"; msg.hidden = true;
+    var corpo = { comprador: comp, ingressos: ings, camisas: cams, entrega: cams.length ? f.elements.entrega.value : null, novidades: f.elements.novidades.checked };
+    function falha(texto) { btn.disabled = false; lbl.textContent = old; msg.hidden = false; msg.textContent = texto; }
+    fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }, function () { return { ok: false, j: null }; }); })
+      .then(function (res) {
+        if (res.ok && res.j && res.j.url) { location.href = res.j.url; return; }
+        if (res.j && res.j.erro) return falha(res.j.erro);
+        falha(/amaisexcelente/.test(location.hostname) ? "Não deu para abrir o pagamento agora. Tente de novo em instantes." : "Prévia: no site no ar, este botão abre o Mercado Pago para pagar com Pix, cartão ou boleto.");
+      })
+      .catch(function () { falha(/amaisexcelente/.test(location.hostname) ? "Sem conexão. Confira a internet e tente de novo." : "Prévia: no site no ar, este botão abre o Mercado Pago para pagar com Pix, cartão ou boleto."); });
+  }
+  // volta do Mercado Pago
+  (function () {
+    var q = new URLSearchParams(location.search), id = q.get("pedido"); if (!id) return;
+    var st = q.get("status") || q.get("collection_status") || "";
+    try { history.replaceState(null, "", location.pathname); } catch (er) {}
+    function mostra(s) {
+      var h;
+      if (s === "pago" || s === "approved") { try { localStorage.removeItem("ame27-carrinho"); } catch (er) {} h = ["Pagamento aprovado", "<p>Obrigada! Os ingressos estão a caminho dos e-mails informados, em PDF com QR code. Se não aparecerem em alguns minutos, olhe a caixa de spam.</p><p>Se você pediu camisas, avisamos por WhatsApp quando estiverem prontas.</p>"]; }
+      else if (s === "pendente" || s === "pending" || s === "in_process") h = ["Pagamento em análise", "<p>Assim que o pagamento for aprovado, os ingressos chegam por e-mail. O boleto pode levar até 3 dias úteis para compensar.</p>"];
+      else h = ["Pagamento não concluído", '<p>O pagamento não foi finalizado. Seu carrinho continua salvo: é só tentar de novo.</p><button type="button" class="btn2" data-go="buy">Voltar ao pedido</button>'];
+      sheet("ret", h[0], '<div class="ret">' + h[1] + "</div>");
+    }
+    fetch("/api/pedido?id=" + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (j) { mostra(j.status || st); }).catch(function () { mostra(st); });
+  })();
+
   // ===== ingresso
   var SIZES = ["P", "M", "G", "GG", "XG"], COR = { rosa: "Rosa", marrom: "Marrom" };
   var SZ = { P: 0.74, M: 0.81, G: 0.88, GG: 0.94, XG: 1 };
@@ -1094,7 +1326,7 @@ mark { background: var(--pink); color: inherit; }
     $$(".seg button", tk).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === S.vista); });
     pers.innerHTML = '<div class="grid">' + S.shirts.map(function (x, i) { return '<button type="button" class="gcard" data-act="act" data-i="' + i + '" aria-pressed="' + (i === S.act) + '"><img src="img/mini-' + x.cor + '.webp" alt="" width="260" height="254"><b>Camisa ' + (i + 1) + "</b><small>" + desc(i) + "</small></button>"; }).join("") + "</div>" +
       '<div class="panel"><div class="colors">' + ["rosa", "marrom"].map(function (c) { return '<button type="button" class="sw" data-act="cor" data-v="' + c + '" aria-pressed="' + (s.cor === c) + '"><i class="c-' + c + '"></i>' + COR[c] + "</button>"; }).join("") +
-      '</div><div class="sizes">' + SIZES.map(function (t) { return '<button type="button" class="size" data-act="tam" data-v="' + t + '" aria-pressed="' + (s.tam === t) + '">' + t + "</button>"; }).join("") + '<span class="measure">Tabela de medidas</span></div></div>';
+      '</div><div class="sizes">' + SIZES.map(function (t) { return '<button type="button" class="size" data-act="tam" data-v="' + t + '" aria-pressed="' + (s.tam === t) + '">' + t + "</button>"; }).join("") + '<button type="button" class="measure" data-sheet="medidas">Tabela de medidas</button></div></div>';
     // recibo
     var rows = S.ing ? [{ k: "ing", ic: TICKET_IC, t: "Ingresso AME 27", sub: "Nominal · 20.03.2027 · 13h30", q: S.ing, v: S.ing * PRECO.ing }] : [];
     if (S.camisa === "sim") {
@@ -1141,7 +1373,7 @@ mark { background: var(--pink); color: inherit; }
     render();
   });
   tk.addEventListener("change", function (e) { if (e.target.name === "camisa") { S.camisa = e.target.value; render(); relayout(); } });
-  tk.addEventListener("submit", function (e) { e.preventDefault(); });
+  tk.addEventListener("submit", function (e) { e.preventDefault(); checkout(); });
 
   // seletor das 5 versões
   var TV = {
@@ -1247,12 +1479,13 @@ mark { background: var(--pink); color: inherit; }
     { tg: "dia", q: "Quando e onde vai ser o AME?", a: "No dia 20 de março de 2027, das 13h30 às 18h15, no Teatro Tupinambá, dentro do Colégio Estadual de Tempo Integral de Vila de Abrantes (Av. Tiradentes, 960, Camaçari, BA)." },
     { tg: "dia", q: "Quem pode participar?", a: "O AME é uma tarde para mulheres a partir de 16 anos, por causa da complexidade dos assuntos. Crianças de até 3 anos podem ir acompanhadas; acima dessa idade e abaixo dos 16, a entrada não é permitida." },
     { tg: "ingresso", q: "Quanto custa?", a: "O ingresso custa R$ 97,00. A camisa custa R$ 70,00 cada no individual, ou R$ 60,00 cada no combo duas cores (uma rosa + uma marrom, R$ 120,00 o par)." },
-    { tg: "ingresso", q: "Como compro o ingresso?", a: "Pelo botão Inscrever-se, aqui no site. Você escolhe quantos ingressos e camisas quer, sem limite de quantidade, e finaliza o pagamento em [[plataforma de pagamento]], por [[formas de pagamento]]." },
-    { tg: "ingresso", q: "Posso comprar para outras pessoas?", a: "Pode. Cada ingresso é nominal: sai com o nome de quem vai e um QR code, que é apresentado na recepção para entrar." },
+    { tg: "ingresso", q: "Como compro o ingresso?", a: "Pelo botão Inscrever-se, aqui no site. Você escolhe quantos ingressos e camisas quer, sem limite de quantidade, e preenche os dados de cada pessoa e paga no Mercado Pago, por Pix, cartão de crédito ou boleto. Assim que o pagamento é aprovado, cada ingresso chega por e-mail, em PDF com QR code." },
+    { tg: "ingresso", q: "Posso comprar para outras pessoas?", a: "Pode. Cada ingresso é nominal: na compra, você informa nome completo, CPF, data de nascimento, telefone e e-mail de quem vai usar, e o ingresso com QR code chega no e-mail dessa pessoa." },
+    { tg: "ingresso", q: "Quando recebo o ingresso?", a: "Pix e cartão são aprovados na hora, e o ingresso chega em poucos minutos. O boleto leva até 3 dias úteis para compensar, e o ingresso chega depois disso. Se não achar o e-mail, olhe a caixa de spam ou fale com a gente." },
     { tg: "camisa", q: "Posso comprar só a camisa?", a: "Pode. Ingressos e camisas são comprados separadamente, então dá para levar só a camisa, só o ingresso ou os dois." },
     { tg: "camisa", q: "Como recebo a camisa?", a: "Você pode pedir um Uber Flash para buscar a camisa, por sua conta, ou retirar na Barbearia Dhuiack, na Rua do Cemitério, em Vila de Abrantes, Camaçari. Os pedidos de camisa vão até 6 de março de 2027." },
-    { tg: "camisa", q: "Qual tamanho escolher?", a: "Confira a tabela de medidas antes de escolher: [[medidas de cada tamanho]]." },
-    { tg: "ingresso", q: "Posso cancelar ou trocar?", a: "Antes de pagar, você pode desistir da compra a qualquer momento, e se sair do site e voltar, o seu carrinho continua salvo. Depois do pagamento, reembolso, devolução e troca de tamanho da camisa são resolvidos por mensagem com a nossa equipe, pelo Instagram @amexcelente." },
+    { tg: "camisa", q: "Qual tamanho escolher?", a: "As camisas têm modelagem tradicional, do P ao XG. A tabela de medidas fica logo abaixo dos tamanhos, na hora de escolher a camisa. Se ficar entre dois tamanhos, prefira o maior." },
+    { tg: "ingresso", q: "Posso cancelar ou trocar?", a: "Antes de pagar, você pode desistir da compra a qualquer momento, e se sair do site e voltar, o seu carrinho continua salvo. Depois do pagamento, você tem 7 dias para desistir com reembolso integral. Passado esse prazo, reembolso, devolução e troca de tamanho da camisa são resolvidos por mensagem com a nossa equipe, pelo Instagram @amexcelente." },
     { tg: "dia", q: "Vai ter comida?", a: "Sim. Das 15h45 às 16h15 tem a pausa para o lanche, que é vendido no local e pago na hora." },
     { tg: "local", q: "Como chego lá?", a: "O teatro fica na Av. Tiradentes, 960, em Vila de Abrantes. Os botões de Google Maps e Waze, na parte Onde e quando, abrem a rota no seu celular." }
   ];

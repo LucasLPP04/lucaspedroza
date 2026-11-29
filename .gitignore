@@ -8,3 +8,16 @@ design/**/img/jayana.*
 design/**/img/anielly.*
 design/**/img/debora.*
 design/**/img/sara.*
+
+# site
+site/node_modules/
+site/.wrangler/
+site/.dev.vars
+site/public/img/joana.*
+site/public/img/mabel.*
+site/public/img/jailana.*
+site/public/img/carli.*
+site/public/img/jayana.*
+site/public/img/anielly.*
+site/public/img/debora.*
+site/public/img/sara.*

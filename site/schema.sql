@@ -1,0 +1,32 @@
+CREATE TABLE IF NOT EXISTS pedidos (
+  id TEXT PRIMARY KEY,
+  criado_em TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pendente',   -- pendente, pago, recusado, cancelado, reembolsado
+  total REAL NOT NULL,
+  n_ingressos INTEGER NOT NULL,
+  camisas TEXT NOT NULL,                      -- JSON [{cor, tam}]
+  entrega TEXT,                               -- barbearia | uber
+  comprador TEXT NOT NULL,                    -- JSON {nome, cpf, nasc, tel, email}
+  novidades INTEGER NOT NULL DEFAULT 0,
+  mp_preferencia TEXT,
+  mp_pagamento TEXT,
+  mp_status TEXT,
+  forma_pagamento TEXT,
+  pago_em TEXT,
+  emails_em TEXT,
+  erro_email TEXT
+);
+
+CREATE TABLE IF NOT EXISTS ingressos (
+  codigo TEXT PRIMARY KEY,
+  pedido_id TEXT NOT NULL REFERENCES pedidos(id),
+  nome TEXT NOT NULL,
+  cpf TEXT NOT NULL,
+  nasc TEXT NOT NULL,
+  tel TEXT NOT NULL,
+  email TEXT NOT NULL,
+  usado_em TEXT
+);
+
+CREATE INDEX IF NOT EXISTS ingressos_pedido ON ingressos(pedido_id);
+CREATE INDEX IF NOT EXISTS pedidos_status ON pedidos(status);
