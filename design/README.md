@@ -111,14 +111,20 @@ no lugar da foto.
 - **Propósito:** Manifesto (opção 1 da rodada 5), frases curtas que aparecem uma por vez.
 - **Estilo:** cantos retos (sem arredondado), sem reflexos nem brilho rosa, e o logo oficial
   (`img/logo-creme.png` e `img/logo-choc.png`) no lugar de fonte parecida.
+- **Fotos em destaque:** tocar na foto do centro do carrossel ou nas miniaturas abre a foto grande, com
+  efeito 3D de capa de álbum (inclina com o dedo e com o celular, com reflexo de luz).
 
 ## Pendente
 
-- Perguntas frequentes: completar as respostas destacadas em rosa: idade mínima, plataforma e formas
-  de pagamento, nome no ingresso, prazo e retirada da camisa, medidas, política de cancelamento e
-  troca, lanche incluso, estacionamento, acessibilidade e o contato (WhatsApp ou Instagram).
-1. Vídeo de anúncio para o fundo do topo (10 a 20 s, sem som, de preferência vertical).
-2. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
+1. **Vídeo:** um trecho de 10 a 15 s, sem som, no fundo do topo. O botão "Assistir completo" leva ao post
+   do Instagram com o vídeo inteiro (falta o link do post; por enquanto abre o perfil @amexcelente).
+2. **Compra de verdade:** plataforma e formas de pagamento, dados de cada ingresso nominal (nome, CPF?,
+   WhatsApp/e-mail) e o envio do QR code.
+3. **Tabela de medidas das camisas.**
+4. **Horário da oração de abertura da Sara**, se ela continuar na programação.
+5. **Domínio e hospedagem**, a prévia do link no WhatsApp (imagem e texto), o ícone da aba e as políticas
+   (privacidade/LGPD e termos de compra) no rodapé.
+6. Patrocinadoras (Monica Rodrigues) e depoimentos da 1ª edição, com autorização.
 
 ## Rodadas
 
