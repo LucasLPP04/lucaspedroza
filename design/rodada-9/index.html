@@ -705,7 +705,7 @@ mark { background: var(--pink); color: inherit; }
               <span class="lbl">Onde e quando</span>
               <h3 class="disp">Teatro Tupinambá</h3>
               <p class="addr">Dentro do Colégio Estadual de Tempo Integral de Vila de Abrantes<br>Av. Tiradentes, 960 · Vila de Abrantes<br>Camaçari · BA · 42827-762</p>
-              <div class="when"><div><span class="lbl">Data</span><b>20 de março de 2027</b></div><div><span class="lbl">Horário</span><b>13h30 às 18h45</b></div></div>
+              <div class="when"><div><span class="lbl">Data</span><b>20 de março de 2027</b></div><div><span class="lbl">Horário</span><b>13h30 às 18h15</b></div></div>
               <div class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=Teatro%20Tupinamb%C3%A1%2C%20Av.%20Tiradentes%2C%20960%2C%20Vila%20de%20Abrantes%2C%20Cama%C3%A7ari%20-%20BA" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</a><a href="https://waze.com/ul?q=Av.%20Tiradentes%2C%20960%2C%20Vila%20de%20Abrantes%2C%20Cama%C3%A7ari" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-waze"/></svg>Waze</a></div>
             </div>
           </div>
@@ -715,7 +715,7 @@ mark { background: var(--pink); color: inherit; }
 
         <section class="prog" id="prog" data-bg="beach" data-pg="1">
           <div class="col">
-            <div class="pg-h"><span class="lbl">Programação</span><h3 class="disp">Como vai ser a tarde?</h3><small>20 de março de 2027 · prévia, alguns horários ainda a confirmar</small></div>
+            <div class="pg-h"><span class="lbl">Programação</span><h3 class="disp">Como vai ser a tarde?</h3><small>20 de março de 2027 · Teatro Tupinambá</small></div>
             <div class="pgv pg1"><ol class="tl1" id="tl1"><span class="fill" id="tl1f"></span></ol></div>
             <div class="pgv pg2"><div class="pp"><div class="pp-t"><svg aria-hidden="true"><use href="#star2"/></svg><span class="lbl">AME 27 · 2ª edição</span><b>Programa</b></div><ul id="pp"></ul><p class="pp-f">Teatro Tupinambá · Vila de Abrantes</p></div></div>
             <div class="pgv pg3"><div class="chips3" id="chips3" role="group" aria-label="Horários"></div><div class="big3" id="big3"></div><div class="nav3"><span class="lbl" id="n3"></span><div class="arrows"><button class="arr" type="button" data-p3="-1" aria-label="Anterior">←</button><button class="arr" type="button" data-p3="1" aria-label="Próximo">→</button></div></div></div>
@@ -773,11 +773,11 @@ mark { background: var(--pink); color: inherit; }
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>';
 
   // ===== conteúdo dos pilares
-  var FACES = '<div class="thumbs"><span><img src="img/joana.webp" alt="Joana Lopo" width="1024" height="1280"></span><span><img src="img/mabel.webp" alt="Mabel Souza" width="1024" height="1280"></span><span><img src="img/carli.webp" alt="Carli Guardiani" width="960" height="1200"></span><span><img src="img/jailana.webp" alt="Jailana Reis" width="1024" height="1280"></span><span>IG</span></div>';
+  var FACES = '<div class="thumbs"><span><img src="img/joana.webp" alt="Joana Lopo" width="1024" height="1280"></span><span><img src="img/mabel.webp" alt="Mabel Souza" width="1024" height="1280"></span><span><img src="img/carli.webp" alt="Carli Guardiani" width="960" height="1200"></span><span><img src="img/jailana.webp" alt="Jailana Reis" width="1024" height="1280"></span><span><img src="img/debora.webp" alt="Débora Lopes" width="1121" height="1402"></span></div>';
   var PIL = [
     { w: "Palavra", d: "Jeremias 18:4 guia a tarde inteira: o vaso que quebra e é refeito nas mãos do oleiro.", x: '<p class="vs">"Ele o refaz em um novo vaso, conforme sua vontade."</p>' },
-    { w: "Louvor", d: "Jayana Moreira abre a tarde, e Anielly e Banda conduzem a música entre as palestras.", x: '<div class="thumbs"><span>JM</span><span>AB</span></div><div class="names"><span>Jayana Moreira</span><span>Anielly e Banda</span></div>' },
-    { w: "Conversas reais", d: "Recomeço, carreira, tabus e fé, com cinco mulheres que viveram isso.", x: FACES }
+    { w: "Louvor", d: "Jayana Moreira abre a tarde, e Anielly Silva conduz a música antes e depois da pregação.", x: '<div class="thumbs"><span><img src="img/jayana.webp" alt="Jayana Moreira" width="1024" height="1280"></span><span><img src="img/anielly.webp" alt="Anielly Silva" width="1107" height="1383"></span></div>' },
+    { w: "Conversas reais", d: "Recomeço, carreira, tabus e fé, com quatro palestrantes e a pregação de Débora Lopes.", x: FACES }
   ];
   // 1 cartas empilhadas
   document.getElementById("stack").innerHTML = PIL.map(function (p, i) {
@@ -824,7 +824,8 @@ mark { background: var(--pink); color: inherit; }
     // pilha: iguala o ponto de saída de todas as cartas e do título, para saírem juntos (calculado só aqui, nunca na rolagem)
     var cards = $$(".scard"), head = document.querySelector(".st-head"), sta = document.getElementById("stack");
     if (head && cards.length) {
-      cards.forEach(function (c) { c.style.marginTop = ""; c.style.marginBottom = ""; }); head.style.marginBottom = ""; sta.style.marginTop = "";
+      cards.forEach(function (c) { c.style.marginTop = ""; c.style.marginBottom = ""; c.style.minHeight = ""; }); head.style.marginBottom = ""; sta.style.marginTop = "";
+      for (var ci = 1; ci < cards.length; ci++) { var need = cards[ci - 1].offsetHeight - 78; if (cards[ci].offsetHeight < need) cards[ci].style.minHeight = need + "px"; }
       var HH = head.offsetHeight, ends = cards.map(function (c, i) { return HH + i * 78 + c.offsetHeight; }), T = Math.max.apply(null, ends) + 36;
       cards.forEach(function (c, i) { var X = T - ends[i]; c.style.marginBottom = X + "px"; if (cards[i + 1]) cards[i + 1].style.marginTop = (36 - X) + "px"; });
       head.style.marginBottom = (T - HH) + "px"; sta.style.marginTop = (HH - T) + "px";
@@ -874,13 +875,13 @@ mark { background: var(--pink); color: inherit; }
   // ===== palestrantes
   var SPK = [
     { n: "Sara Fathel", r: "Idealizadora", t: "Oração de abertura", h: "Abertura", img: "" },
-    { n: "Jayana Moreira", r: "Louvor", t: "", h: "13h30", img: "" },
+    { n: "Jayana Moreira", r: "Louvor", t: "", h: "13h30", img: "img/jayana.webp" },
     { n: "Joana Lopo", r: "Palestrante", t: "Mulheres que voam", h: "13h45", img: "img/joana.webp" },
     { n: "Mabel Souza", r: "Palestrante", t: "Mentes empreendedoras", h: "14h15", img: "img/mabel.webp" },
     { n: "Carli Guardiani", r: "Palestrante", t: "Recomeçar e comunicar", h: "14h45", img: "img/carli.webp" },
     { n: "Jailana Reis", r: "Palestrante", t: "Quebrando tabus", h: "15h15", img: "img/jailana.webp" },
-    { n: "Anielly e Banda", r: "Louvor", t: "Apresentação musical", h: "16h45 e 18h30", img: "" },
-    { n: "Itila Graciela", r: "Palestrante", t: "Tema a confirmar", h: "17h00", img: "" }
+    { n: "Anielly Silva", r: "Louvor", t: "", h: "16h15 e 18h00", img: "img/anielly.webp" },
+    { n: "Débora Lopes", r: "Pregadora", t: "", h: "16h30", img: "img/debora.webp" }
   ];
   (function (root) {
     var N = SPK.length, dots = ""; for (var i = 0; i < N; i++) dots += '<button class="dot" type="button" aria-label="Convidada ' + (i + 1) + '"></button>';
@@ -948,12 +949,12 @@ mark { background: var(--pink); color: inherit; }
   root.innerHTML =
     '<form class="tk" novalidate>' +
     '<div class="wz"><div class="wz-t"><span class="lbl" id="wzT"></span><span class="lbl" id="wzN"></span></div><div class="wz-b"><i id="wzB"></i></div></div>' +
-    '<div class="tk-head" data-step="1"><div class="tk-title"><span class="lbl">Ingresso</span><b>AME 27</b><small>20.03.2027 · 13h30 · Teatro Tupinambá</small><small>Nominal, com QR code para a entrada</small></div><div class="tk-price"><b>R$ 97</b><small>por pessoa</small></div></div>' +
+    '<div class="tk-head" data-step="1"><div class="tk-title"><span class="lbl">Ingresso</span><b>AME 27</b><small>20.03.2027 · 13h30 · Teatro Tupinambá</small><small>Nominal, com QR code para a entrada</small></div><div class="tk-price"><b>R$ 97,00</b><small>por pessoa</small></div></div>' +
     '<div class="line ql" data-step="1"><div><strong>Ingressos</strong></div>' + stepper("ing", "ingressos") + "</div>" +
     '<button class="cta cta-top" type="submit" data-step="1"><span id="ctaTop"></span>' + AR + "</button>" +
-    '<button type="button" class="add" data-act="addshirt" data-step="2"><span class="th"><img src="img/mini-rosa.webp" alt="" width="260" height="254"><img src="img/mini-marrom.webp" alt="" width="260" height="254"></span><span class="tx"><b>Adicionar camisa</b><small>R$ 70 cada · uma de cada cor sai por R$ 120</small></span><span class="tog" aria-hidden="true"><i></i></span></button>' +
+    '<button type="button" class="add" data-act="addshirt" data-step="2"><span class="th"><img src="img/mini-rosa.webp" alt="" width="260" height="254"><img src="img/mini-marrom.webp" alt="" width="260" height="254"></span><span class="tx"><b>Adicionar camisa</b><small>R$ 70,00 cada - Individual<br>R$ 60,00 cada - Combo duas cores</small></span><span class="tog" aria-hidden="true"><i></i></span></button>' +
     '<div class="opts" data-step="2"><input class="sr" type="radio" name="camisa" id="cm-nao" value="nao"><label class="opt" for="cm-nao"><strong>Sem camisa</strong><em>Só os ingressos</em></label>' +
-    '<input class="sr" type="radio" name="camisa" id="cm-sim" value="sim"><label class="opt" for="cm-sim"><strong>Quero camisa</strong><em>R$ 70 cada</em></label></div>' +
+    '<input class="sr" type="radio" name="camisa" id="cm-sim" value="sim"><label class="opt" for="cm-sim"><strong>Quero camisa</strong><em>R$ 70,00 cada - Individual<br>R$ 60,00 cada - Combo duas cores</em></label></div>' +
     '<div class="reveal" data-step="2"><div><div class="reveal-in">' +
     '<div class="stage-wrap"><b id="who" class="sr" aria-live="polite"></b><div class="stage" id="stage">' +
     '<img class="shirt s-rf" src="img/camisa-rosa.webp" alt="Camisa rosa, frente" width="891" height="870"><img class="shirt s-rc" src="img/camisa-rosa-costas.webp" alt="Camisa rosa, costas" width="891" height="870">' +
@@ -961,7 +962,7 @@ mark { background: var(--pink); color: inherit; }
     '<div class="duo"><img class="d-r" src="img/camisa-rosa.webp" alt="" width="891" height="870"><img class="d-m" src="img/camisa-marrom.webp" alt="" width="891" height="870"></div>' +
     '<div class="sparks" id="sparks">' + sparks + "</div>" +
     '</div><span class="badge lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>Combo das duas cores</span><div class="stage-foot"><div class="seg"><button type="button" data-act="vista" data-v="frente">Frente</button><button type="button" data-act="vista" data-v="costas">Costas</button></div><span class="szlbl" id="szl"></span></div></div>' +
-    '<div class="line"><div><strong>Camisas</strong><em>Dá para comprar com ou sem ingresso</em></div>' + stepper("cam", "camisas") + "</div>" +
+    '<div class="line"><div><strong>Camisas</strong><em>Com ou sem ingresso · pedidos até 06/03</em></div>' + stepper("cam", "camisas") + "</div>" +
     '<div id="pers"></div><div class="tail" aria-hidden="true"></div>' +
     "</div></div></div>" +
     '<div class="rcpt" data-step="3"><div class="rc-h"><span class="lbl">Seu pedido</span><span class="lbl" id="rcN"></span></div><ul class="rc-list" id="rcList"></ul><div class="rc-total"><span class="lbl">Total</span><b id="rcT">R$ —</b></div><button class="cta" type="submit"><span>Continuar para pagamento</span>' + AR + "</button></div>" +
@@ -1008,7 +1009,7 @@ mark { background: var(--pink); color: inherit; }
       var g = {}, order = [];
       S.shirts.forEach(function (x) { var k = x.cor + "-" + x.tam; if (!g[k]) { g[k] = { cor: x.cor, tam: x.tam, q: 0 }; order.push(k); } g[k].q++; });
       order.forEach(function (k) { var x = g[k]; rows.push({ k: k, ic: '<img src="img/mini-' + x.cor + '.webp" alt="" width="260" height="254">', t: "Camisa " + COR[x.cor].toLowerCase(), sub: "Tamanho " + x.tam, q: x.q, v: x.q * PRECO.cam }); });
-      var cb = combos(); if (cb) rows.push({ k: "combo", ic: '<svg viewBox="0 0 24 32" aria-hidden="true" style="fill:var(--choc);stroke:none"><use href="#star2"/></svg>', t: "Combo das duas cores", sub: "Uma rosa + uma marrom por R$ 120", q: cb, v: -cb * (2 * PRECO.cam - PRECO.combo) });
+      var cb = combos(); if (cb) rows.push({ k: "combo", ic: '<svg viewBox="0 0 24 32" aria-hidden="true" style="fill:var(--choc);stroke:none"><use href="#star2"/></svg>', t: "Combo das duas cores", sub: "R$ 60,00 cada · uma rosa + uma marrom", q: cb, v: -cb * (2 * PRECO.cam - PRECO.combo) });
     }
     var cur = {};
     document.getElementById("rcList").innerHTML = rows.map(function (r) {
@@ -1036,7 +1037,7 @@ mark { background: var(--pink); color: inherit; }
     var a = b.getAttribute("data-act"), v = b.getAttribute("data-v"), n = S.shirts.length, s = S.shirts[S.act];
     if (a === "ing-" && S.ing > (S.camisa === "sim" ? 0 : 1)) S.ing--;
     else if (a === "ing+" && S.ing < 999) S.ing++;
-    else if (a === "cam+" && n < 999) { S.shirts.push({ cor: S.shirts[n - 1].cor, tam: S.shirts[n - 1].tam }); S.act = n; }
+    else if (a === "cam+" && n < 999) { S.shirts.push({ cor: S.shirts[n - 1].cor === "rosa" ? "marrom" : "rosa", tam: S.shirts[n - 1].tam }); S.act = n; }
     else if (a === "cam-" && n > 1) { S.shirts.pop(); S.act = Math.min(S.act, n - 2); }
     else if (a === "vista") S.vista = v;
     else if (a === "act") S.act = +b.getAttribute("data-i");
@@ -1070,16 +1071,15 @@ mark { background: var(--pink); color: inherit; }
 
   // ===== programação
   var PG = [
-    { ini: "", fim: "", tm: "Abertura", n: "Sara Fathel", t: "Oração de abertura", k: "oracao", g: 0, tbd: "horário a definir" },
-    { ini: "13:30", fim: "13:45", n: "Jayana Moreira", t: "Louvor", k: "louvor", g: 0 },
+    { ini: "13:30", fim: "13:45", n: "Jayana Moreira", t: "Louvor", k: "louvor", g: 0, img: "img/jayana.webp" },
     { ini: "13:45", fim: "14:15", n: "Joana Lopo", t: "Mulheres que voam", k: "palestra", g: 1, img: "img/joana.webp" },
     { ini: "14:15", fim: "14:45", n: "Mabel Souza", t: "Mentes empreendedoras", k: "palestra", g: 1, img: "img/mabel.webp" },
     { ini: "14:45", fim: "15:15", n: "Carli Guardiani", t: "Recomeçar e comunicar", k: "palestra", g: 1, img: "img/carli.webp" },
-    { ini: "15:15", fim: "", n: "Jailana Reis", t: "Quebrando tabus", k: "palestra", g: 1, img: "img/jailana.webp", tbd: "término a confirmar" },
-    { ini: "", fim: "", tm: "Pausa", n: "Lanche", t: "30 minutos", k: "pausa", g: 2, tbd: "horário a definir" },
-    { ini: "16:45", fim: "17:00", n: "Anielly e Banda", t: "Apresentação musical", k: "musica", g: 3 },
-    { ini: "17:00", fim: "18:30", n: "Itila Graciela", t: "Tema a confirmar", k: "encerra", g: 3 },
-    { ini: "18:30", fim: "18:45", n: "Anielly e Banda", t: "Apresentação musical", k: "musica", g: 3 }
+    { ini: "15:15", fim: "15:45", n: "Jailana Reis", t: "Quebrando tabus", k: "palestra", g: 1, img: "img/jailana.webp" },
+    { ini: "15:45", fim: "16:15", n: "Lanche", t: "Pausa de 30 minutos", k: "pausa", g: 2 },
+    { ini: "16:15", fim: "16:30", n: "Anielly Silva", t: "Louvor", k: "musica", g: 3, img: "img/anielly.webp" },
+    { ini: "16:30", fim: "18:00", n: "Débora Lopes", t: "Pregação", k: "encerra", g: 3, img: "img/debora.webp" },
+    { ini: "18:00", fim: "18:15", n: "Anielly Silva", t: "Louvor", k: "musica", g: 3, img: "img/anielly.webp" }
   ];
   function hh(s) { return s ? s.replace(":", "h") : ""; }
   function when(x) { return x.ini ? hh(x.ini) + (x.fim ? " às " + hh(x.fim) : "") : x.tm; }
@@ -1132,7 +1132,7 @@ mark { background: var(--pink); color: inherit; }
       blks += '<div class="blk ' + x.k + (x.fim ? "" : " tbc") + '" style="top:' + top + "px;height:" + ht + 'px"><b>' + x.n + (small ? " · " + hh(x.ini) : "") + "</b>" + (small ? "" : "<small>" + when(x) + " · " + x.t + (x.tbd ? " · " + x.tbd : "") + "</small>") + "</div>";
     });
     document.getElementById("day").innerHTML = '<div class="ax" style="height:' + H + 'px">' + ax + '</div><div class="tr" style="height:' + H + "px;--hr:" + (60 * PX) + 'px">' + blks + "</div>";
-    document.getElementById("dayn").innerHTML = "<b>Horário a definir:</b> oração de abertura com Sara Fathel e o lanche de 30 minutos (provavelmente entre 15h15 e 16h45).";
+    document.getElementById("dayn").innerHTML = "";
   })();
   var PGV = {
     1: { n: "Linha do tempo", d: "Uma linha vertical que vai se enchendo enquanto a pessoa desce, acendendo cada momento da tarde, no mesmo estilo da barra do Propósito." },
@@ -1152,16 +1152,16 @@ mark { background: var(--pink); color: inherit; }
 
   // ===== perguntas frequentes
   var FAQ = [
-    { tg: "dia", q: "Quando e onde vai ser o AME?", a: "No dia 20 de março de 2027, das 13h30 às 18h45, no Teatro Tupinambá, dentro do Colégio Estadual de Tempo Integral de Vila de Abrantes (Av. Tiradentes, 960, Camaçari, BA)." },
-    { tg: "dia", q: "Quem pode participar?", a: "O AME é uma tarde para mulheres. [[Idade mínima e se menores precisam de acompanhante]]." },
-    { tg: "ingresso", q: "Quanto custa?", a: "O ingresso custa R$ 97. A camisa custa R$ 70, e levando uma rosa e uma marrom o par sai por R$ 120." },
+    { tg: "dia", q: "Quando e onde vai ser o AME?", a: "No dia 20 de março de 2027, das 13h30 às 18h15, no Teatro Tupinambá, dentro do Colégio Estadual de Tempo Integral de Vila de Abrantes (Av. Tiradentes, 960, Camaçari, BA)." },
+    { tg: "dia", q: "Quem pode participar?", a: "O AME é uma tarde para mulheres a partir de 16 anos, por causa da complexidade dos assuntos. Crianças de até 3 anos podem ir acompanhadas; acima dessa idade e abaixo dos 16, a entrada não é permitida." },
+    { tg: "ingresso", q: "Quanto custa?", a: "O ingresso custa R$ 97,00. A camisa custa R$ 70,00 cada no individual, ou R$ 60,00 cada no combo duas cores (uma rosa + uma marrom, R$ 120,00 o par)." },
     { tg: "ingresso", q: "Como compro o ingresso?", a: "Pelo botão Inscrever-se, aqui no site. Você escolhe quantos ingressos e camisas quer, sem limite de quantidade, e finaliza o pagamento em [[plataforma de pagamento]], por [[formas de pagamento]]." },
     { tg: "ingresso", q: "Posso comprar para outras pessoas?", a: "Pode. Cada ingresso é nominal: sai com o nome de quem vai e um QR code, que é apresentado na recepção para entrar." },
     { tg: "camisa", q: "Posso comprar só a camisa?", a: "Pode. Ingressos e camisas são comprados separadamente, então dá para levar só a camisa, só o ingresso ou os dois." },
-    { tg: "camisa", q: "Como recebo a camisa?", a: "Você pode pedir um Uber Flash para buscar a camisa, por sua conta, ou retirar na Barbearia Dhuiack, na Rua do Cemitério, em Vila de Abrantes, Camaçari. [[Prazo para pedir a camisa e horário da retirada]]." },
+    { tg: "camisa", q: "Como recebo a camisa?", a: "Você pode pedir um Uber Flash para buscar a camisa, por sua conta, ou retirar na Barbearia Dhuiack, na Rua do Cemitério, em Vila de Abrantes, Camaçari. Os pedidos de camisa vão até 6 de março de 2027." },
     { tg: "camisa", q: "Qual tamanho escolher?", a: "Confira a tabela de medidas antes de escolher: [[medidas de cada tamanho]]." },
     { tg: "ingresso", q: "Posso cancelar ou trocar?", a: "Antes de pagar, você pode desistir da compra a qualquer momento, e se sair do site e voltar, o seu carrinho continua salvo. Depois do pagamento, reembolso, devolução e troca de tamanho da camisa são resolvidos por mensagem com a nossa equipe, pelo Instagram @amexcelente." },
-    { tg: "dia", q: "Vai ter comida?", a: "Sim. A programação tem uma pausa de 30 minutos para o lanche, que é vendido no local e pago na hora." },
+    { tg: "dia", q: "Vai ter comida?", a: "Sim. Das 15h45 às 16h15 tem a pausa para o lanche, que é vendido no local e pago na hora." },
     { tg: "local", q: "Como chego lá?", a: "O teatro fica na Av. Tiradentes, 960, em Vila de Abrantes. Os botões de Google Maps e Waze, na parte Onde e quando, abrem a rota no seu celular." }
   ];
   function ans(s) { return s.replace(/\[\[(.+?)\]\]/g, '<span class="ph">$1</span>'); }

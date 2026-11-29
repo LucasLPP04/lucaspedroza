@@ -11,8 +11,11 @@ no lugar da foto.
 
 ## Dados do evento (confirmados)
 
-- **Data:** 20 de março de 2027, das 13h30 às 18h45, no Teatro Tupinambá (Vila de Abrantes, Camaçari).
-- **Preços:** ingresso R$ 97; camisa R$ 70; combo de uma rosa + uma marrom R$ 120.
+- **Data:** 20 de março de 2027, das 13h30 às 18h15, no Teatro Tupinambá (Vila de Abrantes, Camaçari).
+- **Preços:** ingresso R$ 97,00; camisa R$ 70,00 (individual) ou R$ 60,00 cada no combo duas cores
+  (uma rosa + uma marrom = R$ 120,00). Sempre com ",00". Camisa nova entra na cor contrária.
+- **Idade:** mínimo 16 anos; crianças de até 3 anos podem ir acompanhadas.
+- **Pedidos de camisa:** até 06/03/2027.
 - **Compra:** ingressos e camisas separados, sem limite de quantidade. Ingresso nominal, com QR code
   para entrar na recepção. O carrinho fica salvo no navegador se a pessoa sair e voltar.
 - **Camisa:** retirada por Uber Flash pedido pela cliente ou na Barbearia Dhuiack (Rua do Cemitério,
@@ -22,7 +25,11 @@ no lugar da foto.
 - **Lanche:** vendido no local e pago na hora (áudio da Sara).
 - **Instagram:** @amexcelente.
 - **Vozes do AME (carrossel):** Sara Fathel (idealizadora), Jayana Moreira (louvor), Joana Lopo,
-  Mabel Souza, Carli Guardiani, Jailana Reis (palestrantes), Anielly e Banda (louvor), Itila Graciela.
+  Mabel Souza, Carli Guardiani, Jailana Reis (palestrantes), Anielly Silva (louvor), Débora Lopes
+  (pregadora). Itila Graciela saiu.
+- **Programação (29/11):** 13:30 Jayana · 13:45 Joana · 14:15 Mabel · 14:45 Carli · 15:15 Jailana ·
+  15:45 lanche · 16:15 Anielly · 16:30 Débora (pregação, 1h30) · 18:00 Anielly · fim 18:15.
+  Doc no Drive: "PROGRAMAÇÃO AME 27 (atualizada em 29/11)".
 
 ## Como trabalhamos
 
@@ -110,8 +117,6 @@ no lugar da foto.
 - Perguntas frequentes: completar as respostas destacadas em rosa: idade mínima, plataforma e formas
   de pagamento, nome no ingresso, prazo e retirada da camisa, medidas, política de cancelamento e
   troca, lanche incluso, estacionamento, acessibilidade e o contato (WhatsApp ou Instagram).
-0. Programação: faltam o horário da oração de abertura, o término da palestra da Jailana, o horário
-   do lanche e o tema da Itila Graciela.
 1. Vídeo de anúncio para o fundo do topo (10 a 20 s, sem som, de preferência vertical).
 2. Pedir autorização para usar o depoimento da participante da 1ª edição, e juntar fotos da 1ª edição.
 
