@@ -747,6 +747,13 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
 .hero-in img { width: min(60%, 420px); }
 .fq-cta small a { color: inherit; }
 
+.hero-v { position: relative; }
+.hv-more { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--beach); text-decoration: none;
+  background: rgba(30, 16, 11, .55); opacity: 0; pointer-events: none; transition: opacity .6s var(--ease); }
+.hero-v.acabou .hv-more { opacity: 1; pointer-events: auto; }
+.hv-play { width: 52px; height: 52px; border: 1px solid rgba(245, 241, 230, .7); display: grid; place-items: center; }
+.hv-play::before { content: ""; border-left: 12px solid currentColor; border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px; }
+
 /* ===== site no ar: a moldura vira a tela inteira */
 html, body { margin: 0; padding: 0 !important; background: var(--beach); }
 .wrap { display: block; max-width: none; gap: 0; }
@@ -799,10 +806,10 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
       <div class="bar"><i></i><i></i><i></i><span>amaisexcelente.com.br</span><em>role ↓</em></div>
       <div class="screen" id="scr" data-pv="1" data-stars="2">
         <section class="hero" id="hero" data-bg="beach">
-          <div class="vid"><video class="hv hv-bg" src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+          <div class="vid"><video class="hv hv-bg" src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video></div>
           <div class="shade"></div>
           <div class="hero-top"><span class="disp ht">2ª edição</span><span class="disp ht">20 · 03 · 2027</span></div>
-          <div class="hero-in"><div class="hero-v"><video class="hv" src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div><img src="img/logo-creme.png" alt="ame" width="1400" height="441"><span class="lbl">A mais excelente</span></div>
+          <div class="hero-in"><div class="hero-v"><video class="hv" src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video><a class="hv-more" href="https://www.instagram.com/p/DgJTWiBRQDh/" target="_blank" rel="noopener"><span class="hv-play" aria-hidden="true"></span><span class="lbl">Continuar assistindo</span></a></div><img src="img/logo-creme.png" alt="ame" width="1400" height="441"><span class="lbl">A mais excelente</span></div>
         </section>
 
         <section class="say" data-bg="beach"><div class="col"><p class="disp" id="say">Você não precisa chegar inteira. Venha como está e saia refeita.</p></div></section>
@@ -1004,7 +1011,7 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
   function upd() {
     if (!M.H) measure();
     var st = scr.scrollTop, H = M.H;
-    var past = st > M.heroH; if (past !== last.past) { scr.classList.toggle("past-hero", past); last.past = past; document.querySelectorAll(".hv").forEach(function (hv) { if (past) hv.pause(); else { var pp = hv.play(); if (pp && pp.catch) pp.catch(function () {}); } }); }
+    var past = st > M.heroH; if (past !== last.past) { scr.classList.toggle("past-hero", past); last.past = past; document.querySelectorAll(".hv").forEach(function (hv) { if (past) hv.pause(); else if (!document.querySelector(".hero-v.acabou")) { var pp = hv.play(); if (pp && pp.catch) pp.catch(function () {}); } }); }
     var tt0 = M.sayT - st, p = reduce ? 1 : clamp((H * 0.92 - tt0) / (M.sayH + H * 0.35)), k = Math.round(p * ws.length * 1.08);
     if (k !== last.k) { for (var i = 0; i < ws.length; i++) ws[i].classList.toggle("on", i < k); last.k = k; }
     if (st > M.mfT - H && st < M.mfT + M.mfH) {
@@ -1164,6 +1171,12 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
     if (im) zoom(sp, im.currentSrc || im.src, im.alt);
   });
 
+  // vídeo do topo: quando o trecho termina, para e mostra "Continuar assistindo"
+  (function () {
+    var fg = document.querySelector(".hero-v video"), bg = document.querySelector(".hv-bg"); if (!fg) return;
+    fg.addEventListener("ended", function () { fg.parentNode.classList.add("acabou"); if (bg) bg.pause(); });
+  })();
+
   // ===== painéis: medidas, política, termos, finalizar pedido
   var CONTATO = "contato@amaisexcelente.com.br";
   var MEDIDAS = '<p>Modelagem tradicional, em malha. Medidas da camisa aberta sobre uma superfície plana, com variação de até 2 cm.</p>' +
@@ -1306,7 +1319,7 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
   // ===== ingresso
   var SIZES = ["P", "M", "G", "GG", "XG"], COR = { rosa: "Rosa", marrom: "Marrom" };
   var SZ = { P: 0.74, M: 0.81, G: 0.88, GG: 0.94, XG: 1 };
-  var S = { tv: 2, st: 1, ing: 0, camisa: "nao", vista: "frente", act: 0, shirts: [{ cor: "rosa", tam: "M" }] };
+  var S = { tv: 2, st: 1, ing: 0, camisa: "sim", vista: "frente", act: 0, shirts: [{ cor: "rosa", tam: "M" }] };
   var TICKET_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7v10" stroke-dasharray="1.5 1.5"/></svg>';
   var AR = '<span class="ar" aria-hidden="true">→</span>';
   var root = document.getElementById("tkroot");
