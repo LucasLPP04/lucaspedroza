@@ -2,11 +2,22 @@
 import { conferePedido, calcula } from "./_lib/regras.js";
 import { criaPreferencia } from "./_lib/mercadopago.js";
 import { salvaPedido } from "./_lib/pedidos.js";
-import { novoId, json } from "./_lib/util.js";
+import { novoId, json, assinatura } from "./_lib/util.js";
+
+// no máximo 8 pedidos a cada 10 minutos vindos do mesmo lugar (contra robôs e pedidos falsos em massa)
+const LIMITE = 8, JANELA_MIN = 10;
 
 export async function onRequestPost({ request, env }) {
+  if (!env.MP_ACCESS_TOKEN) return json({ erro: "As vendas abrem em breve. Acompanhe no Instagram @amexcelente." }, 503);
+  if (Number(request.headers.get("content-length") || 0) > 100000) return json({ erro: "Pedido grande demais." }, 413);
   let corpo;
   try { corpo = await request.json(); } catch { return json({ erro: "Pedido inválido." }, 400); }
+
+  // o endereço de quem pede é guardado só como código embaralhado, nunca o endereço em si
+  const origem = await assinatura(env.TICKET_SECRET, "ip:" + (request.headers.get("cf-connecting-ip") || "local"));
+  const desde = new Date(Date.now() - JANELA_MIN * 60000).toISOString();
+  const recentes = await env.DB.prepare("SELECT COUNT(*) AS n FROM pedidos WHERE origem = ? AND criado_em > ?").bind(origem, desde).first();
+  if (recentes && recentes.n >= LIMITE) return json({ erro: "Muitas tentativas seguidas. Espere alguns minutos e tente de novo." }, 429);
 
   const v = conferePedido(corpo);
   if (!v.ok) return json({ erro: v.erro }, 400);
@@ -20,6 +31,7 @@ export async function onRequestPost({ request, env }) {
     entrega: v.entrega,
     novidades: v.novidades,
     total: conta.total,
+    origem,
   };
 
   try {

@@ -20,7 +20,7 @@ export async function onRequestGet({ request, env }) {
     linhas = [["Pedido", "Comprador", "WhatsApp", "Cor", "Tamanho", "Entrega", "Pago em"]];
     for (const p of pedidos) {
       const c = JSON.parse(p.comprador);
-      for (const x of JSON.parse(p.camisas)) linhas.push([p.id, c.nome, c.tel, x.cor, x.tam, p.entrega === "uber" ? "Uber Flash" : "Barbearia", p.pago_em]);
+      for (const x of JSON.parse(p.camisas)) linhas.push([p.id, c.nome, c.tel, x.cor, x.tam, p.entrega === "uber" ? "Uber Flash" : "Retirada", p.pago_em]);
     }
   } else {
     linhas = [["Pedido", "Código do ingresso", "Nome", "CPF", "Nascimento", "WhatsApp", "E-mail", "Comprador", "Total do pedido", "Forma", "Pago em", "E-mail enviado", "Erro"]];

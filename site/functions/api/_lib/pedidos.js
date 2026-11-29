@@ -6,8 +6,8 @@ import { conteudoQR, agoraISO } from "./util.js";
 
 export async function salvaPedido(env, pedido) {
   const stmts = [
-    env.DB.prepare(`INSERT INTO pedidos (id, criado_em, status, total, n_ingressos, camisas, entrega, comprador, novidades) VALUES (?, ?, 'pendente', ?, ?, ?, ?, ?, ?)`)
-      .bind(pedido.id, agoraISO(), pedido.total, pedido.ingressos.length, JSON.stringify(pedido.camisas), pedido.entrega, JSON.stringify(pedido.comprador), pedido.novidades ? 1 : 0),
+    env.DB.prepare(`INSERT INTO pedidos (id, criado_em, status, total, n_ingressos, camisas, entrega, comprador, novidades, origem) VALUES (?, ?, 'pendente', ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(pedido.id, agoraISO(), pedido.total, pedido.ingressos.length, JSON.stringify(pedido.camisas), pedido.entrega, JSON.stringify(pedido.comprador), pedido.novidades ? 1 : 0, pedido.origem || null),
   ];
   for (const i of pedido.ingressos)
     stmts.push(env.DB.prepare(`INSERT INTO ingressos (codigo, pedido_id, nome, cpf, nasc, tel, email) VALUES (?, ?, ?, ?, ?, ?, ?)`).bind(i.codigo, pedido.id, i.nome, i.cpf, i.nasc, i.tel, i.email));

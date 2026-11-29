@@ -78,7 +78,21 @@ RESEND_API=http://127.0.0.1:8799
 SITE_URL=http://127.0.0.1:8788
 ```
 
+## Proteções
+
+- Preço sempre calculado no servidor; aviso de pagamento conferido de novo na API do Mercado Pago.
+- QR code assinado (HMAC) com `TICKET_SECRET`.
+- Sem `MP_ACCESS_TOKEN`, o checkout responde "As vendas abrem em breve" e não grava nada.
+- Limite de 8 pedidos a cada 10 minutos por origem (a origem é guardada só como código embaralhado).
+- Campo invisível no formulário: se vier preenchido, é robô e o pedido é recusado.
+- Cabeçalhos: HSTS, proibido abrir o site dentro de outro site (X-Frame-Options e frame-ancestors).
+
+## Mudanças no banco
+
+- `migracao-1.sql`: coluna `origem` (já aplicada no banco de produção em 29/11).
+
 ## Ainda falta
 
 - Portaria: página para ler o QR code na entrada e marcar o ingresso como usado (até março).
-- Vídeo do topo e link do post do Instagram no botão "Assistir completo".
+- Datas da retirada das camisas (aparecem marcadas em rosa) e o lembrete automático por e-mail antes da retirada.
+- Publicação: o painel da Cloudflare recebe o `entrega/site-ame.zip` gerado por `site/empacotar.sh`.

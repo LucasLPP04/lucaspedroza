@@ -49,14 +49,13 @@ export async function emailsDoPedido(env, pedido, ingressos, pdfs, todos) {
   const c = pedido.comprador;
   const camisas = pedido.camisas;
   const COR = { rosa: "rosa", marrom: "marrom" };
-  const entrega = pedido.entrega === "uber" ? "Uber Flash, pedido e pago por você" : "retirada na Barbearia Dhuiack (Rua do Cemitério, Vila de Abrantes)";
 
   let resumo = "";
   if (ingressos.length) resumo += p(`<b>Ingressos (${ingressos.length}):</b><br>${ingressos.map((i) => esc(i.nome)).join("<br>")}`);
   if (camisas.length) {
     const grupos = {};
     for (const x of camisas) { const k = `Camisa ${COR[x.cor]} · ${x.tam}`; grupos[k] = (grupos[k] || 0) + 1; }
-    resumo += p(`<b>Camisas (${camisas.length}):</b><br>${Object.entries(grupos).map(([k, q]) => `${q}× ${k}`).join("<br>")}<br>Entrega: ${entrega}. Avisamos por WhatsApp quando estiverem prontas.`);
+    resumo += p(`<b>Camisas (${camisas.length}):</b><br>${Object.entries(grupos).map(([k, q]) => `${q}× ${k}`).join("<br>")}<br>Retirada na Barbearia Dhuiack (Rua do Cemitério, Vila de Abrantes) ou por Uber Flash, pedido por você. As datas chegam por e-mail, com um lembrete automático antes.`);
   }
   resumo += p(`<b>Total pago:</b> ${brl(pedido.total)} · Pedido ${pedido.id}`);
 

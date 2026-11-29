@@ -66,6 +66,7 @@ export function limpaPessoa(p, comIngresso, rotulo) {
 // Confere o pedido inteiro.
 export function conferePedido(b, agora = Date.now()) {
   if (!b || typeof b !== "object") return { ok: false, erro: "Pedido inválido." };
+  if (b.hp) return { ok: false, erro: "Não deu para concluir o pedido." }; // campo invisível: só robô preenche
   const ingressos = Array.isArray(b.ingressos) ? b.ingressos : [];
   const camisasIn = Array.isArray(b.camisas) ? b.camisas : [];
   if (!ingressos.length && !camisasIn.length) return { ok: false, erro: "O pedido está vazio." };
@@ -90,7 +91,7 @@ export function conferePedido(b, agora = Date.now()) {
     if (!c || !CORES.includes(c.cor) || !TAMANHOS.includes(c.tam)) return { ok: false, erro: "Confira a cor e o tamanho das camisas." };
     camisas.push({ cor: c.cor, tam: c.tam });
   }
-  const entrega = camisas.length ? (b.entrega === "uber" ? "uber" : "barbearia") : null;
+  const entrega = camisas.length ? "retirada" : null;
 
   return { ok: true, comprador: comprador.pessoa, ingressos: pessoas, camisas, entrega, novidades: !!b.novidades };
 }

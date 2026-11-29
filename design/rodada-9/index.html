@@ -732,6 +732,10 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
 .hv-play::before { content: ""; border-left: 12px solid currentColor; border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px; }
 .limpa { display: block; margin: 12px auto 0; padding: 6px 8px; background: none; border: 0; color: inherit; opacity: .6; font: 400 12px/1 var(--ft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .limpa:hover { opacity: .9; }
+.ret-info { padding: 14px 16px; background: var(--paper); font-size: 13px; line-height: 1.55; }
+.ret-info p { margin: 0 0 8px; }
+.ret-info p:last-child { margin: 0; }
+.co .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1164,15 +1168,15 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     '<h4>Segurança</h4><p>Usamos conexão segura (HTTPS), acesso restrito aos dados e serviços reconhecidos de pagamento e hospedagem.</p>' +
     '<h4>Seus direitos</h4><p>Você pode pedir, a qualquer momento: confirmação de que tratamos seus dados, acesso a eles, correção, anonimização ou exclusão do que não for mais necessário, portabilidade, informação sobre com quem compartilhamos e a retirada do consentimento. Basta escrever para <a href="mailto:' + CONTATO + '">' + CONTATO + '</a>. Respondemos em até 15 dias. Você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).</p>' +
     '<h4>Mudanças nesta política</h4><p>Se esta política mudar, a nova versão será publicada aqui, com a data de atualização.</p>');
-  var TERMOS = '<p class="upd">Atualizados em 29 de novembro de 2026</p>' +
+  var TERMOS = ans('<p class="upd">Atualizados em 29 de novembro de 2026</p>' +
     '<h4>O evento</h4><p>AME 27, A Mais Excelente: 20 de março de 2027, das 13h30 às 18h15, no Teatro Tupinambá (Av. Tiradentes, 960, Vila de Abrantes, Camaçari, BA). A programação pode ter pequenos ajustes de horário, que serão avisados no Instagram @amexcelente.</p>' +
     '<h4>Ingresso</h4><ul><li>R$ 97,00 por pessoa, sem limite de quantidade por compra.</li><li>Cada ingresso é nominal e chega por e-mail, em PDF com QR code. Para trocar o nome de um ingresso, fale com a gente pelo WhatsApp (71) 98638-4948.</li><li>Na entrada, apresente o QR code e um documento com foto. Cada QR code vale uma entrada.</li><li>Idade mínima: 16 anos. Crianças de até 3 anos podem entrar acompanhadas.</li></ul>' +
-    '<h4>Camisas</h4><ul><li>R$ 70,00 cada, ou R$ 120,00 no combo de uma rosa com uma marrom. Podem ser compradas com ou sem ingresso.</li><li>Pedidos até 6 de março de 2027.</li><li>Retirada na Barbearia Dhuiack (Rua do Cemitério, Vila de Abrantes) ou por Uber Flash, pedido e pago por você. Avisamos por WhatsApp quando estiverem prontas.</li></ul>' +
+    '<h4>Camisas</h4><ul><li>R$ 70,00 cada, ou R$ 120,00 no combo de uma rosa com uma marrom. Podem ser compradas com ou sem ingresso.</li><li>Pedidos até 6 de março de 2027.</li><li>Retirada na Barbearia Dhuiack (Rua do Cemitério, Vila de Abrantes) ou por Uber Flash, pedido e pago por você, nas datas [[datas da retirada]]. Você recebe as datas por e-mail e um lembrete automático antes da retirada.</li></ul>' +
     '<h4>Pagamento</h4><p>Pelo Mercado Pago, por Pix, cartão de crédito ou boleto. Pix e cartão são aprovados na hora; o boleto leva até 3 dias úteis para compensar. O ingresso é enviado depois da aprovação.</p>' +
     '<h4>Cancelamento, reembolso e troca</h4><p>Você tem 7 dias, a partir da compra, para desistir com reembolso integral, como prevê o Código de Defesa do Consumidor (art. 49). Depois desse prazo, pedidos de reembolso, devolução ou troca de tamanho da camisa são feitos por mensagem no WhatsApp (71) 98638-4948 ou no Instagram @amexcelente e analisados pela organização. O reembolso volta pela mesma forma de pagamento.</p>' +
     '<h4>Lanche</h4><p>O lanche não está incluído no ingresso: é vendido no local, na pausa das 15h45 às 16h15, e pago na hora.</p>' +
     '<h4>Imagem</h4><p>O evento será fotografado e filmado. Ao participar, você concorda com o uso dessas imagens na divulgação do AME.</p>' +
-    '<h4>Dados pessoais</h4><p>O uso dos seus dados segue a <a href="#" data-sheet="privacidade">Política de privacidade</a>.</p>';
+    '<h4>Dados pessoais</h4><p>O uso dos seus dados segue a <a href="#" data-sheet="privacidade">Política de privacidade</a>.</p>');
   var SH = {};
   function sheet(id, title, html, onOpen) {
     var mock = document.getElementById("main"), el = SH[id];
@@ -1222,10 +1226,10 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
       "<fieldset><legend>Seus dados</legend>" + pessoaHTML("c_", true) + "</fieldset>";
     for (var i = 0; i < nI; i++) h += '<fieldset class="tkf" data-i="' + i + '"><legend>Ingresso ' + (i + 1) + "</legend>" + (i === 0 ? '<label class="ck"><input type="checkbox" name="eu" checked><span>Este ingresso é meu</span></label>' : "") + '<div class="tkf-in"' + (i === 0 ? " hidden" : "") + ">" + pessoaHTML("t" + i + "_", false) + "</div></fieldset>";
     if (nI) h += '<p class="co-hint">Cada pessoa recebe o próprio ingresso no e-mail informado. Idade mínima no dia do evento: 16 anos.</p>';
-    if (cams.length) h += '<fieldset><legend>Entrega das camisas</legend><label class="ck"><input type="radio" name="entrega" value="barbearia" checked><span>Retirar na Barbearia Dhuiack<br><small>Rua do Cemitério, Vila de Abrantes</small></span></label><label class="ck"><input type="radio" name="entrega" value="uber"><span>Uber Flash<br><small>Você pede e paga a corrida</small></span></label></fieldset>';
+    if (cams.length) h += '<fieldset><legend>Retirada das camisas</legend><div class="ret-info">' + ans('<p><b>Quando:</b> [[datas da retirada]].</p><p><b>Onde:</b> na Barbearia Dhuiack, Rua do Cemitério, Vila de Abrantes. Se preferir, peça um Uber Flash para buscar, por sua conta.</p><p>Você recebe as datas por e-mail e um <b>lembrete automático</b> antes da retirada.</p>') + '</div></fieldset>';
     h += '<label class="ck"><input type="checkbox" name="aceite"><span>Li e aceito os <a href="#" data-sheet="termos">Termos de compra</a> e a <a href="#" data-sheet="privacidade">Política de privacidade</a>.</span></label><em class="co-err" id="coAc">Para continuar, aceite os termos.</em>' +
       '<label class="ck"><input type="checkbox" name="novidades"><span>Quero receber novidades das próximas edições do AME.</span></label>' +
-      '<button class="pay" type="submit"><span>Pagar ' + brl(tot) + "</span>" + AR + '</button><p class="co-note">Pix, cartão ou boleto, no ambiente seguro do Mercado Pago.</p><div class="co-msg" hidden></div></form>';
+      '<input class="hp" type="text" name="site_url" tabindex="-1" autocomplete="off" aria-hidden="true">' + '<button class="pay" type="submit"><span>Pagar ' + brl(tot) + "</span>" + AR + '</button><p class="co-note">Pix, cartão ou boleto, no ambiente seguro do Mercado Pago.</p><div class="co-msg" hidden></div></form>';
     sheet("co", "Finalizar pedido", h, function (c) {
       var f = c.querySelector("form");
       f.addEventListener("input", function (e) {
@@ -1258,7 +1262,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     if (!ok) { var e1 = f.querySelector(".fd.err input") || f.elements.aceite; e1.focus(); e1.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     var btn = f.querySelector(".pay"), lbl = btn.querySelector("span"), old = lbl.textContent, msg = f.querySelector(".co-msg");
     btn.disabled = true; lbl.textContent = "Abrindo o Mercado Pago…"; msg.hidden = true;
-    var corpo = { comprador: comp, ingressos: ings, camisas: cams, entrega: cams.length ? f.elements.entrega.value : null, novidades: f.elements.novidades.checked };
+    var corpo = { comprador: comp, ingressos: ings, camisas: cams, entrega: null, hp: f.elements.site_url ? f.elements.site_url.value : "", novidades: f.elements.novidades.checked };
     function falha(texto) { btn.disabled = false; lbl.textContent = old; msg.hidden = false; msg.textContent = texto; }
     fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }, function () { return { ok: false, j: null }; }); })
@@ -1276,7 +1280,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     try { history.replaceState(null, "", location.pathname); } catch (er) {}
     function mostra(s) {
       var h;
-      if (s === "pago" || s === "approved") { try { localStorage.removeItem("ame27-carrinho"); } catch (er) {} h = ["Pagamento aprovado", "<p>Obrigada! Os ingressos estão a caminho dos e-mails informados, em PDF com QR code. Se não aparecerem em alguns minutos, olhe a caixa de spam.</p><p>Se você pediu camisas, avisamos por WhatsApp quando estiverem prontas.</p>"]; }
+      if (s === "pago" || s === "approved") { try { localStorage.removeItem("ame27-carrinho"); } catch (er) {} h = ["Pagamento aprovado", "<p>Obrigada! Os ingressos estão a caminho dos e-mails informados, em PDF com QR code. Se não aparecerem em alguns minutos, olhe a caixa de spam.</p><p>Se você pediu camisas, as datas da retirada chegam por e-mail, com um lembrete automático antes.</p>"]; }
       else if (s === "pendente" || s === "pending" || s === "in_process") h = ["Pagamento em análise", "<p>Assim que o pagamento for aprovado, os ingressos chegam por e-mail. O boleto pode levar até 3 dias úteis para compensar.</p>"];
       else h = ["Pagamento não concluído", '<p>O pagamento não foi finalizado. Seu carrinho continua salvo: é só tentar de novo.</p><button type="button" class="btn2" data-go="buy">Voltar ao pedido</button>'];
       sheet("ret", h[0], '<div class="ret">' + h[1] + "</div>");
@@ -1507,7 +1511,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     { tg: "ingresso", q: "Posso comprar para outras pessoas?", a: "Pode. Cada ingresso é nominal: na compra, você informa nome completo, CPF, data de nascimento, telefone e e-mail de quem vai usar, e o ingresso com QR code chega no e-mail dessa pessoa." },
     { tg: "ingresso", q: "Quando recebo o ingresso?", a: "Pix e cartão são aprovados na hora, e o ingresso chega em poucos minutos. O boleto leva até 3 dias úteis para compensar, e o ingresso chega depois disso. Se não achar o e-mail, olhe a caixa de spam ou fale com a gente." },
     { tg: "camisa", q: "Posso comprar só a camisa?", a: "Pode. Ingressos e camisas são comprados separadamente, então dá para levar só a camisa, só o ingresso ou os dois." },
-    { tg: "camisa", q: "Como recebo a camisa?", a: "Você pode pedir um Uber Flash para buscar a camisa, por sua conta, ou retirar na Barbearia Dhuiack, na Rua do Cemitério, em Vila de Abrantes, Camaçari. Os pedidos de camisa vão até 6 de março de 2027." },
+    { tg: "camisa", q: "Como recebo a camisa?", a: "A retirada é na Barbearia Dhuiack, na Rua do Cemitério, em Vila de Abrantes, Camaçari, nas datas [[datas da retirada]]. Se preferir, peça um Uber Flash para buscar, por sua conta. Você recebe as datas por e-mail e um lembrete automático antes da retirada. Os pedidos de camisa vão até 6 de março de 2027." },
     { tg: "camisa", q: "Qual tamanho escolher?", a: "As camisas têm modelagem tradicional, do P ao XG. A tabela de medidas fica logo abaixo dos tamanhos, na hora de escolher a camisa. Se ficar entre dois tamanhos, prefira o maior." },
     { tg: "ingresso", q: "Posso cancelar ou trocar?", a: "Antes de pagar, você pode desistir da compra a qualquer momento, e se sair do site e voltar, o seu carrinho continua salvo. Depois do pagamento, você tem 7 dias para desistir com reembolso integral. Passado esse prazo, reembolso, devolução e troca de tamanho da camisa são resolvidos por mensagem com a nossa equipe, pelo WhatsApp (71) 98638-4948 ou pelo Instagram @amexcelente." },
     { tg: "dia", q: "Vai ter comida?", a: "Sim. Das 15h45 às 16h15 tem a pausa para o lanche, que é vendido no local e pago na hora." },

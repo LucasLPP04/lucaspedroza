@@ -14,8 +14,10 @@ CREATE TABLE IF NOT EXISTS pedidos (
   forma_pagamento TEXT,
   pago_em TEXT,
   emails_em TEXT,
-  erro_email TEXT
+  erro_email TEXT,
+  origem TEXT                                -- código embaralhado da origem do pedido (limite contra abuso)
 );
+CREATE INDEX IF NOT EXISTS pedidos_origem ON pedidos(origem, criado_em);
 
 CREATE TABLE IF NOT EXISTS ingressos (
   codigo TEXT PRIMARY KEY,
