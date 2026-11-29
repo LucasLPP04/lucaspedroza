@@ -111,6 +111,7 @@ no lugar da foto.
 - **Propósito:** Manifesto (opção 1 da rodada 5), frases curtas que aparecem uma por vez.
 - **Estilo:** cantos retos (sem arredondado), sem reflexos nem brilho rosa, e o logo oficial
   (`img/logo-creme.png` e `img/logo-choc.png`) no lugar de fonte parecida.
+- **Telas:** celular, tablet (a partir de 700px de largura) e computador (a partir de 1000px), com ajuste extra para telas grandes (1500px). No computador as seções viram duas colunas, com o título fixo de um lado; o pedido e as fotos em destaque abrem como janela no meio.
 - **Patrocínio:** seção escura com a Elaamil (logo dourado com brilho, link da loja e @elaamiloficial), antes do rodapé, que também ficou escuro.
 - **Compra:** dados de quem compra e de cada ingresso, entrega das camisas, aceite dos termos e pagamento no Mercado Pago.
 - **Fotos em destaque:** tocar na foto do centro do carrossel ou nas miniaturas abre a foto grande, com

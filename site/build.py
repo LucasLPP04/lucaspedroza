@@ -61,9 +61,8 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
 .wrap { display: block; max-width: none; gap: 0; }
 .intro, .sec > h2, .sec > p, .pick, .now, .jump, .next, .bar, .fq-note { display: none !important; }
 .sec { display: block; }
-.mock { border: 0; max-width: 520px; background: var(--beach); }
-.screen { height: 100vh; height: 100dvh; }
-@media (min-width: 560px) { body { background: linear-gradient(90deg, #EFE8D9, var(--beach) 30%, var(--beach) 70%, #EFE8D9); } .mock { box-shadow: 0 0 60px rgba(72, 40, 28, .08); } }
+.mock { border: 0; max-width: none; background: var(--beach); --vh: 100vh; }
+@supports (height: 100dvh) { .mock { --vh: 100dvh; } }
 </style>"""
 rep("</style>\n</head>", CSS + "\n</head>")
 
