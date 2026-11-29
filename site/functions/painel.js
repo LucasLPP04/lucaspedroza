@@ -1,0 +1,182 @@
+// /painel: área da organização, com senha (ADMIN_KEY).
+//   GET  /painel                  resumo das vendas e lista de ingressos com nomes
+//   GET  /painel?tipo=pedidos     planilha: um pedido por linha, com taxa e valor líquido
+//   GET  /painel?tipo=ingressos   planilha: uma pessoa por linha
+//   GET  /painel?tipo=camisas     planilha: uma camisa por linha
+//   POST /painel  acao=entrar | sair | teste (envia um ingresso de teste) | reenviar (id do pedido)
+import { lePedido, entrega, logoClaro } from "./api/_lib/pedidos.js";
+import { pacotes } from "./api/_lib/regras.js";
+import { brl, novoId, conteudoQR } from "./api/_lib/util.js";
+import { pdfIngressos } from "./api/_lib/ingresso-pdf.js";
+import { emailsDoPedido } from "./api/_lib/email.js";
+import { logado, senhaCerta, entra, sai, telaSenha, lerFormulario, esc, ESTILO } from "./api/_lib/sessao.js";
+
+const cel = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+const csv = (linhas) => "﻿" + linhas.map((l) => l.map(cel).join(";")).join("\r\n");
+const FORMA = { bank_transfer: "Pix", credit_card: "Cartão de crédito", debit_card: "Cartão de débito", ticket: "Boleto", account_money: "Saldo Mercado Pago", prepaid_card: "Cartão pré-pago" };
+const forma = (f) => FORMA[f] || f || "";
+const num = (v) => (v == null || v === "" ? "" : Number(v).toFixed(2).replace(".", ","));
+// data e hora no horário da Bahia
+const quando = (iso) => { if (!iso) return ""; const d = new Date(new Date(iso).getTime() - 3 * 3600000).toISOString(); return `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)} ${d.slice(11, 16)}`; };
+const nascBR = (s) => (s && /^\d{4}-\d{2}-\d{2}$/.test(s) ? `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}` : s || "");
+
+function baixa(nome, linhas) {
+  return new Response(csv(linhas), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${nome}"`, "Cache-Control": "no-store" } });
+}
+
+export async function onRequestGet({ request, env }) {
+  if (!(await logado(request, env, "adm"))) return telaSenha({ titulo: "Painel de vendas", acao: "/painel" });
+  const url = new URL(request.url);
+  return painel(env, url.searchParams.get("tipo"), url.searchParams.get("msg"));
+}
+
+export async function onRequestPost({ request, env }) {
+  const f = await lerFormulario(request);
+  const acao = f.get("acao");
+  if (acao === "entrar") {
+    if (senhaCerta(env, "adm", f.get("chave"))) return entra(env, "adm", "/painel");
+    await new Promise((r) => setTimeout(r, 700)); // atrasa quem tenta adivinhar
+    return telaSenha({ titulo: "Painel de vendas", acao: "/painel", erro: true });
+  }
+  if (acao === "sair") return sai("adm", "/painel");
+  if (!(await logado(request, env, "adm"))) return telaSenha({ titulo: "Painel de vendas", acao: "/painel" });
+
+  if (acao === "teste") {
+    const email = String(f.get("email") || "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return volta("Confira o e-mail do teste.");
+    try {
+      const codigo = "TESTE" + novoId(5);
+      const ing = { codigo, nome: "Participante de Teste", teste: true, qr: await conteudoQR(env, codigo) };
+      const logo = await logoClaro(env, request.url);
+      const pdfs = new Map([[codigo, await pdfIngressos([ing], logo)]]);
+      const pedido = { id: "TESTE", teste: true, total: 97, entrega: "retirada", camisas: [{ cor: "rosa", tam: "M" }], comprador: { nome: "Participante de Teste", email, tel: "", cpf: "" } };
+      await emailsDoPedido(env, pedido, [ing], pdfs);
+      return volta(`Ingresso de teste enviado para ${email}. Olhe também a caixa de spam.`);
+    } catch (e) {
+      return volta("O envio falhou: " + String(e.message || e).slice(0, 200));
+    }
+  }
+  if (acao === "reenviar") {
+    const p = await lePedido(env, String(f.get("id") || "").trim().toUpperCase());
+    if (!p || p.status !== "pago") return volta("Pedido não encontrado ou não pago.");
+    const ok = await entrega(env, p, request.url);
+    return volta(ok ? `E-mails do pedido ${p.id} reenviados.` : "O reenvio falhou. Veja a coluna Erro na planilha de ingressos.");
+  }
+  return volta("");
+}
+
+function volta(msg) {
+  return new Response(null, { status: 303, headers: { Location: "/painel" + (msg ? "?msg=" + encodeURIComponent(msg) : ""), "Cache-Control": "no-store" } });
+}
+
+async function painel(env, tipo, msg) {
+  const { results: todos } = await env.DB.prepare("SELECT * FROM pedidos ORDER BY criado_em").all();
+  const pagos = todos.filter((p) => p.status === "pago");
+  const { results: ings } = await env.DB.prepare("SELECT i.* FROM ingressos i JOIN pedidos p ON p.id = i.pedido_id WHERE p.status = 'pago' ORDER BY i.nome COLLATE NOCASE").all();
+  const porPedido = Object.fromEntries(pagos.map((p) => [p.id, p]));
+
+  if (tipo === "camisas") {
+    const linhas = [["Pedido", "Comprador", "WhatsApp", "Cor", "Tamanho", "Pago em"]];
+    for (const p of pagos) {
+      const c = JSON.parse(p.comprador);
+      for (const x of JSON.parse(p.camisas)) linhas.push([p.id, c.nome, c.tel, x.cor, x.tam, quando(p.pago_em)]);
+    }
+    return baixa("ame27-camisas.csv", linhas);
+  }
+  if (tipo === "ingressos") {
+    const linhas = [["Nome", "Nascimento", "Código do ingresso", "Pedido", "Comprador", "WhatsApp de quem comprou", "E-mail de quem comprou", "Pago em", "Entrada", "E-mail enviado", "Erro no e-mail"]];
+    for (const i of ings) {
+      const p = porPedido[i.pedido_id], c = JSON.parse(p.comprador);
+      linhas.push([i.nome, nascBR(i.nasc), "AME27-" + i.codigo, i.pedido_id, c.nome, c.tel, c.email, quando(p.pago_em), quando(i.usado_em), quando(p.emails_em), p.erro_email]);
+    }
+    return baixa("ame27-ingressos.csv", linhas);
+  }
+  if (tipo === "pedidos") {
+    const linhas = [["Pedido", "Situação", "Comprador", "WhatsApp", "E-mail", "Ingressos", "Camisas", "Valor da venda (R$)", "Taxa Mercado Pago (R$)", "Valor líquido (R$)", "Forma de pagamento", "Pago em"]];
+    let b = 0, t = 0, l = 0;
+    for (const p of todos.filter((x) => x.status !== "pendente" && x.status !== "recusado")) {
+      const c = JSON.parse(p.comprador);
+      linhas.push([p.id, p.status, c.nome, c.tel, c.email, p.n_ingressos, JSON.parse(p.camisas).length, num(p.total), num(p.valor_taxa), num(p.valor_liquido), forma(p.forma_pagamento), quando(p.pago_em)]);
+      if (p.status === "pago") { b += p.total; t += p.valor_taxa || 0; l += p.valor_liquido != null ? p.valor_liquido : p.total; }
+    }
+    linhas.push([]);
+    linhas.push(["TOTAL DAS VENDAS PAGAS", "", "", "", "", "", "", num(b), num(t), num(l), "", ""]);
+    return baixa("ame27-pedidos.csv", linhas);
+  }
+
+  const soma = (lista, f) => lista.reduce((s, p) => s + (Number(f(p)) || 0), 0);
+  const bruto = soma(pagos, (p) => p.total);
+  const taxa = soma(pagos, (p) => p.valor_taxa);
+  const liquido = soma(pagos, (p) => (p.valor_liquido != null ? p.valor_liquido : p.total - (p.valor_taxa || 0)));
+  const pk = { ame: 0, casal: 0, solo: 0 };
+  for (const p of pagos) { const k = pacotes(p.n_ingressos); pk.ame += k.ame; pk.casal += k.casal; pk.solo += k.solo; }
+  const cam = {};
+  let nCam = 0;
+  for (const p of pagos) for (const x of JSON.parse(p.camisas)) { cam[x.cor + "|" + x.tam] = (cam[x.cor + "|" + x.tam] || 0) + 1; nCam++; }
+  const porForma = {};
+  for (const p of pagos) { const fm = forma(p.forma_pagamento) || "Outro"; porForma[fm] = porForma[fm] || { n: 0, v: 0 }; porForma[fm].n++; porForma[fm].v += p.valor_liquido != null ? p.valor_liquido : p.total; }
+  const pend = todos.filter((p) => p.status === "pendente" && p.mp_pagamento);
+  const reemb = todos.filter((p) => p.status === "reembolsado" || p.status === "cancelado");
+  const erros = pagos.filter((p) => p.erro_email);
+  const entraram = ings.filter((i) => i.usado_em).length;
+  const TAM = ["P", "M", "G", "GG", "XG"];
+  const linhaCam = (cor) => `<tr><td>${cor === "rosa" ? "Rosa" : "Marrom"}</td>${TAM.map((t) => `<td>${cam[cor + "|" + t] || "·"}</td>`).join("")}</tr>`;
+  const ultimos = pagos.slice(-15).reverse().map((p) => {
+    const c = JSON.parse(p.comprador), n = JSON.parse(p.camisas).length;
+    return `<tr><td>${esc(quando(p.pago_em))}</td><td>${esc(c.nome)}</td><td>${p.n_ingressos ? p.n_ingressos + " ing." : ""}${p.n_ingressos && n ? " + " : ""}${n ? n + " cam." : ""}</td><td>${esc(forma(p.forma_pagamento))}</td><td class="r">${brl(p.total)}</td><td class="r">${p.valor_liquido != null ? brl(p.valor_liquido) : "—"}</td></tr>`;
+  }).join("");
+  const listaIng = ings.map((i) => {
+    const c = JSON.parse(porPedido[i.pedido_id].comprador);
+    return `<tr data-b="${esc((i.nome + " " + c.nome + " " + i.codigo).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase())}"><td>${esc(i.nome)}</td><td>${esc(nascBR(i.nasc))}</td><td>AME27-${esc(i.codigo)}</td><td>${esc(c.nome)}<br><small>${esc(c.tel)}</small></td><td>${i.usado_em ? "✓ " + esc(quando(i.usado_em).slice(11)) : ""}</td></tr>`;
+  }).join("");
+
+  const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Vendas · AME 27</title>
+<style>${ESTILO}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}.sub{opacity:.7;font-size:13px;margin-bottom:20px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.top form button{background:none;color:var(--choc);border:1px solid rgba(72,40,28,.3);padding:10px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.c{background:var(--paper);padding:16px 16px 14px;box-shadow:0 10px 24px -16px rgba(30,14,8,.35)}
+.c b{display:block;font:500 24px/1.1 Helvetica,Arial,sans-serif;margin-top:6px}.c small{opacity:.7;font-size:12.5px}
+.c.big{background:var(--choc);color:var(--beach);grid-column:1/-1}
+h2{font:400 22px/1.2 Georgia,serif;margin:30px 0 10px}
+table{width:100%;border-collapse:collapse;background:var(--paper);font-size:14px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}td.r,th.r{text-align:right}td small{opacity:.65}
+.wrap{overflow-x:auto}.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.aviso{background:var(--pink);padding:12px 14px;margin:0 0 18px;font-size:14px}.ok{background:#E3EFDF}
+.lin{display:flex;gap:8px;margin-top:8px}.lin input{flex:1}.lin button{flex:none}
+.scroll{max-height:520px;overflow:auto}
+</style></head><body><main>
+<div class="top"><div><span class="k">AME 27 · painel da organização</span><h1>Vendas</h1></div><form method="post"><input type="hidden" name="acao" value="sair"><button>Sair</button></form></div>
+<div class="sub">Atualizado em ${esc(quando(new Date().toISOString()))}. Recarregue a página para ver as vendas novas.</div>
+${msg ? `<p class="aviso ok">${esc(msg)}</p>` : ""}
+${erros.length ? `<p class="aviso">${erros.length} pedido(s) pago(s) com falha no envio do e-mail. Veja a coluna "Erro no e-mail" na planilha de ingressos.</p>` : ""}
+<div class="grid">
+<div class="c big"><small>Valor líquido (já sem a taxa do Mercado Pago)</small><b>${brl(liquido)}</b></div>
+<div class="c"><small>Valor das vendas</small><b>${brl(bruto)}</b></div>
+<div class="c"><small>Taxas do Mercado Pago</small><b>${brl(taxa)}</b></div>
+<div class="c"><small>Pedidos pagos</small><b>${pagos.length}</b></div>
+<div class="c"><small>Ingressos vendidos</small><b>${ings.length}</b><small>${pk.ame} A Mais Excelente · ${pk.casal} Casadinha · ${pk.solo} avulso(s)</small></div>
+<div class="c"><small>Camisas vendidas</small><b>${nCam}</b></div>
+<div class="c"><small>Já entraram no evento</small><b>${entraram}</b><small>de ${ings.length}</small></div>
+<div class="c"><small>Aguardando pagamento (ex.: boleto)</small><b>${pend.length}</b><small>${brl(soma(pend, (p) => p.total))}</small></div>
+<div class="c"><small>Devolvidos ou cancelados</small><b>${reemb.length}</b><small>${brl(soma(reemb, (p) => p.total))}</small></div>
+</div>
+<h2>Ingressos (${ings.length})</h2>
+<input type="search" id="busca" placeholder="Buscar por nome, comprador ou código">
+<div class="wrap scroll" style="margin-top:8px"><table id="tIng"><tr><th>Nome</th><th>Nascimento</th><th>Código</th><th>Comprador</th><th>Entrada</th></tr>${listaIng || '<tr><td colspan="5">Nenhum ingresso vendido ainda.</td></tr>'}</table></div>
+<h2>Por forma de pagamento</h2><div class="wrap"><table><tr><th>Forma</th><th class="r">Pedidos</th><th class="r">Líquido</th></tr>
+${Object.entries(porForma).map(([fm, x]) => `<tr><td>${esc(fm)}</td><td class="r">${x.n}</td><td class="r">${brl(x.v)}</td></tr>`).join("") || '<tr><td colspan="3">Nenhuma venda ainda.</td></tr>'}</table></div>
+<h2>Camisas por cor e tamanho</h2><div class="wrap"><table><tr><th>Cor</th>${TAM.map((t) => `<th>${t}</th>`).join("")}</tr>${linhaCam("rosa")}${linhaCam("marrom")}</table></div>
+<h2>Últimas vendas</h2><div class="wrap"><table><tr><th>Quando</th><th>Comprador</th><th>Itens</th><th>Forma</th><th class="r">Venda</th><th class="r">Líquido</th></tr>${ultimos || '<tr><td colspan="6">Nenhuma venda ainda.</td></tr>'}</table></div>
+<h2>Baixar planilhas</h2><div class="dl"><a class="bt" href="?tipo=pedidos">Pedidos e valores</a><a class="bt" href="?tipo=ingressos">Lista de ingressos</a><a class="bt" href="?tipo=camisas">Camisas</a></div>
+<h2>Enviar um ingresso de teste</h2><p class="sub" style="margin:0">Manda o e-mail de confirmação com um ingresso fictício, marcado como teste. Ele não vale entrada.</p>
+<form method="post" class="lin"><input type="hidden" name="acao" value="teste"><input type="email" name="email" placeholder="seu@email.com" required><button>Enviar</button></form>
+<h2>Reenviar os e-mails de um pedido</h2>
+<form method="post" class="lin"><input type="hidden" name="acao" value="reenviar"><input type="text" name="id" placeholder="Código do pedido (ex.: K2V26JWC8X)" required><button>Reenviar</button></form>
+</main>
+<script>
+var b=document.getElementById("busca"),rs=[].slice.call(document.querySelectorAll("#tIng tr[data-b]"));
+b.addEventListener("input",function(){var q=b.value.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim();rs.forEach(function(r){r.style.display=!q||r.getAttribute("data-b").indexOf(q)>=0?"":"none";});});
+</script></body></html>`;
+  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+}

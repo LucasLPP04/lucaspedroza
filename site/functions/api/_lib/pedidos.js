@@ -24,7 +24,7 @@ export async function lePedido(env, id) {
 
 const SITUACAO = { approved: "pago", authorized: "pendente", pending: "pendente", in_process: "pendente", in_mediation: "pago", rejected: "recusado", cancelled: "cancelado", refunded: "reembolsado", charged_back: "reembolsado" };
 
-async function logoClaro(env, base) {
+export async function logoClaro(env, base) {
   try {
     const r = await env.ASSETS.fetch(new URL("/img/logo-ticket.png", base));
     if (r.ok) return new Uint8Array(await r.arrayBuffer());

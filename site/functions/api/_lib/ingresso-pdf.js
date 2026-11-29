@@ -79,6 +79,10 @@ export async function pdfIngressos(ingressos, logoPng) {
         if (qr.isDark(r, c)) page.drawRectangle({ x: x0 + c * cel, y: y0 + lado - (r + 1) * cel, width: cel + 0.15, height: cel + 0.15, color: CHOC });
 
     centro(page, "AME27-" + ing.codigo, y0 - 32, neg, 11, CHOC, 1.2);
+    if (ing.teste) {
+      page.drawRectangle({ x: 0, y: H - 214, width: W, height: 20, color: PINK });
+      centro(page, "INGRESSO DE TESTE · NÃO VALE ENTRADA", H - 207, neg, 8.5, CHOC, 1.2);
+    }
     centro(page, "Apresente este QR code e um documento com foto na entrada.", 34, reg, 7.5, CHOC);
     centro(page, "Cada QR code vale uma entrada. Não compartilhe este arquivo.", 22, reg, 7.5, CHOC);
   }

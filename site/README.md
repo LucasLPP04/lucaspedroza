@@ -16,13 +16,20 @@ Site oficial do AME 27, com venda de ingressos e camisas pelo Mercado Pago.
 5. Se o aviso atrasar, `GET /api/pedido?id=...` (chamado quando a pessoa volta) confere direto no
    Mercado Pago.
 
-## Relatórios para a organização
+## Painel da organização: `/painel`
 
-- Painel (abre no celular): `https://amaisexcelente.com.br/api/relatorio?chave=ADMIN_KEY`
-  valor líquido (já sem a taxa do Mercado Pago), valor das vendas, taxas, ingressos por combo,
-  camisas por cor e tamanho, formas de pagamento e últimas vendas.
-- Planilhas: `&tipo=pedidos` (um pedido por linha, com taxa e líquido), `&tipo=ingressos`, `&tipo=camisas`.
-- Reenviar os e-mails de um pedido: `POST /api/relatorio?chave=ADMIN_KEY&reenviar=ID_DO_PEDIDO`
+Senha: `ADMIN_KEY` (digitada numa tela; aceita qualquer caractere). Mostra valor líquido (já sem a
+taxa do Mercado Pago), vendas, taxas, ingressos por combo, quem já entrou, camisas por cor e tamanho,
+formas de pagamento, últimas vendas e a lista de todos os ingressos com busca. Baixa as planilhas
+de pedidos (com taxa e líquido), ingressos e camisas. Também envia um ingresso de teste para um e-mail
+e reenvia os e-mails de um pedido.
+
+## Portaria: `/portaria`
+
+Senha: `PORTARIA_KEY` (se não existir, usa a `ADMIN_KEY`). Abre a câmera do celular e lê o QR code:
+verde (liberado), amarelo (já entrou, com a hora), vermelho (falso, cancelado ou não pago), azul
+(ingresso de teste). Busca por nome para quem chegou sem o QR code, botão de desfazer e contador de
+quantas pessoas já entraram. Cada ingresso só libera uma vez, mesmo com dois celulares lendo juntos.
 
 ## Peças
 
@@ -94,6 +101,5 @@ SITE_URL=http://127.0.0.1:8788
 
 ## Ainda falta
 
-- Portaria: página para ler o QR code na entrada e marcar o ingresso como usado (até março).
 - Datas da retirada das camisas (aparecem marcadas em rosa) e o lembrete automático por e-mail antes da retirada.
 - Publicação: o painel da Cloudflare recebe o `entrega/site-ame.zip` gerado por `site/empacotar.sh`.

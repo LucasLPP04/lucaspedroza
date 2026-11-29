@@ -73,7 +73,7 @@ export async function emailsDoPedido(env, pedido, ingressos, pdfs) {
   const enviados = [];
   await envia(env, {
     para: c.email,
-    assunto: ingressos.length ? "Seus ingressos do AME 27" : "Seu pedido do AME 27",
+    assunto: (pedido.teste ? "[TESTE] " : "") + (ingressos.length ? "Seus ingressos do AME 27" : "Seu pedido do AME 27"),
     html: moldura(env, "Pedido confirmado", p(intro) + resumo),
     anexos: ingressos.map((i) => ({ nome: nomeArquivo(i.nome), bytes: pdfs.get(i.codigo) })),
   });
