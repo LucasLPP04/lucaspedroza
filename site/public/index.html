@@ -976,6 +976,11 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
 .cbx.on .cbb::after { animation: glint 1.3s .15s var(--ease) both; }
 .cbx small { font-size: 10px; line-height: 1.45; text-align: center; letter-spacing: .02em; color: var(--fg); opacity: .4; transition: opacity .5s; }
 .cbx.on small { opacity: .75; }
+.cbw { position: relative; display: inline-flex; }
+.cbn { position: absolute; top: -9px; right: -9px; z-index: 2; min-width: 22px; padding: 4px 5px; text-align: center; font: 500 10px/1 var(--ft); font-style: normal; font-variant-numeric: tabular-nums; letter-spacing: .02em; background: var(--beach); color: var(--choc); box-shadow: 0 4px 10px -3px rgba(0, 0, 0, .45); }
+.cbn:empty { display: none; }
+.cbn.pop { animation: cbnPop .45s var(--ease); }
+@keyframes cbnPop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.15); opacity: 1; } 100% { transform: none; } }
 
 /* ===== site no ar: a moldura vira a tela inteira */
 html, body { margin: 0; padding: 0 !important; background: var(--beach); }
@@ -1422,10 +1427,10 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
   var PRIV = ans('<p class="upd">Atualizada em 29 de novembro de 2026</p>' +
     '<p>Esta política explica como o AME, A Mais Excelente, cuida dos dados pessoais de quem compra ingressos e camisas neste site, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>' +
     '<h4>Quem cuida dos seus dados</h4><p>O responsável pelos dados (controlador) é Sara Raquel Fatel de Jesus, organizadora do AME. Para qualquer assunto sobre seus dados, escreva para <a href="mailto:' + CONTATO + '">' + CONTATO + '</a> ou fale pelo WhatsApp <a href="https://wa.me/5571986384948" target="_blank" rel="noopener">(71) 98638-4948</a>.</p>' +
-    '<h4>Quais dados coletamos</h4><ul><li><b>De quem compra e de cada pessoa com ingresso:</b> nome completo, CPF, data de nascimento, telefone e e-mail.</li><li><b>Do pedido:</b> quantidade de ingressos, cor e tamanho das camisas, forma de entrega e valor.</li><li><b>Do pagamento:</b> o pagamento é feito no Mercado Pago. Não recebemos nem guardamos dados do seu cartão; recebemos só a forma de pagamento, o valor e se foi aprovado.</li><li><b>Da navegação:</b> o site guarda o seu carrinho no próprio aparelho, para ele continuar lá se você sair e voltar. Não usamos cookies de rastreamento nem de publicidade.</li></ul>' +
+    '<h4>Quais dados coletamos</h4><ul><li><b>De quem compra:</b> nome completo, CPF, data de nascimento, telefone e e-mail.</li><li><b>De cada pessoa com ingresso:</b> nome completo e data de nascimento.</li><li><b>Do pedido:</b> quantidade de ingressos, cor e tamanho das camisas, forma de entrega e valor.</li><li><b>Do pagamento:</b> o pagamento é feito no Mercado Pago. Não recebemos nem guardamos dados do seu cartão; recebemos só a forma de pagamento, o valor e se foi aprovado.</li><li><b>Da navegação:</b> o site guarda o seu carrinho no próprio aparelho, para ele continuar lá se você sair e voltar. Não usamos cookies de rastreamento nem de publicidade.</li></ul>' +
     '<h4>Para que usamos</h4><ul><li>Emitir o ingresso nominal com QR code e enviá-lo por e-mail.</li><li>Confirmar a idade mínima de 16 anos, pela data de nascimento.</li><li>Conferir a identidade na entrada e evitar fraudes e ingressos duplicados.</li><li>Falar com você sobre o pedido, a entrega da camisa e avisos do evento, por e-mail ou WhatsApp.</li><li>Atender pedidos de cancelamento, reembolso e troca.</li><li>Cumprir obrigações legais e fiscais.</li><li>Enviar novidades das próximas edições, só se você marcar essa opção.</li></ul>' +
     '<h4>Bases legais</h4><p>Tratamos os dados para cumprir o contrato de compra (art. 7º, V), cumprir obrigações legais (art. 7º, II), garantir a segurança na entrada do evento, por legítimo interesse (art. 7º, IX), e, no caso das novidades, com o seu consentimento (art. 7º, I), que pode ser retirado quando quiser.</p>' +
-    '<h4>Com quem compartilhamos</h4><ul><li><b>Mercado Pago:</b> processa o pagamento.</li><li><b>Serviço de e-mail:</b> envia o ingresso para o endereço informado.</li><li><b>Hospedagem do site:</b> guarda os dados do pedido com segurança.</li><li><b>Equipe da recepção, no dia:</b> vê o nome e a situação do ingresso para liberar a entrada.</li></ul><p>Alguns desses serviços podem guardar dados fora do Brasil, sempre com garantias de proteção exigidas pela LGPD. Não vendemos nem alugamos seus dados.</p>' +
+    '<h4>Com quem compartilhamos</h4><ul><li><b>Mercado Pago:</b> processa o pagamento.</li><li><b>Serviço de e-mail:</b> envia os ingressos para o e-mail de quem comprou.</li><li><b>Hospedagem do site:</b> guarda os dados do pedido com segurança.</li><li><b>Equipe da recepção, no dia:</b> vê o nome e a situação do ingresso para liberar a entrada.</li></ul><p>Alguns desses serviços podem guardar dados fora do Brasil, sempre com garantias de proteção exigidas pela LGPD. Não vendemos nem alugamos seus dados.</p>' +
     '<h4>Por quanto tempo guardamos</h4><p>Os dados do pedido e das pessoas com ingresso ficam guardados até 6 meses depois do evento. Registros de pagamento podem ser mantidos pelo prazo exigido pela lei fiscal, de até 5 anos. Depois disso, são apagados ou anonimizados.</p>' +
     '<h4>Menores de idade</h4><p>A idade mínima do evento é 16 anos. Os dados de participantes entre 16 e 17 anos são tratados no melhor interesse deles, e recomendamos que a compra seja feita por um responsável.</p>' +
     '<h4>Segurança</h4><p>Usamos conexão segura (HTTPS), acesso restrito aos dados e serviços reconhecidos de pagamento e hospedagem.</p>' +
@@ -1476,7 +1481,8 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
   function idadeNoDia(n) { var a = 2027 - n.y; if (n.m > 3 || (n.m === 3 && n.d > 20)) a--; return a; }
   function brl(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
   function campo(n, l, type, ac, im, ph) { return '<label class="fd" data-f="' + n + '"><span>' + l + '</span><input name="' + n + '" type="' + type + '" autocomplete="' + ac + '"' + (im ? ' inputmode="' + im + '"' : "") + (ph ? ' placeholder="' + ph + '"' : "") + "><em></em></label>"; }
-  function pessoaHTML(p, me) {
+  function pessoaHTML(p, me, curto) {
+    if (curto) return campo(p + "nome", "Nome completo", "text", "off") + campo(p + "nasc", "Data de nascimento", "text", "off", "numeric", "DD/MM/AAAA");
     return campo(p + "nome", "Nome completo", "text", me ? "name" : "off") + campo(p + "cpf", "CPF", "text", "off", "numeric", "000.000.000-00") +
       '<div class="two">' + campo(p + "nasc", "Nascimento", "text", me ? "bday" : "off", "numeric", "DD/MM/AAAA") + campo(p + "tel", "WhatsApp", "tel", me ? "tel" : "off", "tel", "(00) 00000-0000") + "</div>" +
       campo(p + "email", "E-mail", "email", me ? "email" : "off", "email");
@@ -1487,8 +1493,8 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
     var resumo = [nI ? nI + (nI > 1 ? " ingressos" : " ingresso") : "", cams.length ? cams.length + (cams.length > 1 ? " camisas" : " camisa") : ""].filter(Boolean).join(" · ");
     var h = '<form class="co" novalidate><div class="co-sum"><span>' + resumo + "</span><b>" + brl(tot) + "</b></div>" +
       "<fieldset><legend>Seus dados</legend>" + pessoaHTML("c_", true) + "</fieldset>";
-    for (var i = 0; i < nI; i++) h += '<fieldset class="tkf" data-i="' + i + '"><legend>Ingresso ' + (i + 1) + "</legend>" + (i === 0 ? '<label class="ck"><input type="checkbox" name="eu" checked><span>Este ingresso é meu</span></label>' : "") + '<div class="tkf-in"' + (i === 0 ? " hidden" : "") + ">" + pessoaHTML("t" + i + "_", false) + "</div></fieldset>";
-    if (nI) h += '<p class="co-hint">Cada pessoa recebe o próprio ingresso no e-mail informado. Idade mínima no dia do evento: 16 anos.</p>';
+    for (var i = 0; i < nI; i++) h += '<fieldset class="tkf" data-i="' + i + '"><legend>Ingresso ' + (i + 1) + "</legend>" + (i === 0 ? '<label class="ck"><input type="checkbox" name="eu" checked><span>Este ingresso é meu</span></label>' : "") + '<div class="tkf-in"' + (i === 0 ? " hidden" : "") + ">" + pessoaHTML("t" + i + "_", false, true) + "</div></fieldset>";
+    if (nI) h += '<p class="co-hint">Das outras pessoas, só precisamos do nome e da data de nascimento. Todos os ingressos chegam no seu e-mail, um PDF para cada pessoa. Idade mínima no dia do evento: 16 anos.</p>';
     if (cams.length) h += '<fieldset><legend>Retirada das camisas</legend><div class="ret-info">' + ans('<p><b>Quando:</b> 13, 14 e 15 de março de 2027.</p><p><b>Onde:</b> na Barbearia Dhuiack, Rua do Cemitério, Vila de Abrantes. Se preferir, peça um Uber Flash para buscar, por sua conta.</p><p>Você recebe as datas por e-mail e um <b>lembrete automático</b> antes da retirada.</p>') + '</div></fieldset>';
     h += '<label class="ck"><input type="checkbox" name="aceite"><span>Li e aceito os <a href="#" data-sheet="termos">Termos de compra</a> e a <a href="#" data-sheet="privacidade">Política de privacidade</a>.</span></label><em class="co-err" id="coAc">Para continuar, aceite os termos.</em>' +
       '<label class="ck"><input type="checkbox" name="novidades"><span>Quero receber novidades das próximas edições do AME.</span></label>' +
@@ -1505,22 +1511,22 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
     });
   }
   function enviar(f, nI, cams) {
-    function pessoa(p, ticket) {
-      var o = {}; ["nome", "cpf", "nasc", "tel", "email"].forEach(function (k) { o[k] = (f.elements[p + k].value || "").trim().replace(/\s+/g, " "); });
+    function pessoa(p, ticket, curto) {
+      var o = {}; ["nome", "cpf", "nasc", "tel", "email"].forEach(function (k) { o[k] = f.elements[p + k] ? (f.elements[p + k].value || "").trim().replace(/\s+/g, " ") : ""; });
       var bom = true; function bad(k, msg) { var l = f.querySelector('[data-f="' + p + k + '"]'); l.classList.add("err"); l.querySelector("em").textContent = msg; bom = false; }
       var n = nascOK(o.nasc), td = soD(o.tel), em = o.email.toLowerCase();
       if (o.nome.split(" ").filter(function (w) { return w.length > 1; }).length < 2) bad("nome", "Escreva o nome completo.");
-      if (!cpfOK(o.cpf)) bad("cpf", "Confira o CPF.");
+      if (!curto && !cpfOK(o.cpf)) bad("cpf", "Confira o CPF.");
       if (!n) bad("nasc", "Use o formato DD/MM/AAAA."); else if (ticket && idadeNoDia(n) < 16) bad("nasc", "A idade mínima no dia do evento é 16 anos.");
-      if (td.length < 10) bad("tel", "Informe o telefone com DDD.");
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) bad("email", "Confira o e-mail.");
+      if (!curto && td.length < 10) bad("tel", "Informe o telefone com DDD.");
+      if (!curto && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) bad("email", "Confira o e-mail.");
       if (!bom) return null;
-      return { nome: o.nome, cpf: soD(o.cpf), nasc: n.y + "-" + ("0" + n.m).slice(-2) + "-" + ("0" + n.d).slice(-2), tel: td, email: em };
+      var nasc = n.y + "-" + ("0" + n.m).slice(-2) + "-" + ("0" + n.d).slice(-2);
+      return curto ? { nome: o.nome, nasc: nasc } : { nome: o.nome, cpf: soD(o.cpf), nasc: nasc, tel: td, email: em };
     }
     $$(".fd.err", f).forEach(function (l) { l.classList.remove("err"); });
     var eu = f.elements.eu && f.elements.eu.checked, comp = pessoa("c_", eu), ings = [], ok = !!comp;
-    for (var i = 0; i < nI; i++) { var x = i === 0 && eu ? comp : pessoa("t" + i + "_", true); if (!x) ok = false; ings.push(x); }
-    var vistos = {}; ings.forEach(function (x, i) { if (!x) return; if (vistos[x.cpf] !== undefined) { var l = f.querySelector('[data-f="t' + i + '_cpf"]'); if (l) { l.classList.add("err"); l.querySelector("em").textContent = "Este CPF já está em outro ingresso."; ok = false; } } vistos[x.cpf] = i; });
+    for (var i = 0; i < nI; i++) { var x = i === 0 && eu ? comp : pessoa("t" + i + "_", true, true); if (!x) ok = false; ings.push(x); }
     if (!f.elements.aceite.checked) { f.querySelector("#coAc").classList.add("on"); ok = false; }
     if (!ok) { var e1 = f.querySelector(".fd.err input") || f.elements.aceite; e1.focus(); e1.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     var btn = f.querySelector(".pay"), lbl = btn.querySelector("span"), old = lbl.textContent, msg = f.querySelector(".co-msg");
@@ -1543,7 +1549,7 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
     try { history.replaceState(null, "", location.pathname); } catch (er) {}
     function mostra(s) {
       var h;
-      if (s === "pago" || s === "approved") { try { localStorage.removeItem("ame27-carrinho"); } catch (er) {} h = ["Pagamento aprovado", "<p>Obrigada! Os ingressos estão a caminho dos e-mails informados, em PDF com QR code. Se não aparecerem em alguns minutos, olhe a caixa de spam.</p><p>Se você pediu camisas, as datas da retirada chegam por e-mail, com um lembrete automático antes.</p>"]; }
+      if (s === "pago" || s === "approved") { try { localStorage.removeItem("ame27-carrinho"); } catch (er) {} h = ["Pagamento aprovado", "<p>Obrigada! Os ingressos estão a caminho do seu e-mail, um PDF com QR code para cada pessoa. Se não aparecerem em alguns minutos, olhe a caixa de spam.</p><p>Se você pediu camisas, as datas da retirada chegam por e-mail, com um lembrete automático antes.</p>"]; }
       else if (s === "pendente" || s === "pending" || s === "in_process") h = ["Pagamento em análise", "<p>Assim que o pagamento for aprovado, os ingressos chegam por e-mail. O boleto pode levar até 3 dias úteis para compensar.</p>"];
       else h = ["Pagamento não concluído", '<p>O pagamento não foi finalizado. Seu carrinho continua salvo: é só tentar de novo.</p><button type="button" class="btn2" data-go="buy">Voltar ao pedido</button>'];
       sheet("ret", h[0], '<div class="ret">' + h[1] + "</div>");
@@ -1565,7 +1571,7 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
     '<div class="wz"><div class="wz-t"><span class="lbl" id="wzT"></span><span class="lbl" id="wzN"></span></div><div class="wz-b"><i id="wzB"></i></div></div>' +
     '<div class="tk-head" data-step="1"><div class="tk-title"><span class="lbl">Ingresso</span><b>AME 27</b><small>20.03.2027 · 13h30 · Teatro Tupinambá</small><small>Nominal, com QR code para a entrada</small></div><div class="tk-price"><b>R$ 97,00</b><small>por pessoa</small></div></div>' +
     '<div class="line ql" data-step="1"><div><strong>Ingressos</strong></div>' + stepper("ing", "ingressos") + "</div>" +
-    '<div class="ing-cb" data-step="1"><div class="cbx" data-c="casal"><span class="cbb lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>Casadinha</span><small>2 ingressos<br>R$ 85,00 cada</small></div><div class="cbx" data-c="ame"><span class="cbb lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>A Mais Excelente</span><small>4 ingressos<br>R$ 70,00 cada</small></div></div>' +
+    '<div class="ing-cb" data-step="1"><div class="cbx" data-c="casal"><span class="cbw"><span class="cbb lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>Casadinha</span><i class="cbn"></i></span><small>2 ingressos<br>R$ 85,00 cada</small></div><div class="cbx" data-c="ame"><span class="cbw"><span class="cbb lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>A Mais Excelente</span><i class="cbn"></i></span><small>4 ingressos<br>R$ 70,00 cada</small></div></div>' +
     '<button class="cta cta-top" type="submit" data-step="1"><span id="ctaTop"></span>' + AR + "</button>" +
     '<button type="button" class="add" data-act="addshirt" data-step="2"><span class="th"><img src="img/mini-rosa.webp" alt="" width="260" height="254"><img src="img/mini-marrom.webp" alt="" width="260" height="254"></span><span class="tx"><b>Adicionar camisa</b><small>R$ 70,00 cada - Individual<br>R$ 60,00 cada - Combo duas cores</small></span><span class="tog" aria-hidden="true"><i></i></span></button>' +
     '<div class="opts" data-step="2"><input class="sr" type="radio" name="camisa" id="cm-nao" value="nao"><label class="opt" for="cm-nao"><strong>Sem camisa</strong><em>Só os ingressos</em></label>' +
@@ -1614,7 +1620,7 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
     document.getElementById("who").textContent = "Camisa " + (S.act + 1) + " · " + desc(S.act);
     document.getElementById("q-ing").textContent = S.ing; document.getElementById("q-cam").textContent = n;
     var pki = pacotes(S.ing);
-    $$(".cbx").forEach(function (c) { c.classList.toggle("on", pki[c.getAttribute("data-c")] > 0); });
+    $$(".cbx").forEach(function (c) { var q = pki[c.getAttribute("data-c")], nb = c.querySelector(".cbn"), tx = q > 0 ? q + "×" : ""; c.classList.toggle("on", q > 0); if (nb.textContent !== tx) { nb.textContent = tx; nb.classList.remove("pop"); void nb.offsetWidth; if (tx) nb.classList.add("pop"); } });
     tk.querySelector('[data-act="ing-"]').disabled = S.ing <= 0; tk.querySelector('[data-act="ing+"]').disabled = S.ing >= 999;
     tk.querySelector('[data-act="cam-"]').disabled = n <= 1; tk.querySelector('[data-act="cam+"]').disabled = n >= 999;
     document.getElementById("cm-sim").checked = S.camisa === "sim"; document.getElementById("cm-nao").checked = S.camisa !== "sim";
@@ -1780,7 +1786,7 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
     { tg: "dia", q: "Quem pode participar?", a: "O AME é uma tarde para mulheres a partir de 16 anos, por causa da complexidade dos assuntos. Crianças de até 3 anos podem ir acompanhadas; acima dessa idade e abaixo dos 16, a entrada não é permitida." },
     { tg: "ingresso", q: "Quanto custa?", a: "O ingresso custa R$ 97,00. Em combo sai mais barato: Casadinha, 2 ingressos por R$ 170,00 (R$ 85,00 cada), e A Mais Excelente, 4 ingressos por R$ 280,00 (R$ 70,00 cada). O desconto entra sozinho conforme a quantidade. A camisa custa R$ 70,00 cada no individual, ou R$ 60,00 cada no combo duas cores (uma rosa + uma marrom, R$ 120,00 o par)." },
     { tg: "ingresso", q: "Como compro o ingresso?", a: "Pelo botão Inscrever-se, aqui no site. Você escolhe quantos ingressos e camisas quer, sem limite de quantidade, e preenche os dados de cada pessoa e paga no Mercado Pago, por Pix, cartão de crédito ou boleto. Assim que o pagamento é aprovado, cada ingresso chega por e-mail, em PDF com QR code." },
-    { tg: "ingresso", q: "Posso comprar para outras pessoas?", a: "Pode. Cada ingresso é nominal: na compra, você informa nome completo, CPF, data de nascimento, telefone e e-mail de quem vai usar, e o ingresso com QR code chega no e-mail dessa pessoa." },
+    { tg: "ingresso", q: "Posso comprar para outras pessoas?", a: "Pode. Cada ingresso é nominal: na compra, você informa o nome completo e a data de nascimento de quem vai usar. Todos os ingressos chegam no seu e-mail, um PDF com QR code para cada pessoa, e você repassa." },
     { tg: "ingresso", q: "Quando recebo o ingresso?", a: "Pix e cartão são aprovados na hora, e o ingresso chega em poucos minutos. O boleto leva até 3 dias úteis para compensar, e o ingresso chega depois disso. Se não achar o e-mail, olhe a caixa de spam ou fale com a gente." },
     { tg: "camisa", q: "Posso comprar só a camisa?", a: "Pode. Ingressos e camisas são comprados separadamente, então dá para levar só a camisa, só o ingresso ou os dois." },
     { tg: "camisa", q: "Como recebo a camisa?", a: "A retirada é na Barbearia Dhuiack, na Rua do Cemitério, em Vila de Abrantes, Camaçari, nas datas 13, 14 e 15 de março de 2027. Se preferir, peça um Uber Flash para buscar, por sua conta. Você recebe as datas por e-mail e um lembrete automático antes da retirada. Os pedidos de camisa vão até 6 de março de 2027." },

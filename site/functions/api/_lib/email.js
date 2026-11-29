@@ -21,6 +21,12 @@ function moldura(env, titulo, corpoHtml) {
 </table></td></tr></table></body></html>`;
 }
 
+// "Maria da Silva" -> "ingresso-ame27-maria-da-silva.pdf"
+function nomeArquivo(nome) {
+  const s = nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+  return `ingresso-ame27-${s || "participante"}.pdf`;
+}
+
 const p = (t) => `<p style="margin:0 0 12px;font-size:15px;line-height:1.6">${t}</p>`;
 
 async function envia(env, { para, assunto, html, anexos }) {
@@ -43,9 +49,9 @@ async function envia(env, { para, assunto, html, anexos }) {
  * Manda os e-mails de um pedido pago.
  * - Quem comprou recebe o resumo do pedido e todos os ingressos.
  * - Cada pessoa com ingresso (com e-mail diferente de quem comprou) recebe o próprio ingresso.
- * @param pdfs Map codigo -> bytes do PDF daquele ingresso; todos = bytes do PDF com todos
+ * @param pdfs Map codigo -> bytes do PDF daquele ingresso
  */
-export async function emailsDoPedido(env, pedido, ingressos, pdfs, todos) {
+export async function emailsDoPedido(env, pedido, ingressos, pdfs) {
   const c = pedido.comprador;
   const camisas = pedido.camisas;
   const COR = { rosa: "rosa", marrom: "marrom" };
@@ -61,7 +67,7 @@ export async function emailsDoPedido(env, pedido, ingressos, pdfs, todos) {
 
   const primeiro = esc(c.nome.split(" ")[0]);
   const intro = ingressos.length
-    ? `Oi, ${primeiro}! Seu pagamento foi aprovado. ${ingressos.length > 1 ? "Os ingressos estão" : "O ingresso está"} em anexo, em PDF. Na entrada, é só mostrar o QR code no celular, com um documento com foto.`
+    ? `Oi, ${primeiro}! Seu pagamento foi aprovado. ${ingressos.length > 1 ? "Os ingressos estão em anexo, um PDF para cada pessoa, com o nome dela. É só repassar cada arquivo para quem vai usar." : "O ingresso está em anexo, em PDF."} Na entrada, é só mostrar o QR code no celular, com um documento com foto.`
     : `Oi, ${primeiro}! Seu pagamento foi aprovado e o seu pedido de camisa está confirmado.`;
 
   const enviados = [];
@@ -69,12 +75,12 @@ export async function emailsDoPedido(env, pedido, ingressos, pdfs, todos) {
     para: c.email,
     assunto: ingressos.length ? "Seus ingressos do AME 27" : "Seu pedido do AME 27",
     html: moldura(env, "Pedido confirmado", p(intro) + resumo),
-    anexos: ingressos.length ? [{ nome: ingressos.length > 1 ? "ingressos-ame27.pdf" : "ingresso-ame27.pdf", bytes: todos }] : [],
+    anexos: ingressos.map((i) => ({ nome: nomeArquivo(i.nome), bytes: pdfs.get(i.codigo) })),
   });
   enviados.push(c.email);
 
   for (const i of ingressos) {
-    if (i.email === c.email) continue;
+    if (!i.email || i.email === c.email) continue;
     await envia(env, {
       para: i.email,
       assunto: "Seu ingresso do AME 27",

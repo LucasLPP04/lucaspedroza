@@ -73,8 +73,7 @@ export async function entrega(env, pedido, base) {
     for (const i of results) lista.push({ ...i, qr: await conteudoQR(env, i.codigo) });
     const pdfs = new Map();
     for (const i of lista) pdfs.set(i.codigo, await pdfIngressos([i], logo));
-    const todos = lista.length ? await pdfIngressos(lista, logo) : null;
-    await emailsDoPedido(env, pedido, lista, pdfs, todos);
+    await emailsDoPedido(env, pedido, lista, pdfs);
     await env.DB.prepare("UPDATE pedidos SET emails_em = ?, erro_email = NULL WHERE id = ?").bind(agoraISO(), pedido.id).run();
     return true;
   } catch (e) {

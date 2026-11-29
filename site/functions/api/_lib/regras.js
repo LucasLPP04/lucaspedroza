@@ -71,6 +71,17 @@ export function limpaPessoa(p, comIngresso, rotulo) {
   return { ok: true, pessoa: { nome, cpf, nasc, tel, email } };
 }
 
+// Pessoa de um ingresso: só nome completo e data de nascimento (com a idade mínima).
+export function limpaIngresso(p, rotulo) {
+  if (!p || typeof p !== "object") return { ok: false, erro: `Faltam os dados ${rotulo}.` };
+  const nome = String(p.nome || "").trim().replace(/\s+/g, " ").slice(0, 120);
+  const nasc = String(p.nasc || "");
+  if (nome.split(" ").filter((w) => w.length > 1).length < 2) return { ok: false, erro: `Confira o nome completo ${rotulo}.` };
+  if (!dataValida(nasc)) return { ok: false, erro: `Confira a data de nascimento ${rotulo}.` };
+  if (idadeNoDia(nasc) < IDADE_MINIMA) return { ok: false, erro: `A idade mínima no dia do evento é ${IDADE_MINIMA} anos. Confira a data de nascimento ${rotulo}.` };
+  return { ok: true, pessoa: { nome, nasc } };
+}
+
 // Confere o pedido inteiro.
 export function conferePedido(b, agora = Date.now()) {
   if (!b || typeof b !== "object") return { ok: false, erro: "Pedido inválido." };
@@ -85,13 +96,13 @@ export function conferePedido(b, agora = Date.now()) {
   if (!comprador.ok) return comprador;
 
   const pessoas = [];
-  const vistos = new Set();
   for (let i = 0; i < ingressos.length; i++) {
-    const r = limpaPessoa(ingressos[i], true, `do ingresso ${i + 1}`);
+    const r = limpaIngresso(ingressos[i], `do ingresso ${i + 1}`);
     if (!r.ok) return r;
-    if (vistos.has(r.pessoa.cpf)) return { ok: false, erro: `O CPF do ingresso ${i + 1} já está em outro ingresso.` };
-    vistos.add(r.pessoa.cpf);
-    pessoas.push(r.pessoa);
+    // se o ingresso é de quem comprou, guarda também os dados de contato dele
+    const c = comprador.pessoa;
+    const dela = r.pessoa.nome.toLowerCase() === c.nome.toLowerCase() && r.pessoa.nasc === c.nasc;
+    pessoas.push(dela ? { ...c } : { nome: r.pessoa.nome, nasc: r.pessoa.nasc, cpf: "", tel: "", email: "" });
   }
 
   const camisas = [];
