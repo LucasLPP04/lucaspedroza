@@ -34,3 +34,6 @@ CREATE TABLE IF NOT EXISTS ingressos (
 
 CREATE INDEX IF NOT EXISTS ingressos_pedido ON ingressos(pedido_id);
 CREATE INDEX IF NOT EXISTS pedidos_status ON pedidos(status);
+
+-- contagem anônima do funil (visitas e aberturas do pedido), sem dados pessoais
+CREATE TABLE IF NOT EXISTS contagens (dia TEXT NOT NULL, tipo TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (dia, tipo));

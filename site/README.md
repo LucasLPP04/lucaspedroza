@@ -22,7 +22,9 @@ Senha: `ADMIN_KEY` (digitada numa tela; aceita qualquer caractere). Mostra valor
 taxa do Mercado Pago), vendas, taxas, ingressos por combo, quem já entrou, camisas por cor e tamanho,
 formas de pagamento, últimas vendas e a lista de todos os ingressos com busca. Baixa as planilhas
 de pedidos (com taxa e líquido), ingressos e camisas. Também envia um ingresso de teste para um e-mail
-e reenvia os e-mails de um pedido.
+e reenvia os e-mails de um pedido. Tem o funil de vendas (visitas → abriram o pedido → foram ao Mercado
+Pago → pagaram, com visitas e aberturas contadas de forma anônima em `contagens`) e a lista de quem não
+concluiu a compra, com o WhatsApp.
 
 ## Portaria: `/portaria`
 
@@ -98,6 +100,7 @@ SITE_URL=http://127.0.0.1:8788
 
 - `migracao-1.sql`: coluna `origem` (já aplicada no banco de produção em 29/11).
 - `migracao-2.sql`: colunas `valor_taxa` e `valor_liquido` (já aplicada no banco de produção em 29/11).
+- `migracao-3.sql`: tabela `contagens` (já aplicada no banco de produção em 29/11).
 
 ## Ainda falta
 

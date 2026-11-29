@@ -119,6 +119,18 @@ async function painel(env, tipo, msg) {
   const reemb = todos.filter((p) => p.status === "reembolsado" || p.status === "cancelado");
   const erros = pagos.filter((p) => p.erro_email);
   const entraram = ings.filter((i) => i.usado_em).length;
+  // funil: visitas e aberturas do pedido são contagens anônimas; "foram ao pagamento" é cada pedido criado
+  const { results: cont } = await env.DB.prepare("SELECT tipo, SUM(n) AS n FROM contagens GROUP BY tipo").all();
+  const C = Object.fromEntries(cont.map((r) => [r.tipo, r.n]));
+  const limite = new Date(Date.now() - 30 * 60000).toISOString();
+  const naoConcluiram = todos.filter((p) => (p.status === "pendente" && !p.mp_pagamento && p.criado_em < limite) || p.status === "recusado").reverse();
+  const pct = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "—");
+  const etapas = [["Visitas ao site", C.visita || 0], ["Abriram o pedido", C.abriu || 0], ["Foram para o Mercado Pago", todos.length], ["Pagaram", pagos.length]];
+  const funil = etapas.map(([n, v], i) => `<tr><td>${n}</td><td class="r">${v}</td><td class="r">${i ? pct(v, etapas[i - 1][1]) + " da etapa anterior" : ""}</td></tr>`).join("");
+  const listaNao = naoConcluiram.slice(0, 60).map((p) => {
+    const c = JSON.parse(p.comprador), n = JSON.parse(p.camisas).length, tel = String(c.tel || "").replace(/\D/g, "");
+    return `<tr><td>${esc(quando(p.criado_em))}</td><td>${esc(c.nome)}</td><td>${tel ? `<a href="https://wa.me/55${tel}" target="_blank" rel="noopener">${esc(c.tel)}</a>` : ""}</td><td>${p.n_ingressos ? p.n_ingressos + " ing." : ""}${p.n_ingressos && n ? " + " : ""}${n ? n + " cam." : ""}</td><td class="r">${brl(p.total)}</td><td>${p.status === "recusado" ? "Pagamento recusado" : "Não pagou"}</td></tr>`;
+  }).join("");
   const TAM = ["P", "M", "G", "GG", "XG"];
   const linhaCam = (cor) => `<tr><td>${cor === "rosa" ? "Rosa" : "Marrom"}</td>${TAM.map((t) => `<td>${cam[cor + "|" + t] || "·"}</td>`).join("")}</tr>`;
   const ultimos = pagos.slice(-15).reverse().map((p) => {
@@ -161,6 +173,10 @@ ${erros.length ? `<p class="aviso">${erros.length} pedido(s) pago(s) com falha n
 <div class="c"><small>Aguardando pagamento (ex.: boleto)</small><b>${pend.length}</b><small>${brl(soma(pend, (p) => p.total))}</small></div>
 <div class="c"><small>Devolvidos ou cancelados</small><b>${reemb.length}</b><small>${brl(soma(reemb, (p) => p.total))}</small></div>
 </div>
+<h2>Funil de vendas</h2><p class="sub" style="margin:0 0 8px">Visitas e aberturas do pedido são contadas sem identificar ninguém.</p>
+<div class="wrap"><table><tr><th>Etapa</th><th class="r">Pessoas</th><th class="r">Passaram</th></tr>${funil}</table></div>
+<h2>Não concluíram a compra (${naoConcluiram.length})</h2><p class="sub" style="margin:0 0 8px">Foram até o Mercado Pago e não pagaram (há mais de 30 minutos), ou tiveram o pagamento recusado.</p>
+<div class="wrap scroll"><table><tr><th>Quando</th><th>Comprador</th><th>WhatsApp</th><th>Itens</th><th class="r">Valor</th><th>Situação</th></tr>${listaNao || '<tr><td colspan="6">Ninguém por enquanto.</td></tr>'}</table></div>
 <h2>Ingressos (${ings.length})</h2>
 <input type="search" id="busca" placeholder="Buscar por nome, comprador ou código">
 <div class="wrap scroll" style="margin-top:8px"><table id="tIng"><tr><th>Nome</th><th>Nascimento</th><th>Código</th><th>Comprador</th><th>Entrada</th></tr>${listaIng || '<tr><td colspan="5">Nenhum ingresso vendido ainda.</td></tr>'}</table></div>
