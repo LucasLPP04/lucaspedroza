@@ -42,9 +42,11 @@ HEAD = """<!doctype html>
 <meta property="og:title" content="AME 27 · A Mais Excelente">
 <meta property="og:description" content="20 de março de 2027 · Teatro Tupinambá, Vila de Abrantes. Ingressos e camisas no site.">
 <meta property="og:url" content="%(s)s/">
-<meta property="og:image" content="%(s)s/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="%(s)s/og-ame.jpg">
+<meta property="og:image:secure_url" content="%(s)s/og-ame.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Logo do AME sobre fundo marrom, com a data 20 de março de 2027">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/img/logo-creme.png" as="image">
