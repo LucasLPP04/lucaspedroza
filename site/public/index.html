@@ -1319,7 +1319,7 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
   // ===== ingresso
   var SIZES = ["P", "M", "G", "GG", "XG"], COR = { rosa: "Rosa", marrom: "Marrom" };
   var SZ = { P: 0.74, M: 0.81, G: 0.88, GG: 0.94, XG: 1 };
-  var S = { tv: 2, st: 1, ing: 0, camisa: "sim", vista: "frente", act: 0, shirts: [{ cor: "rosa", tam: "M" }] };
+  var S = { tv: 2, st: 1, ing: 0, camisa: "nao", vista: "frente", act: 0, shirts: [{ cor: "rosa", tam: "M" }] };
   var TICKET_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7v10" stroke-dasharray="1.5 1.5"/></svg>';
   var AR = '<span class="ar" aria-hidden="true">→</span>';
   var root = document.getElementById("tkroot");
@@ -1422,7 +1422,7 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
     else if (a === "act") S.act = +b.getAttribute("data-i");
     else if (a === "cor") s.cor = v;
     else if (a === "tam") s.tam = v;
-    else if (a === "addshirt") { S.camisa = S.camisa === "sim" ? "nao" : "sim"; relayout(); }
+    else if (a === "addshirt") { S.camisa = S.camisa === "sim" ? "nao" : "sim"; if (S.camisa === "sim") { S.shirts = [{ cor: "rosa", tam: "M" }]; S.act = 0; } relayout(); }
     else if (a === "next" || a === "back") { S.st = Math.max(1, Math.min(3, S.st + (a === "next" ? 1 : -1))); render(); relayout(); scrollTo("buy"); return; }
     else return;
     render();
