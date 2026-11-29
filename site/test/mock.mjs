@@ -19,7 +19,7 @@ http.createServer((req, res) => {
     // simula a pessoa pagando: POST /teste/paga?ref=PEDIDO&status=approved&valor=264
     if (u.pathname === "/teste/paga") {
       const id = String(++n);
-      pagamentos[id] = { id: +id, status: u.searchParams.get("status"), external_reference: u.searchParams.get("ref"), transaction_amount: +u.searchParams.get("valor"), payment_type_id: "bank_transfer" };
+      pagamentos[id] = { id: +id, status: u.searchParams.get("status"), external_reference: u.searchParams.get("ref"), transaction_amount: +u.searchParams.get("valor"), payment_type_id: "bank_transfer", transaction_details: { net_received_amount: Math.round(+u.searchParams.get("valor") * 0.9901 * 100) / 100 } };
       return j(200, { id });
     }
     let m = u.pathname.match(/^\/v1\/payments\/(\d+)$/);

@@ -32,6 +32,18 @@ async function logoClaro(env, base) {
   return null;
 }
 
+// Quanto o Mercado Pago cobrou de taxa e quanto fica para a organização.
+function valores(pg) {
+  const bruto = Number(pg.transaction_amount) || 0;
+  const det = pg.transaction_details || {};
+  if (det.net_received_amount != null) {
+    const liquido = Number(det.net_received_amount);
+    return { taxa: Math.round((bruto - liquido) * 100) / 100, liquido };
+  }
+  const taxa = (pg.fee_details || []).filter((f) => !f.fee_payer || f.fee_payer === "collector").reduce((s, f) => s + (Number(f.amount) || 0), 0);
+  return { taxa: Math.round(taxa * 100) / 100, liquido: Math.round((bruto - taxa) * 100) / 100 };
+}
+
 // Aplica o que o Mercado Pago diz de um pagamento ao pedido. Entrega os ingressos uma única vez.
 export async function aplicaPagamento(env, pagamento, base) {
   const id = pagamento.external_reference;
@@ -47,8 +59,9 @@ export async function aplicaPagamento(env, pagamento, base) {
       return "pendente";
     }
     // só um aviso consegue passar o pedido para "pago": os outros param aqui
-    const r = await env.DB.prepare("UPDATE pedidos SET status = 'pago', mp_pagamento = ?, mp_status = ?, forma_pagamento = ?, pago_em = ? WHERE id = ? AND status != 'pago'")
-      .bind(String(pagamento.id), pagamento.status, pagamento.payment_type_id || null, agoraISO(), id).run();
+    const v = valores(pagamento);
+    const r = await env.DB.prepare("UPDATE pedidos SET status = 'pago', mp_pagamento = ?, mp_status = ?, forma_pagamento = ?, pago_em = ?, valor_taxa = ?, valor_liquido = ? WHERE id = ? AND status != 'pago'")
+      .bind(String(pagamento.id), pagamento.status, pagamento.payment_type_id || null, agoraISO(), v.taxa, v.liquido, id).run();
     if (r.meta && r.meta.changes === 1) await entrega(env, { ...pedido, status: "pago" }, base);
     return "pago";
   }

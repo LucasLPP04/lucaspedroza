@@ -15,7 +15,9 @@ CREATE TABLE IF NOT EXISTS pedidos (
   pago_em TEXT,
   emails_em TEXT,
   erro_email TEXT,
-  origem TEXT                                -- código embaralhado da origem do pedido (limite contra abuso)
+  origem TEXT,                               -- código embaralhado da origem do pedido (limite contra abuso)
+  valor_taxa REAL,                           -- taxa cobrada pelo Mercado Pago
+  valor_liquido REAL                         -- o que fica para a organização
 );
 CREATE INDEX IF NOT EXISTS pedidos_origem ON pedidos(origem, criado_em);
 

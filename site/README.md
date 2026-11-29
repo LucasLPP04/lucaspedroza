@@ -18,11 +18,11 @@ Site oficial do AME 27, com venda de ingressos e camisas pelo Mercado Pago.
 
 ## Relatórios para a organização
 
-- Ingressos pagos: `https://amaisexcelente.com.br/api/relatorio?chave=ADMIN_KEY`
-- Camisas para a produção: `https://amaisexcelente.com.br/api/relatorio?chave=ADMIN_KEY&tipo=camisas`
+- Painel (abre no celular): `https://amaisexcelente.com.br/api/relatorio?chave=ADMIN_KEY`
+  valor líquido (já sem a taxa do Mercado Pago), valor das vendas, taxas, ingressos por combo,
+  camisas por cor e tamanho, formas de pagamento e últimas vendas.
+- Planilhas: `&tipo=pedidos` (um pedido por linha, com taxa e líquido), `&tipo=ingressos`, `&tipo=camisas`.
 - Reenviar os e-mails de um pedido: `POST /api/relatorio?chave=ADMIN_KEY&reenviar=ID_DO_PEDIDO`
-
-Os arquivos abrem no Excel ou no Google Planilhas.
 
 ## Peças
 
@@ -90,6 +90,7 @@ SITE_URL=http://127.0.0.1:8788
 ## Mudanças no banco
 
 - `migracao-1.sql`: coluna `origem` (já aplicada no banco de produção em 29/11).
+- `migracao-2.sql`: colunas `valor_taxa` e `valor_liquido` (já aplicada no banco de produção em 29/11).
 
 ## Ainda falta
 
