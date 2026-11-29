@@ -37,3 +37,6 @@ CREATE INDEX IF NOT EXISTS pedidos_status ON pedidos(status);
 
 -- contagem anônima do funil (visitas e aberturas do pedido), sem dados pessoais
 CREATE TABLE IF NOT EXISTS contagens (dia TEXT NOT NULL, tipo TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (dia, tipo));
+
+-- erros guardados para diagnóstico
+CREATE TABLE IF NOT EXISTS falhas (quando TEXT NOT NULL, onde TEXT NOT NULL, msg TEXT);

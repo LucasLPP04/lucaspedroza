@@ -1,6 +1,6 @@
 // POST /api/webhook: aviso do Mercado Pago. O pagamento é sempre consultado de novo na API
 // com a nossa chave, então um aviso falso não consegue aprovar nada.
-import { processaAviso } from "./_lib/pedidos.js";
+import { processaAviso, registraFalha } from "./_lib/pedidos.js";
 
 export async function onRequestPost({ request, env }) {
   const url = new URL(request.url);
@@ -13,7 +13,7 @@ export async function onRequestPost({ request, env }) {
     try {
       await processaAviso(env, id, request.url);
     } catch (e) {
-      console.error("webhook", e);
+      await registraFalha(env, "aviso do Mercado Pago " + id, e);
       return new Response("erro", { status: 500 }); // o Mercado Pago tenta de novo depois
     }
   }

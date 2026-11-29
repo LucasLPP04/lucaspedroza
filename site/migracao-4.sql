@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS falhas (quando TEXT NOT NULL, onde TEXT NOT NULL, msg TEXT);

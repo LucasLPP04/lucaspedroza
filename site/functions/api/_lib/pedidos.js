@@ -4,6 +4,11 @@ import { pdfIngressos } from "./ingresso-pdf.js";
 import { emailsDoPedido } from "./email.js";
 import { conteudoQR, agoraISO } from "./util.js";
 
+// Guarda os erros para a organização (e eu) conseguirmos ver o que aconteceu.
+export async function registraFalha(env, onde, e) {
+  try { await env.DB.prepare("INSERT INTO falhas (quando, onde, msg) VALUES (?, ?, ?)").bind(agoraISO(), String(onde).slice(0, 80), String((e && (e.stack || e.message)) || e).slice(0, 800)).run(); } catch { /* nunca atrapalha */ }
+}
+
 export async function salvaPedido(env, pedido) {
   const stmts = [
     env.DB.prepare(`INSERT INTO pedidos (id, criado_em, status, total, n_ingressos, camisas, entrega, comprador, novidades, origem) VALUES (?, ?, 'pendente', ?, ?, ?, ?, ?, ?, ?)`)
@@ -26,7 +31,7 @@ const SITUACAO = { approved: "pago", authorized: "pendente", pending: "pendente"
 
 export async function logoClaro(env, base) {
   try {
-    const r = await env.ASSETS.fetch(new URL("/img/logo-ticket.png", base));
+    const r = await env.ASSETS.fetch(new URL("/img/logo-ticket.jpg", base));
     if (r.ok) return new Uint8Array(await r.arrayBuffer());
   } catch { /* sem logo, o PDF usa texto */ }
   return null;
@@ -95,6 +100,7 @@ export async function entrega(env, pedido, base) {
     await env.DB.prepare("UPDATE pedidos SET emails_em = ?, erro_email = NULL WHERE id = ?").bind(agoraISO(), pedido.id).run();
     return true;
   } catch (e) {
+    await registraFalha(env, "e-mail " + pedido.id, e);
     await env.DB.prepare("UPDATE pedidos SET erro_email = ? WHERE id = ?").bind(String(e.message || e).slice(0, 500), pedido.id).run();
     return false;
   }
@@ -121,7 +127,9 @@ export async function sincroniza(env, id, base) {
   if (!pedido) return null;
   if (pedido.status === "pago" && pedido.mp_pagamento) {
     const pg = await buscaPagamento(env, pedido.mp_pagamento);
-    return (await aplicaPagamento(env, pg, base)) || "pago";
+    const st = (await aplicaPagamento(env, pg, base)) || "pago";
+    if (st === "pago" && !pedido.emails_em) await entrega(env, pedido, base); // o e-mail falhou antes: tenta de novo
+    return st;
   }
   const lista = await pagamentosDoPedido(env, id);
   let st = pedido.status;

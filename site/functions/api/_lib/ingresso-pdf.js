@@ -40,7 +40,8 @@ export async function pdfIngressos(ingressos, logoPng) {
   doc.setAuthor("AME · A Mais Excelente");
   const reg = await doc.embedFont(StandardFonts.Helvetica);
   const neg = await doc.embedFont(StandardFonts.HelveticaBold);
-  const logo = logoPng ? await doc.embedPng(logoPng) : null;
+  // JPG é só copiado para dentro do PDF (PNG precisaria ser descompactado, o que gasta muito processamento)
+  const logo = logoPng ? (logoPng[0] === 0xff && logoPng[1] === 0xd8 ? await doc.embedJpg(logoPng) : await doc.embedPng(logoPng)) : null;
 
   for (const ing of ingressos) {
     const page = doc.addPage([W, H]);
@@ -74,9 +75,18 @@ export async function pdfIngressos(ingressos, logoPng) {
     const n = qr.getModuleCount();
     const lado = 176, cel = lado / n, x0 = (W - lado) / 2, y0 = 92;
     page.drawRectangle({ x: x0 - 12, y: y0 - 12, width: lado + 24, height: lado + 24, color: PAPER });
-    for (let r = 0; r < n; r++)
-      for (let c = 0; c < n; c++)
-        if (qr.isDark(r, c)) page.drawRectangle({ x: x0 + c * cel, y: y0 + lado - (r + 1) * cel, width: cel + 0.15, height: cel + 0.15, color: CHOC });
+    // o QR inteiro vira um único desenho (bem mais leve do que um retângulo por quadradinho)
+    let d = "";
+    for (let r = 0; r < n; r++) {
+      let c = 0;
+      while (c < n) {
+        if (!qr.isDark(r, c)) { c++; continue; }
+        let f = c; while (f < n && qr.isDark(r, f)) f++;
+        d += `M${(c * cel).toFixed(2)} ${(r * cel).toFixed(2)}h${((f - c) * cel + 0.15).toFixed(2)}v${(cel + 0.15).toFixed(2)}h-${((f - c) * cel + 0.15).toFixed(2)}z`;
+        c = f;
+      }
+    }
+    page.drawSvgPath(d, { x: x0, y: y0 + lado, color: CHOC });
 
     centro(page, "AME27-" + ing.codigo, y0 - 32, neg, 11, CHOC, 1.2);
     if (ing.teste) {
@@ -86,5 +96,5 @@ export async function pdfIngressos(ingressos, logoPng) {
     centro(page, "Apresente este QR code e um documento com foto na entrada.", 34, reg, 7.5, CHOC);
     centro(page, "Cada QR code vale uma entrada. Não compartilhe este arquivo.", 22, reg, 7.5, CHOC);
   }
-  return await doc.save();
+  return await doc.save({ useObjectStreams: false });
 }

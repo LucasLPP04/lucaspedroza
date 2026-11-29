@@ -1,13 +1,22 @@
 // POST /api/checkout: confere o pedido, guarda no banco e devolve o link do Mercado Pago.
 import { conferePedido, calcula } from "./_lib/regras.js";
 import { criaPreferencia } from "./_lib/mercadopago.js";
-import { salvaPedido } from "./_lib/pedidos.js";
+import { salvaPedido, registraFalha } from "./_lib/pedidos.js";
 import { novoId, json, assinatura } from "./_lib/util.js";
 
 // no máximo 8 pedidos a cada 10 minutos vindos do mesmo lugar (contra robôs e pedidos falsos em massa)
 const LIMITE = 8, JANELA_MIN = 10;
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  try {
+    return await checkout(ctx);
+  } catch (e) {
+    await registraFalha(ctx.env, "checkout", e);
+    return json({ erro: "Não deu para abrir o pagamento agora. Tente de novo em instantes." }, 502);
+  }
+}
+
+async function checkout({ request, env }) {
   if (!env.MP_ACCESS_TOKEN) return json({ erro: "As vendas abrem em breve. Acompanhe no Instagram @amexcelente." }, 503);
   if (Number(request.headers.get("content-length") || 0) > 100000) return json({ erro: "Pedido grande demais." }, 413);
   let corpo;
@@ -40,7 +49,7 @@ export async function onRequestPost({ request, env }) {
     await env.DB.prepare("UPDATE pedidos SET mp_preferencia = ? WHERE id = ?").bind(pref.id, pedido.id).run();
     return json({ url: pref.url, pedido: pedido.id });
   } catch (e) {
-    console.error("checkout", e);
+    await registraFalha(env, "checkout " + pedido.id, e);
     return json({ erro: "Não deu para abrir o pagamento agora. Tente de novo em instantes." }, 502);
   }
 }

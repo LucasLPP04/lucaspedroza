@@ -1536,8 +1536,13 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
     btn.disabled = true; lbl.textContent = "Abrindo o Mercado Pago…"; msg.hidden = true;
     var corpo = { comprador: comp, ingressos: ings, camisas: cams, entrega: null, hp: f.elements.site_url ? f.elements.site_url.value : "", novidades: f.elements.novidades.checked };
     function falha(texto) { btn.disabled = false; lbl.textContent = old; msg.hidden = false; msg.textContent = texto; }
-    fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }, function () { return { ok: false, j: null }; }); })
+    // se o servidor falhar (erro 5xx), tenta mais uma vez sozinho antes de mostrar o aviso
+    function tenta(n) {
+      return fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, st: r.status, j: j }; }, function () { return { ok: false, st: r.status, j: null }; }); })
+        .then(function (res) { if (!res.ok && res.st >= 500 && n < 1 && /amaisexcelente/.test(location.hostname)) return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return tenta(n + 1); }); return res; });
+    }
+    tenta(0)
       .then(function (res) {
         if (res.ok && res.j && res.j.url) { location.href = res.j.url; return; }
         if (res.j && res.j.erro) return falha(res.j.erro);

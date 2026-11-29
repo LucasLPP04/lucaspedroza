@@ -123,6 +123,8 @@ async function painel(env, tipo, msg) {
   const reemb = todos.filter((p) => p.status === "reembolsado" || p.status === "cancelado");
   const erros = pagos.filter((p) => p.erro_email);
   const entraram = ings.filter((i) => i.usado_em).length;
+  let falhas = [];
+  try { falhas = (await env.DB.prepare("SELECT quando, onde, msg FROM falhas ORDER BY quando DESC LIMIT 15").all()).results; } catch { /* tabela ainda não criada */ }
   // funil: visitas e aberturas do pedido são contagens anônimas; "foram ao pagamento" é cada pedido criado
   const { results: cont } = await env.DB.prepare("SELECT tipo, SUM(n) AS n FROM contagens GROUP BY tipo").all();
   const C = Object.fromEntries(cont.map((r) => [r.tipo, r.n]));
@@ -191,6 +193,8 @@ ${Object.entries(porForma).map(([fm, x]) => `<tr><td>${esc(fm)}</td><td class="r
 <h2>Baixar planilhas</h2><div class="dl"><a class="bt" href="?tipo=pedidos">Pedidos e valores</a><a class="bt" href="?tipo=ingressos">Lista de ingressos</a><a class="bt" href="?tipo=camisas">Camisas</a></div>
 <h2>Enviar um ingresso de teste</h2><p class="sub" style="margin:0">Manda o e-mail de confirmação com um ingresso fictício, marcado como teste. Ele não vale entrada.</p>
 <form method="post" class="lin"><input type="hidden" name="acao" value="teste"><input type="email" name="email" placeholder="seu@email.com" required><button>Enviar</button></form>
+<h2>Erros recentes (${falhas.length})</h2><p class="sub" style="margin:0 0 8px">Se aparecer algo aqui, me mande um print.</p>
+<div class="wrap scroll"><table><tr><th>Quando</th><th>Onde</th><th>Detalhe</th></tr>${falhas.map((x) => `<tr><td>${esc(quando(x.quando))}</td><td>${esc(x.onde)}</td><td><small>${esc(String(x.msg).slice(0, 300))}</small></td></tr>`).join("") || '<tr><td colspan="3">Nenhum erro.</td></tr>'}</table></div>
 <h2>Conferir devoluções</h2><p class="sub" style="margin:0">Depois de devolver uma venda no Mercado Pago, toque aqui para o painel e a portaria atualizarem na hora.</p>
 <form method="post" class="lin"><input type="hidden" name="acao" value="conferir"><button>Conferir no Mercado Pago</button></form>
 <h2>Reenviar os e-mails de um pedido</h2>
