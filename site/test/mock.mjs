@@ -23,7 +23,7 @@ http.createServer((req, res) => {
       return j(200, { id });
     }
     // simula a devolução: /teste/devolve?id=PAGAMENTO
-    if (u.pathname === "/teste/devolve") { const pg = pagamentos[u.searchParams.get("id")]; if (pg) { pg.status = "refunded"; pg.transaction_amount_refunded = pg.transaction_amount; } return j(200, { ok: !!pg }); }
+    if (u.pathname === "/teste/devolve") { const pg = pagamentos[u.searchParams.get("id")]; if (pg) { if (u.searchParams.get("liquido")) { pg.status_detail = "partially_refunded"; pg.transaction_amount_refunded = pg.transaction_details.net_received_amount; } else { pg.status = "refunded"; pg.transaction_amount_refunded = pg.transaction_amount; } } return j(200, { ok: !!pg }); }
     let m = u.pathname.match(/^\/v1\/payments\/(\d+)$/);
     if (m) return pagamentos[m[1]] ? j(200, pagamentos[m[1]]) : j(404, { message: "not found" });
     if (u.pathname === "/v1/payments/search") {

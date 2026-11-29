@@ -51,7 +51,11 @@ export async function aplicaPagamento(env, pagamento, base) {
   const pedido = await lePedido(env, id);
   if (!pedido) return null;
   let nova = SITUACAO[pagamento.status] || "pendente";
-  if (nova === "pago" && Number(pagamento.transaction_amount_refunded || 0) + 0.001 >= Number(pagamento.transaction_amount || 0) && Number(pagamento.transaction_amount_refunded || 0) > 0) nova = "reembolsado";
+  // devolução que cobre o que a organização recebeu (valor líquido, sem a taxa) conta como devolução total
+  const devolvido = Number(pagamento.transaction_amount_refunded || 0);
+  const det = pagamento.transaction_details || {};
+  const recebido = Math.min(Number(pagamento.transaction_amount || 0), pedido.valor_liquido != null ? Number(pedido.valor_liquido) : Infinity, det.net_received_amount != null ? Number(det.net_received_amount) : Infinity);
+  if (nova === "pago" && devolvido > 0 && devolvido + 0.01 >= recebido) nova = "reembolsado";
 
   if (nova === "pago") {
     if (Number(pagamento.transaction_amount) + 0.001 < Number(pedido.total)) {
