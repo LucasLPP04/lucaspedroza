@@ -939,6 +939,16 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
   .dock > * { padding: 18px 26px; }
   .dock.lbl { font-size: 12px; }
 }
+
+/* combos de ingresso */
+.tk-combos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.tkc { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border: 1px solid rgba(72, 40, 28, .16); transition: background .4s var(--ease), border-color .4s, color .4s; }
+.tkc b { font: 500 13px/1.2 var(--ft); }
+.tkc small { font-size: 12px; opacity: .75; }
+.tkc.on { background: var(--choc); border-color: var(--choc); color: var(--beach); animation: tkcIn .6s var(--ease); }
+.tkc.on small { opacity: .9; }
+@keyframes tkcIn { 0% { transform: scale(.97); } 60% { transform: scale(1.02); } 100% { transform: none; } }
+#ingHint:empty { display: none; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1057,7 +1067,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
 
         <section class="buy" id="buy" data-bg="pink">
           <div class="col">
-            <div class="buy-h"><span class="lbl">Ingressos</span><h3 class="disp">Garanta seu lugar</h3><div class="buy-lead"><p>O ingresso é nominal e chega por e-mail, em PDF, com o QR code da entrada.</p><p>As camisas rosa e marrom podem ir junto ou sozinhas. Levando uma de cada cor, o combo sai por R$ 120,00.</p><ul><li><b>20.03.2027</b><span>13h30 às 18h15</span></li><li><b>Teatro Tupinambá</b><span>Vila de Abrantes</span></li><li><b>Pix, cartão ou boleto</b><span>pelo Mercado Pago</span></li></ul></div></div>
+            <div class="buy-h"><span class="lbl">Ingressos</span><h3 class="disp">Garanta seu lugar</h3><div class="buy-lead"><p>O ingresso é nominal e chega por e-mail, em PDF, com o QR code da entrada. Vindo em grupo sai mais barato: 2 ingressos por R$ 170,00 na Casadinha e 4 por R$ 280,00 no combo A Mais Excelente.</p><p>As camisas rosa e marrom podem ir junto ou sozinhas. Levando uma de cada cor, o combo sai por R$ 120,00.</p><ul><li><b>20.03.2027</b><span>13h30 às 18h15</span></li><li><b>Teatro Tupinambá</b><span>Vila de Abrantes</span></li><li><b>Pix, cartão ou boleto</b><span>pelo Mercado Pago</span></li></ul></div></div>
             <div id="tkroot" style="margin-top:26px"></div>
           </div>
         </section>
@@ -1386,7 +1396,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     '<h4>Mudanças nesta política</h4><p>Se esta política mudar, a nova versão será publicada aqui, com a data de atualização.</p>');
   var TERMOS = ans('<p class="upd">Atualizados em 29 de novembro de 2026</p>' +
     '<h4>O evento</h4><p>AME 27, A Mais Excelente: 20 de março de 2027, das 13h30 às 18h15, no Teatro Tupinambá (Av. Tiradentes, 960, Vila de Abrantes, Camaçari, BA). A programação pode ter pequenos ajustes de horário, que serão avisados no Instagram @amexcelente.</p>' +
-    '<h4>Ingresso</h4><ul><li>R$ 97,00 por pessoa, sem limite de quantidade por compra.</li><li>Cada ingresso é nominal e chega por e-mail, em PDF com QR code. Para trocar o nome de um ingresso, fale com a gente pelo WhatsApp <a href="https://wa.me/5571986384948" target="_blank" rel="noopener">(71) 98638-4948</a>.</li><li>Na entrada, apresente o QR code e um documento com foto. Cada QR code vale uma entrada.</li><li>Idade mínima: 16 anos. Crianças de até 3 anos podem entrar acompanhadas.</li></ul>' +
+    '<h4>Ingresso</h4><ul><li>R$ 97,00 por pessoa, sem limite de quantidade por compra.</li><li>Combos aplicados automaticamente: Casadinha, 2 ingressos por R$ 170,00 (R$ 85,00 cada), e A Mais Excelente, 4 ingressos por R$ 280,00 (R$ 70,00 cada).</li><li>Cada ingresso é nominal e chega por e-mail, em PDF com QR code. Para trocar o nome de um ingresso, fale com a gente pelo WhatsApp <a href="https://wa.me/5571986384948" target="_blank" rel="noopener">(71) 98638-4948</a>.</li><li>Na entrada, apresente o QR code e um documento com foto. Cada QR code vale uma entrada.</li><li>Idade mínima: 16 anos. Crianças de até 3 anos podem entrar acompanhadas.</li></ul>' +
     '<h4>Camisas</h4><ul><li>R$ 70,00 cada, ou R$ 120,00 no combo de uma rosa com uma marrom. Podem ser compradas com ou sem ingresso.</li><li>Pedidos até 6 de março de 2027.</li><li>Retirada na Barbearia Dhuiack (Rua do Cemitério, Vila de Abrantes) ou por Uber Flash, pedido e pago por você, nas datas 13, 14 e 15 de março de 2027. Você recebe as datas por e-mail e um lembrete automático antes da retirada.</li></ul>' +
     '<h4>Pagamento</h4><p>Pelo Mercado Pago, por Pix, cartão de crédito ou boleto. Pix e cartão são aprovados na hora; o boleto leva até 3 dias úteis para compensar. O ingresso é enviado depois da aprovação.</p>' +
     '<h4>Cancelamento, reembolso e troca</h4><p>Você tem 7 dias, a partir da compra, para desistir com reembolso integral, como prevê o Código de Defesa do Consumidor (art. 49). Depois desse prazo, pedidos de reembolso, devolução ou troca de tamanho da camisa são feitos por mensagem no WhatsApp <a href="https://wa.me/5571986384948" target="_blank" rel="noopener">(71) 98638-4948</a> ou no Instagram @amexcelente e analisados pela organização. O reembolso volta pela mesma forma de pagamento.</p>' +
@@ -1516,8 +1526,8 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
   root.innerHTML =
     '<form class="tk" novalidate>' +
     '<div class="wz"><div class="wz-t"><span class="lbl" id="wzT"></span><span class="lbl" id="wzN"></span></div><div class="wz-b"><i id="wzB"></i></div></div>' +
-    '<div class="tk-head" data-step="1"><div class="tk-title"><span class="lbl">Ingresso</span><b>AME 27</b><small>20.03.2027 · 13h30 · Teatro Tupinambá</small><small>Nominal, com QR code para a entrada</small></div><div class="tk-price"><b>R$ 97,00</b><small>por pessoa</small></div></div>' +
-    '<div class="line ql" data-step="1"><div><strong>Ingressos</strong></div>' + stepper("ing", "ingressos") + "</div>" +
+    '<div class="tk-head" data-step="1"><div class="tk-title"><span class="lbl">Ingresso</span><b>AME 27</b><small>20.03.2027 · 13h30 · Teatro Tupinambá</small><small>Nominal, com QR code para a entrada</small></div><div class="tk-price"><b>R$ 97,00</b><small>por pessoa</small></div><div class="tk-combos"><span class="tkc" data-c="casal"><b>Casadinha</b><small>2 por R$ 170,00</small><small>R$ 85,00 cada</small></span><span class="tkc" data-c="ame"><b>A Mais Excelente</b><small>4 por R$ 280,00</small><small>R$ 70,00 cada</small></span></div></div>' +
+    '<div class="line ql" data-step="1"><div><strong>Ingressos</strong><em id="ingHint"></em></div>' + stepper("ing", "ingressos") + "</div>" +
     '<button class="cta cta-top" type="submit" data-step="1"><span id="ctaTop"></span>' + AR + "</button>" +
     '<button type="button" class="add" data-act="addshirt" data-step="2"><span class="th"><img src="img/mini-rosa.webp" alt="" width="260" height="254"><img src="img/mini-marrom.webp" alt="" width="260" height="254"></span><span class="tx"><b>Adicionar camisa</b><small>R$ 70,00 cada - Individual<br>R$ 60,00 cada - Combo duas cores</small></span><span class="tog" aria-hidden="true"><i></i></span></button>' +
     '<div class="opts" data-step="2"><input class="sr" type="radio" name="camisa" id="cm-nao" value="nao"><label class="opt" for="cm-nao"><strong>Sem camisa</strong><em>Só os ingressos</em></label>' +
@@ -1540,10 +1550,13 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
   var prevRows = {}, wasCombo = false;
   function desc(i) { var s = S.shirts[i]; return COR[s.cor] + " · " + s.tam; }
   function sumText() { var n = S.shirts.length, p = []; if (S.ing) p.push(S.ing + (S.ing === 1 ? " ingresso" : " ingressos")); if (S.camisa === "sim") p.push(n + (n === 1 ? " camisa" : " camisas")); return p.join(" + ") || "nada ainda"; }
-  var PRECO = { ing: 97, cam: 70, combo: 120 };
+  var PRECO = { ing: 97, cam: 70, combo: 120, casal: 170, ame: 280 };
+  // separa a quantidade no melhor preço: primeiro grupos de 4, depois de 2, e o que sobrar é avulso
+  function pacotes(n) { var a = Math.floor(n / 4), r = n % 4; return { ame: a, casal: Math.floor(r / 2), solo: r % 2 }; }
+  function ingTotal() { var k = pacotes(S.ing); return k.ame * PRECO.ame + k.casal * PRECO.casal + k.solo * PRECO.ing; }
   function brl(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
   function combos() { if (S.camisa !== "sim") return 0; var r = 0, m = 0; S.shirts.forEach(function (x) { if (x.cor === "rosa") r++; else m++; }); return Math.min(r, m); }
-  function total() { var t = S.ing * PRECO.ing; if (S.camisa === "sim") t += S.shirts.length * PRECO.cam - combos() * (2 * PRECO.cam - PRECO.combo); return t; }
+  function total() { var t = ingTotal(); if (S.camisa === "sim") t += S.shirts.length * PRECO.cam - combos() * (2 * PRECO.cam - PRECO.combo); return t; }
   // o carrinho continua salvo se a pessoa sair e voltar ao site
   var CART = "ame27-carrinho";
   try { var sv = JSON.parse(localStorage.getItem(CART) || "null"); if (sv && Array.isArray(sv.shirts) && sv.shirts.length) { S.ing = Math.max(0, +sv.ing || 0); S.camisa = sv.camisa === "nao" ? "nao" : "sim"; S.shirts = sv.shirts.filter(function (x) { return (x.cor === "rosa" || x.cor === "marrom") && SIZES.indexOf(x.tam) >= 0; }); if (!S.shirts.length) S.shirts = [{ cor: "rosa", tam: "M" }]; } } catch (er) {}
@@ -1562,6 +1575,9 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     wasCombo = combo;
     document.getElementById("who").textContent = "Camisa " + (S.act + 1) + " · " + desc(S.act);
     document.getElementById("q-ing").textContent = S.ing; document.getElementById("q-cam").textContent = n;
+    var pki = pacotes(S.ing);
+    $$(".tkc").forEach(function (c) { c.classList.toggle("on", pki[c.getAttribute("data-c")] > 0); });
+    document.getElementById("ingHint").textContent = S.ing % 4 === 1 ? "+1 vira Casadinha" : S.ing % 4 === 2 ? "+2 vira A Mais Excelente" : S.ing % 4 === 3 ? "+1 vira A Mais Excelente" : S.ing ? "Combo A Mais Excelente" : "";
     tk.querySelector('[data-act="ing-"]').disabled = S.ing <= 0; tk.querySelector('[data-act="ing+"]').disabled = S.ing >= 999;
     tk.querySelector('[data-act="cam-"]').disabled = n <= 1; tk.querySelector('[data-act="cam+"]').disabled = n >= 999;
     document.getElementById("cm-sim").checked = S.camisa === "sim"; document.getElementById("cm-nao").checked = S.camisa !== "sim";
@@ -1571,7 +1587,10 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
       '<div class="panel"><div class="colors">' + ["rosa", "marrom"].map(function (c) { return '<button type="button" class="sw" data-act="cor" data-v="' + c + '" aria-pressed="' + (s.cor === c) + '"><i class="c-' + c + '"></i>' + COR[c] + "</button>"; }).join("") +
       '</div><div class="sizes">' + SIZES.map(function (t) { return '<button type="button" class="size" data-act="tam" data-v="' + t + '" aria-pressed="' + (s.tam === t) + '">' + t + "</button>"; }).join("") + '<button type="button" class="measure" data-sheet="medidas">Tabela de medidas</button></div></div>';
     // recibo
-    var rows = S.ing ? [{ k: "ing", ic: TICKET_IC, t: "Ingresso AME 27", sub: "Nominal · 20.03.2027 · 13h30", q: S.ing, v: S.ing * PRECO.ing }] : [];
+    var pk = pacotes(S.ing), rows = [];
+    if (pk.ame) rows.push({ k: "ame", ic: TICKET_IC, t: "Combo A Mais Excelente", sub: "4 ingressos · R$ 70,00 cada", q: pk.ame, v: pk.ame * PRECO.ame });
+    if (pk.casal) rows.push({ k: "casal", ic: TICKET_IC, t: "Combo Casadinha", sub: "2 ingressos · R$ 85,00 cada", q: pk.casal, v: pk.casal * PRECO.casal });
+    if (pk.solo) rows.push({ k: "ing", ic: TICKET_IC, t: "Ingresso AME 27", sub: "Nominal · 20.03.2027 · 13h30", q: pk.solo, v: pk.solo * PRECO.ing });
     if (S.camisa === "sim") {
       var g = {}, order = [];
       S.shirts.forEach(function (x) { var k = x.cor + "-" + x.tam; if (!g[k]) { g[k] = { cor: x.cor, tam: x.tam, q: 0 }; order.push(k); } g[k].q++; });
@@ -1722,7 +1741,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
   var FAQ = [
     { tg: "dia", q: "Quando e onde vai ser o AME?", a: "No dia 20 de março de 2027, das 13h30 às 18h15, no Teatro Tupinambá, dentro do Colégio Estadual de Tempo Integral de Vila de Abrantes (Av. Tiradentes, 960, Camaçari, BA)." },
     { tg: "dia", q: "Quem pode participar?", a: "O AME é uma tarde para mulheres a partir de 16 anos, por causa da complexidade dos assuntos. Crianças de até 3 anos podem ir acompanhadas; acima dessa idade e abaixo dos 16, a entrada não é permitida." },
-    { tg: "ingresso", q: "Quanto custa?", a: "O ingresso custa R$ 97,00. A camisa custa R$ 70,00 cada no individual, ou R$ 60,00 cada no combo duas cores (uma rosa + uma marrom, R$ 120,00 o par)." },
+    { tg: "ingresso", q: "Quanto custa?", a: "O ingresso custa R$ 97,00. Em combo sai mais barato: Casadinha, 2 ingressos por R$ 170,00 (R$ 85,00 cada), e A Mais Excelente, 4 ingressos por R$ 280,00 (R$ 70,00 cada). O desconto entra sozinho conforme a quantidade. A camisa custa R$ 70,00 cada no individual, ou R$ 60,00 cada no combo duas cores (uma rosa + uma marrom, R$ 120,00 o par)." },
     { tg: "ingresso", q: "Como compro o ingresso?", a: "Pelo botão Inscrever-se, aqui no site. Você escolhe quantos ingressos e camisas quer, sem limite de quantidade, e preenche os dados de cada pessoa e paga no Mercado Pago, por Pix, cartão de crédito ou boleto. Assim que o pagamento é aprovado, cada ingresso chega por e-mail, em PDF com QR code." },
     { tg: "ingresso", q: "Posso comprar para outras pessoas?", a: "Pode. Cada ingresso é nominal: na compra, você informa nome completo, CPF, data de nascimento, telefone e e-mail de quem vai usar, e o ingresso com QR code chega no e-mail dessa pessoa." },
     { tg: "ingresso", q: "Quando recebo o ingresso?", a: "Pix e cartão são aprovados na hora, e o ingresso chega em poucos minutos. O boleto leva até 3 dias úteis para compensar, e o ingresso chega depois disso. Se não achar o e-mail, olhe a caixa de spam ou fale com a gente." },

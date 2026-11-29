@@ -17,7 +17,10 @@ async function mp(env, caminho, opcoes = {}) {
 export async function criaPreferencia(env, pedido, conta) {
   const site = env.SITE_URL.replace(/\/$/, "");
   const itens = [];
-  if (pedido.ingressos.length) itens.push({ id: "ingresso", title: "Ingresso AME 27 · 20/03/2027", quantity: pedido.ingressos.length, unit_price: 97, currency_id: "BRL" });
+  const pk = conta.pk;
+  if (pk.ame) itens.push({ id: "combo-ame", title: "Combo A Mais Excelente · 4 ingressos AME 27", quantity: pk.ame, unit_price: 280, currency_id: "BRL" });
+  if (pk.casal) itens.push({ id: "combo-casadinha", title: "Combo Casadinha · 2 ingressos AME 27", quantity: pk.casal, unit_price: 170, currency_id: "BRL" });
+  if (pk.solo) itens.push({ id: "ingresso", title: "Ingresso AME 27 · 20/03/2027", quantity: pk.solo, unit_price: 97, currency_id: "BRL" });
   if (conta.combos) itens.push({ id: "combo", title: "Combo camisas AME 27 (rosa + marrom)", quantity: conta.combos, unit_price: 120, currency_id: "BRL" });
   if (conta.avulsas) itens.push({ id: "camisa", title: "Camisa AME 27", quantity: conta.avulsas, unit_price: 70, currency_id: "BRL" });
 

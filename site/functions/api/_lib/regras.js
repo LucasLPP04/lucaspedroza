@@ -1,7 +1,13 @@
 // Regras do pedido: preços, prazos e validação dos dados.
 // O preço é sempre calculado aqui no servidor; o valor que vem do navegador é ignorado.
 
-export const PRECO = { ingresso: 97, camisa: 70, combo: 120 };
+export const PRECO = { ingresso: 97, camisa: 70, combo: 120, casadinha: 170, ameCombo: 280 };
+
+// ingressos no melhor preço: grupos de 4 (A Mais Excelente), depois de 2 (Casadinha), o resto avulso
+export function pacotes(n) {
+  const ame = Math.floor(n / 4), r = n % 4;
+  return { ame, casal: Math.floor(r / 2), solo: r % 2 };
+}
 export const TAMANHOS = ["P", "M", "G", "GG", "XG"];
 export const CORES = ["rosa", "marrom"];
 export const LIMITE_ITENS = 100; // trava de segurança por pedido
@@ -15,8 +21,10 @@ export function calcula(nIngressos, camisas) {
   for (const c of camisas) c.cor === "rosa" ? rosa++ : marrom++;
   const combos = Math.min(rosa, marrom);
   const avulsas = camisas.length - 2 * combos;
-  const total = nIngressos * PRECO.ingresso + combos * PRECO.combo + avulsas * PRECO.camisa;
-  return { combos, avulsas, total };
+  const pk = pacotes(nIngressos);
+  const ingressos = pk.ame * PRECO.ameCombo + pk.casal * PRECO.casadinha + pk.solo * PRECO.ingresso;
+  const total = ingressos + combos * PRECO.combo + avulsas * PRECO.camisa;
+  return { combos, avulsas, total, pk };
 }
 
 export const soDigitos = (v) => String(v || "").replace(/\D/g, "");
