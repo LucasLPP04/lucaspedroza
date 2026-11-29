@@ -963,15 +963,19 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
   .dock.lbl { font-size: 12px; }
 }
 
-/* combos de ingresso */
-.tk-combos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
-.tkc { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border: 1px solid rgba(72, 40, 28, .16); transition: background .4s var(--ease), border-color .4s, color .4s; }
-.tkc b { font: 500 13px/1.2 var(--ft); }
-.tkc small { font-size: 12px; opacity: .75; }
-.tkc.on { background: var(--choc); border-color: var(--choc); color: var(--beach); animation: tkcIn .6s var(--ease); }
-.tkc.on small { opacity: .9; }
-@keyframes tkcIn { 0% { transform: scale(.97); } 60% { transform: scale(1.02); } 100% { transform: none; } }
-#ingHint:empty { display: none; }
+/* combos de ingresso: selos de vidro, apagados até o combo entrar */
+.ing-cb { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px 6px; padding-top: 2px; }
+.cbx { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.cbb { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 9px 10px; font-size: 9.5px; letter-spacing: .12em; white-space: nowrap; overflow: hidden; color: var(--beach);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .06)); -webkit-backdrop-filter: blur(10px) saturate(170%); backdrop-filter: blur(10px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -1px 0 rgba(255, 255, 255, .12), 0 8px 18px -8px rgba(0, 0, 0, .45);
+  opacity: .3; filter: saturate(0); transform: scale(.96); transition: opacity .5s, transform .6s var(--ease), filter .5s; }
+.cbb svg { width: 11px; height: 11px; fill: currentColor; }
+.cbb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .5) 50%, transparent 65%); transform: translateX(-120%); }
+.cbx.on .cbb { opacity: 1; filter: none; transform: none; }
+.cbx.on .cbb::after { animation: glint 1.3s .15s var(--ease) both; }
+.cbx small { font-size: 10px; line-height: 1.45; text-align: center; letter-spacing: .02em; color: var(--fg); opacity: .4; transition: opacity .5s; }
+.cbx.on small { opacity: .75; }
 
 /* ===== site no ar: a moldura vira a tela inteira */
 html, body { margin: 0; padding: 0 !important; background: var(--beach); }
@@ -1559,8 +1563,9 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
   root.innerHTML =
     '<form class="tk" novalidate>' +
     '<div class="wz"><div class="wz-t"><span class="lbl" id="wzT"></span><span class="lbl" id="wzN"></span></div><div class="wz-b"><i id="wzB"></i></div></div>' +
-    '<div class="tk-head" data-step="1"><div class="tk-title"><span class="lbl">Ingresso</span><b>AME 27</b><small>20.03.2027 · 13h30 · Teatro Tupinambá</small><small>Nominal, com QR code para a entrada</small></div><div class="tk-price"><b>R$ 97,00</b><small>por pessoa</small></div><div class="tk-combos"><span class="tkc" data-c="casal"><b>Casadinha</b><small>2 por R$ 170,00</small><small>R$ 85,00 cada</small></span><span class="tkc" data-c="ame"><b>A Mais Excelente</b><small>4 por R$ 280,00</small><small>R$ 70,00 cada</small></span></div></div>' +
-    '<div class="line ql" data-step="1"><div><strong>Ingressos</strong><em id="ingHint"></em></div>' + stepper("ing", "ingressos") + "</div>" +
+    '<div class="tk-head" data-step="1"><div class="tk-title"><span class="lbl">Ingresso</span><b>AME 27</b><small>20.03.2027 · 13h30 · Teatro Tupinambá</small><small>Nominal, com QR code para a entrada</small></div><div class="tk-price"><b>R$ 97,00</b><small>por pessoa</small></div></div>' +
+    '<div class="line ql" data-step="1"><div><strong>Ingressos</strong></div>' + stepper("ing", "ingressos") + "</div>" +
+    '<div class="ing-cb" data-step="1"><div class="cbx" data-c="casal"><span class="cbb lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>Casadinha</span><small>2 ingressos<br>R$ 85,00 cada</small></div><div class="cbx" data-c="ame"><span class="cbb lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>A Mais Excelente</span><small>4 ingressos<br>R$ 70,00 cada</small></div></div>' +
     '<button class="cta cta-top" type="submit" data-step="1"><span id="ctaTop"></span>' + AR + "</button>" +
     '<button type="button" class="add" data-act="addshirt" data-step="2"><span class="th"><img src="img/mini-rosa.webp" alt="" width="260" height="254"><img src="img/mini-marrom.webp" alt="" width="260" height="254"></span><span class="tx"><b>Adicionar camisa</b><small>R$ 70,00 cada - Individual<br>R$ 60,00 cada - Combo duas cores</small></span><span class="tog" aria-hidden="true"><i></i></span></button>' +
     '<div class="opts" data-step="2"><input class="sr" type="radio" name="camisa" id="cm-nao" value="nao"><label class="opt" for="cm-nao"><strong>Sem camisa</strong><em>Só os ingressos</em></label>' +
@@ -1609,8 +1614,7 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
     document.getElementById("who").textContent = "Camisa " + (S.act + 1) + " · " + desc(S.act);
     document.getElementById("q-ing").textContent = S.ing; document.getElementById("q-cam").textContent = n;
     var pki = pacotes(S.ing);
-    $$(".tkc").forEach(function (c) { c.classList.toggle("on", pki[c.getAttribute("data-c")] > 0); });
-    document.getElementById("ingHint").textContent = S.ing % 4 === 1 ? "+1 vira Casadinha" : S.ing % 4 === 2 ? "+2 vira A Mais Excelente" : S.ing % 4 === 3 ? "+1 vira A Mais Excelente" : S.ing ? "Combo A Mais Excelente" : "";
+    $$(".cbx").forEach(function (c) { c.classList.toggle("on", pki[c.getAttribute("data-c")] > 0); });
     tk.querySelector('[data-act="ing-"]').disabled = S.ing <= 0; tk.querySelector('[data-act="ing+"]').disabled = S.ing >= 999;
     tk.querySelector('[data-act="cam-"]').disabled = n <= 1; tk.querySelector('[data-act="cam+"]').disabled = n >= 999;
     document.getElementById("cm-sim").checked = S.camisa === "sim"; document.getElementById("cm-nao").checked = S.camisa !== "sim";
