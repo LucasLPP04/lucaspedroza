@@ -48,6 +48,7 @@ HEAD = """<!doctype html>
 <meta property="og:image:alt" content="Logo do AME sobre fundo marrom, com a data 20 de março de 2027">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/img/logo-creme.png" as="image">
+<link rel="preload" href="/img/hero-poster.jpg" as="image">
 """ % {"d": DESC, "s": SITE}
 
 rep('<title>AME 27 Rodada 9</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n', HEAD)

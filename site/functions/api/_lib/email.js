@@ -17,7 +17,7 @@ function moldura(env, titulo, corpoHtml) {
 <tr><td align="center" style="background:#48281C;padding:34px 24px 26px"><img src="${site}/img/logo-creme.png" width="150" alt="ame" style="display:block;width:150px;height:auto"><div style="color:#F3C9D5;font-size:10px;letter-spacing:3px;margin-top:14px">A MAIS EXCELENTE · 20.03.2027</div></td></tr>
 <tr><td style="height:4px;background:#F3C9D5;line-height:4px;font-size:0">&nbsp;</td></tr>
 <tr><td style="padding:28px 26px 8px"><h1 style="margin:0 0 14px;font-family:Georgia,serif;font-weight:400;font-size:26px;line-height:1.2">${titulo}</h1>${corpoHtml}</td></tr>
-<tr><td style="padding:18px 26px 30px;font-size:12px;line-height:1.6;color:#7a5a4e">Teatro Tupinambá · Av. Tiradentes, 960, Vila de Abrantes, Camaçari - BA<br>Dúvidas: responda este e-mail ou fale com a gente no Instagram <a href="https://instagram.com/amexcelente" style="color:#48281C">@amexcelente</a>.</td></tr>
+<tr><td style="padding:18px 26px 30px;font-size:12px;line-height:1.6;color:#7a5a4e">Teatro Tupinambá · Av. Tiradentes, 960, Vila de Abrantes, Camaçari - BA<br>Dúvidas: fale com a gente no WhatsApp <a href="https://wa.me/5571986384948" style="color:#48281C">(71) 98638-4948</a> ou no Instagram <a href="https://instagram.com/amexcelente" style="color:#48281C">@amexcelente</a>.</td></tr>
 </table></td></tr></table></body></html>`;
 }
 

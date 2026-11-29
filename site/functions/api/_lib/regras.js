@@ -69,7 +69,7 @@ export function conferePedido(b, agora = Date.now()) {
   const ingressos = Array.isArray(b.ingressos) ? b.ingressos : [];
   const camisasIn = Array.isArray(b.camisas) ? b.camisas : [];
   if (!ingressos.length && !camisasIn.length) return { ok: false, erro: "O pedido está vazio." };
-  if (ingressos.length > LIMITE_ITENS || camisasIn.length > LIMITE_ITENS) return { ok: false, erro: "Para pedidos tão grandes, fale com a gente pelo Instagram @amexcelente." };
+  if (ingressos.length > LIMITE_ITENS || camisasIn.length > LIMITE_ITENS) return { ok: false, erro: "Para pedidos tão grandes, fale com a gente pelo WhatsApp (71) 98638-4948." };
   if (camisasIn.length && agora > PRAZO_CAMISAS) return { ok: false, erro: "Os pedidos de camisa terminaram em 06/03." };
 
   const comprador = limpaPessoa(b.comprador, false, "de quem está comprando");
