@@ -11,7 +11,7 @@ EMAIL_REPLY = "contato@amaisexcelente.com.br"
 [[d1_databases]]
 binding = "DB"
 database_name = "ame27"
-database_id = "PREENCHER"
+database_id = "5e0875a5-5bf1-44d7-8182-98038bd3168d"
 
 # Segredos (nunca ficam neste arquivo). Cadastre com: npx wrangler pages secret put NOME
 #   MP_ACCESS_TOKEN  chave de produção do Mercado Pago (APP_USR-...)

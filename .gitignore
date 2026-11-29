@@ -21,3 +21,6 @@ site/public/img/jayana.*
 site/public/img/anielly.*
 site/public/img/debora.*
 site/public/img/sara.*
+entrega/
+site/dist/
+site/.fnbuild/
