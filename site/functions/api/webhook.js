@@ -6,7 +6,7 @@ export async function onRequestPost({ request, env }) {
   const url = new URL(request.url);
   let corpo = {};
   try { corpo = await request.json(); } catch { /* aviso sem corpo */ }
-  const tipo = corpo.type || corpo.topic || url.searchParams.get("type") || url.searchParams.get("topic");
+  const tipo = corpo.type || corpo.topic || url.searchParams.get("type") || url.searchParams.get("topic") || (String(corpo.action || "").startsWith("payment.") ? "payment" : "");
   const id = (corpo.data && corpo.data.id) || url.searchParams.get("data.id") || url.searchParams.get("id");
 
   if (tipo === "payment" && id) {

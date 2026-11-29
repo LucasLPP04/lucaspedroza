@@ -50,7 +50,8 @@ export async function aplicaPagamento(env, pagamento, base) {
   if (!id) return null;
   const pedido = await lePedido(env, id);
   if (!pedido) return null;
-  const nova = SITUACAO[pagamento.status] || "pendente";
+  let nova = SITUACAO[pagamento.status] || "pendente";
+  if (nova === "pago" && Number(pagamento.transaction_amount_refunded || 0) + 0.001 >= Number(pagamento.transaction_amount || 0) && Number(pagamento.transaction_amount_refunded || 0) > 0) nova = "reembolsado";
 
   if (nova === "pago") {
     if (Number(pagamento.transaction_amount) + 0.001 < Number(pedido.total)) {
@@ -100,11 +101,24 @@ export async function processaAviso(env, pagamentoId, base) {
   return aplicaPagamento(env, pg, base);
 }
 
+// Confere todos os pedidos pagos direto no Mercado Pago (pega devoluções e estornos que não foram avisados).
+export async function confereDevolucoes(env, base) {
+  const { results } = await env.DB.prepare("SELECT id FROM pedidos WHERE status = 'pago' AND mp_pagamento IS NOT NULL").all();
+  let devolvidos = 0;
+  for (const r of results) {
+    try { const st = await sincroniza(env, r.id, base); if (st && st !== "pago") devolvidos++; } catch { /* segue para o próximo */ }
+  }
+  return { conferidos: results.length, devolvidos };
+}
+
 // Quando a pessoa volta do Mercado Pago, confere o pedido direto na fonte (caso o aviso atrase).
 export async function sincroniza(env, id, base) {
   const pedido = await lePedido(env, id);
   if (!pedido) return null;
-  if (pedido.status === "pago") return "pago";
+  if (pedido.status === "pago" && pedido.mp_pagamento) {
+    const pg = await buscaPagamento(env, pedido.mp_pagamento);
+    return (await aplicaPagamento(env, pg, base)) || "pago";
+  }
   const lista = await pagamentosDoPedido(env, id);
   let st = pedido.status;
   const aprovado = lista.find((x) => x.status === "approved");

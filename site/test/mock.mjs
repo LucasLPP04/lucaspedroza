@@ -22,6 +22,8 @@ http.createServer((req, res) => {
       pagamentos[id] = { id: +id, status: u.searchParams.get("status"), external_reference: u.searchParams.get("ref"), transaction_amount: +u.searchParams.get("valor"), payment_type_id: "bank_transfer", transaction_details: { net_received_amount: Math.round(+u.searchParams.get("valor") * 0.9901 * 100) / 100 } };
       return j(200, { id });
     }
+    // simula a devolução: /teste/devolve?id=PAGAMENTO
+    if (u.pathname === "/teste/devolve") { const pg = pagamentos[u.searchParams.get("id")]; if (pg) { pg.status = "refunded"; pg.transaction_amount_refunded = pg.transaction_amount; } return j(200, { ok: !!pg }); }
     let m = u.pathname.match(/^\/v1\/payments\/(\d+)$/);
     if (m) return pagamentos[m[1]] ? j(200, pagamentos[m[1]]) : j(404, { message: "not found" });
     if (u.pathname === "/v1/payments/search") {

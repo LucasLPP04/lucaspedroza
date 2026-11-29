@@ -4,7 +4,7 @@
 //   GET  /painel?tipo=ingressos   planilha: uma pessoa por linha
 //   GET  /painel?tipo=camisas     planilha: uma camisa por linha
 //   POST /painel  acao=entrar | sair | teste (envia um ingresso de teste) | reenviar (id do pedido)
-import { lePedido, entrega, logoClaro } from "./api/_lib/pedidos.js";
+import { lePedido, entrega, logoClaro, confereDevolucoes } from "./api/_lib/pedidos.js";
 import { pacotes } from "./api/_lib/regras.js";
 import { brl, novoId, conteudoQR } from "./api/_lib/util.js";
 import { pdfIngressos } from "./api/_lib/ingresso-pdf.js";
@@ -55,6 +55,10 @@ export async function onRequestPost({ request, env }) {
     } catch (e) {
       return volta("O envio falhou: " + String(e.message || e).slice(0, 200));
     }
+  }
+  if (acao === "conferir") {
+    const r = await confereDevolucoes(env, request.url);
+    return volta(`${r.conferidos} venda(s) conferida(s) no Mercado Pago. ${r.devolvidos ? r.devolvidos + " devolvida(s) ou cancelada(s) foram atualizadas." : "Nenhuma devolução nova."}`);
   }
   if (acao === "reenviar") {
     const p = await lePedido(env, String(f.get("id") || "").trim().toUpperCase());
@@ -187,6 +191,8 @@ ${Object.entries(porForma).map(([fm, x]) => `<tr><td>${esc(fm)}</td><td class="r
 <h2>Baixar planilhas</h2><div class="dl"><a class="bt" href="?tipo=pedidos">Pedidos e valores</a><a class="bt" href="?tipo=ingressos">Lista de ingressos</a><a class="bt" href="?tipo=camisas">Camisas</a></div>
 <h2>Enviar um ingresso de teste</h2><p class="sub" style="margin:0">Manda o e-mail de confirmação com um ingresso fictício, marcado como teste. Ele não vale entrada.</p>
 <form method="post" class="lin"><input type="hidden" name="acao" value="teste"><input type="email" name="email" placeholder="seu@email.com" required><button>Enviar</button></form>
+<h2>Conferir devoluções</h2><p class="sub" style="margin:0">Depois de devolver uma venda no Mercado Pago, toque aqui para o painel e a portaria atualizarem na hora.</p>
+<form method="post" class="lin"><input type="hidden" name="acao" value="conferir"><button>Conferir no Mercado Pago</button></form>
 <h2>Reenviar os e-mails de um pedido</h2>
 <form method="post" class="lin"><input type="hidden" name="acao" value="reenviar"><input type="text" name="id" placeholder="Código do pedido (ex.: K2V26JWC8X)" required><button>Reenviar</button></form>
 </main>
