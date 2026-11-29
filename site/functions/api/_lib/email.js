@@ -55,7 +55,7 @@ export async function emailsDoPedido(env, pedido, ingressos, pdfs, todos) {
   if (camisas.length) {
     const grupos = {};
     for (const x of camisas) { const k = `Camisa ${COR[x.cor]} · ${x.tam}`; grupos[k] = (grupos[k] || 0) + 1; }
-    resumo += p(`<b>Camisas (${camisas.length}):</b><br>${Object.entries(grupos).map(([k, q]) => `${q}× ${k}`).join("<br>")}<br>Retirada na Barbearia Dhuiack (Rua do Cemitério, Vila de Abrantes) ou por Uber Flash, pedido por você. As datas chegam por e-mail, com um lembrete automático antes.`);
+    resumo += p(`<b>Camisas (${camisas.length}):</b><br>${Object.entries(grupos).map(([k, q]) => `${q}× ${k}`).join("<br>")}<br>Retirada na Barbearia Dhuiack (Rua do Cemitério, Vila de Abrantes) ou por Uber Flash, pedido por você. A retirada é nos dias 13, 14 e 15 de março de 2027, e você recebe um lembrete automático por e-mail antes.`);
   }
   resumo += p(`<b>Total pago:</b> ${brl(pedido.total)} · Pedido ${pedido.id}`);
 
