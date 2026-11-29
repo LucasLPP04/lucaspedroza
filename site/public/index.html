@@ -753,6 +753,8 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
 .hero-v.acabou .hv-more { opacity: 1; pointer-events: auto; }
 .hv-play { width: 52px; height: 52px; border: 1px solid rgba(245, 241, 230, .7); display: grid; place-items: center; }
 .hv-play::before { content: ""; border-left: 12px solid currentColor; border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px; }
+.limpa { display: block; margin: 12px auto 0; padding: 6px 8px; background: none; border: 0; color: inherit; opacity: .6; font: 400 12px/1 var(--ft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.limpa:hover { opacity: .9; }
 
 /* ===== site no ar: a moldura vira a tela inteira */
 html, body { margin: 0; padding: 0 !important; background: var(--beach); }
@@ -1379,7 +1381,7 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
     document.getElementById("cm-sim").checked = S.camisa === "sim"; document.getElementById("cm-nao").checked = S.camisa !== "sim";
     tk.querySelector(".add").setAttribute("aria-pressed", S.camisa === "sim");
     $$(".seg button", tk).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === S.vista); });
-    pers.innerHTML = '<div class="grid">' + S.shirts.map(function (x, i) { return '<button type="button" class="gcard" data-act="act" data-i="' + i + '" aria-pressed="' + (i === S.act) + '"><img src="img/mini-' + x.cor + '.webp" alt="" width="260" height="254"><b>Camisa ' + (i + 1) + "</b><small>" + desc(i) + "</small></button>"; }).join("") + "</div>" +
+    pers.innerHTML = '<div class="grid">' + S.shirts.map(function (x, i) { return '<button type="button" class="gcard" data-act="act" data-i="' + i + '" aria-pressed="' + (i === S.act) + '"><img src="img/mini-' + x.cor + '.webp" alt="" width="260" height="254"><b>Camisa ' + (i + 1) + "</b><small>" + desc(i) + "</small></button>"; }).join("") + "</div>" + (S.shirts.length > 1 ? '<button type="button" class="limpa" data-act="limpa">Limpar seleção</button>' : "") +
       '<div class="panel"><div class="colors">' + ["rosa", "marrom"].map(function (c) { return '<button type="button" class="sw" data-act="cor" data-v="' + c + '" aria-pressed="' + (s.cor === c) + '"><i class="c-' + c + '"></i>' + COR[c] + "</button>"; }).join("") +
       '</div><div class="sizes">' + SIZES.map(function (t) { return '<button type="button" class="size" data-act="tam" data-v="' + t + '" aria-pressed="' + (s.tam === t) + '">' + t + "</button>"; }).join("") + '<button type="button" class="measure" data-sheet="medidas">Tabela de medidas</button></div></div>';
     // recibo
@@ -1422,7 +1424,8 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
     else if (a === "act") S.act = +b.getAttribute("data-i");
     else if (a === "cor") s.cor = v;
     else if (a === "tam") s.tam = v;
-    else if (a === "addshirt") { S.camisa = S.camisa === "sim" ? "nao" : "sim"; if (S.camisa === "sim") { S.shirts = [{ cor: "rosa", tam: "M" }]; S.act = 0; } relayout(); }
+    else if (a === "addshirt") { S.camisa = S.camisa === "sim" ? "nao" : "sim"; relayout(); }
+    else if (a === "limpa") { S.shirts = [{ cor: "rosa", tam: "M" }]; S.act = 0; relayout(); }
     else if (a === "next" || a === "back") { S.st = Math.max(1, Math.min(3, S.st + (a === "next" ? 1 : -1))); render(); relayout(); scrollTo("buy"); return; }
     else return;
     render();
