@@ -52,7 +52,7 @@ export async function onRequestPost({ request, env }) {
     try {
       await envia(env, {
         para: f.email, assunto: "Recebemos sua ficha de patrocínio · AME 27",
-        html: moldura(env, "Ficha recebida", p(`Oi, ${esc(f.responsavel.split(" ")[0])}! Que alegria ter a ${esc(f.empresa)} com a gente.`) + p("Recebemos sua ficha de interesse de patrocínio e vamos entrar em contato para conversar sobre a parceria.") + p("Obrigada por acreditar no AME! Juntas vamos levantar outras mulheres.")),
+        html: moldura(env, "Ficha recebida", p(`Oi, ${esc(f.responsavel.split(" ")[0])}! Que alegria ter ${esc(f.empresa)} com a gente.`) + p("Recebemos sua ficha de interesse de patrocínio e vamos entrar em contato para conversar sobre a parceria.") + p("Agradecemos por acreditar no AME! Juntos, vamos levantar outras mulheres.")),
       });
     } catch (e) { await registraFalha(env, "confirmação de patrocínio " + id, e); }
 
