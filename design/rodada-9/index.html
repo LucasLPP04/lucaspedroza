@@ -403,7 +403,8 @@ mark { background: var(--pink); color: inherit; }
 /* local a confirmar: sem foto, com brilho rosa e estrelas */
 .loc { padding-top: 150px; }
 .loc-bg { height: 100% !important; bottom: 0; right: 0 !important;
-  background: radial-gradient(55% 45% at 28% 18%, rgba(243, 201, 213, .95), rgba(243, 201, 213, 0) 70%), radial-gradient(40% 35% at 85% 70%, rgba(243, 201, 213, .55), rgba(243, 201, 213, 0) 70%), var(--beach) !important; }
+  background: radial-gradient(closest-side circle at 30% 190px, rgba(243, 201, 213, .9), rgba(243, 201, 213, 0)), radial-gradient(closest-side circle at 85% 72%, rgba(243, 201, 213, .5), rgba(243, 201, 213, 0)) !important;
+  background-size: 100% 380px, 100% 100% !important; background-repeat: no-repeat !important; }
 .loc-star { position: absolute; fill: var(--choc); animation: twinkle 7s ease-in-out infinite; }
 .loc-star.s1 { width: 70px; height: 93px; left: 12%; top: 34px; opacity: .85; }
 .loc-star.s2 { width: 28px; height: 37px; left: 34%; top: 92px; opacity: .45; animation-delay: -2.5s; }
