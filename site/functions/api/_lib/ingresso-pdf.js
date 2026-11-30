@@ -65,8 +65,8 @@ export async function pdfIngressos(ingressos, logoPng) {
     const base = H - 254 - (Math.min(ls.length, 2) - 1) * 21;
 
     centro(page, "20 de março de 2027 · 13h30 às 18h15", base - 28, reg, 10.5, CHOC);
-    centro(page, "Teatro Tupinambá · Av. Tiradentes, 960", base - 44, reg, 9, CHOC);
-    centro(page, "Vila de Abrantes, Camaçari - BA", base - 57, reg, 9, CHOC);
+    centro(page, "Vila de Abrantes, Camaçari - BA", base - 44, reg, 9, CHOC);
+    centro(page, "Local exato: enviado por e-mail e no Instagram @amexcelente", base - 57, reg, 8, CHOC);
 
     // QR code
     const qr = qrcode(0, "M");

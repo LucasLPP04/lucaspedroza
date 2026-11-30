@@ -398,8 +398,19 @@ mark { background: var(--pink); color: inherit; }
 /* local */
 .loc { position: relative; padding-block: calc(min(100cqw, 900px) * .56) 30px; overflow: hidden; }
 .loc-bg { position: absolute; left: 0; right: 0; top: 0; height: calc(min(100cqw, 900px) * .8);
-  background: linear-gradient(180deg, var(--beach) 0%, rgba(245, 241, 230, 0) 14%, rgba(245, 241, 230, 0) 56%, var(--beach) 100%), url("img/teatro.webp") 72% 45% / cover no-repeat; }
+  background: linear-gradient(180deg, var(--beach) 0%, rgba(245, 241, 230, 0) 14%, rgba(245, 241, 230, 0) 56%, var(--beach) 100%); }
 .loc-bg span { display: none; }
+/* local a confirmar: sem foto, com brilho rosa e estrelas */
+.loc { padding-top: 150px; }
+.loc-bg { height: 100% !important; bottom: 0; right: 0 !important;
+  background: radial-gradient(55% 45% at 28% 18%, rgba(243, 201, 213, .95), rgba(243, 201, 213, 0) 70%), radial-gradient(40% 35% at 85% 70%, rgba(243, 201, 213, .55), rgba(243, 201, 213, 0) 70%), var(--beach) !important; }
+.loc-star { position: absolute; fill: var(--choc); animation: twinkle 7s ease-in-out infinite; }
+.loc-star.s1 { width: 70px; height: 93px; left: 12%; top: 34px; opacity: .85; }
+.loc-star.s2 { width: 28px; height: 37px; left: 34%; top: 92px; opacity: .45; animation-delay: -2.5s; }
+.loc-star.s3 { width: 40px; height: 53px; right: 12%; bottom: 18%; opacity: .35; animation-delay: -4s; }
+.tbd-chip { align-self: flex-start; padding: 8px 12px; background: var(--pink); color: var(--choc); }
+.tbd-txt { font-size: 14px; font-weight: 300; opacity: .85; margin-top: -8px; }
+.go.go1 { grid-template-columns: 1fr; }
 .loc .col { position: relative; }
 .loc-card { background: var(--paper); box-shadow: var(--float); padding: 30px 28px; display: flex; flex-direction: column; gap: 22px; }
 .loc-card h3 { font-size: clamp(38px, 8.6cqw, 62px); line-height: 1; }
@@ -802,7 +813,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
   /* local: foto grande à esquerda, cartão à direita */
   .loc { min-height: min(var(--vh), 780px); padding-block: 110px; display: flex; align-items: center; }
   .loc-bg { right: 34%; bottom: 0; height: auto;
-    background: linear-gradient(90deg, rgba(245, 241, 230, 0) 50%, var(--beach) 100%), linear-gradient(180deg, var(--beach) 0%, rgba(245, 241, 230, 0) 16%, rgba(245, 241, 230, 0) 84%, var(--beach) 100%), url("img/teatro.webp") 62% 45% / cover no-repeat; }
+    background: linear-gradient(90deg, rgba(245, 241, 230, 0) 50%, var(--beach) 100%), linear-gradient(180deg, var(--beach) 0%, rgba(245, 241, 230, 0) 16%, rgba(245, 241, 230, 0) 84%, var(--beach) 100%); }
   .loc .col { display: flex; justify-content: flex-end; }
   .loc-card { width: 540px; padding: 48px 46px; }
 
@@ -1047,14 +1058,16 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
 
         <div class="blend bl-pb" aria-hidden="true"><div class="deco" aria-hidden="true"><svg class="one" style="--s:48px;left:16%;top:42%"><use href="#star2"/></svg><div class="flow" style=""></div></div></div>
         <section class="loc" id="loc" data-bg="beach">
-          <div class="loc-bg" aria-hidden="true"><span class="lbl">Foto do Teatro Tupinambá aqui</span></div>
+          <div class="loc-bg" aria-hidden="true"><svg class="loc-star s1"><use href="#star2"/></svg><svg class="loc-star s2"><use href="#star2"/></svg><svg class="loc-star s3"><use href="#star2"/></svg></div>
           <div class="col">
             <div class="loc-card">
               <span class="lbl">Onde e quando</span>
-              <h3 class="disp">Teatro Tupinambá</h3>
-              <p class="addr">Dentro do Colégio Estadual de Tempo Integral de Vila de Abrantes<br>Av. Tiradentes, 960 · Vila de Abrantes<br>Camaçari · BA · 42827-762</p>
+              <h3 class="disp">Vila de Abrantes</h3>
+              <p class="addr">Camaçari · Bahia</p>
+              <span class="tbd-chip lbl">Local exato a confirmar</span>
+              <p class="addr tbd-txt">O endereço será anunciado no Instagram @amexcelente e enviado por e-mail para quem tem ingresso.</p>
               <div class="when"><div><span class="lbl">Data</span><b>20 de março de 2027</b></div><div><span class="lbl">Horário</span><b>13h30 às 18h15</b></div></div>
-              <div class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=Teatro%20Tupinamb%C3%A1%2C%20Av.%20Tiradentes%2C%20960%2C%20Vila%20de%20Abrantes%2C%20Cama%C3%A7ari%20-%20BA" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</a><a href="https://waze.com/ul?q=Av.%20Tiradentes%2C%20960%2C%20Vila%20de%20Abrantes%2C%20Cama%C3%A7ari" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-waze"/></svg>Waze</a></div>
+              <div class="go go1"><a href="https://instagram.com/amexcelente" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Acompanhar no Instagram</a></div>
             </div>
           </div>
         </section>
@@ -1063,9 +1076,9 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
 
         <section class="prog" id="prog" data-bg="beach" data-pg="1">
           <div class="col">
-            <div class="pg-h"><span class="lbl">Programação</span><h3 class="disp">Como vai ser a tarde?</h3><small>20 de março de 2027 · Teatro Tupinambá</small></div>
+            <div class="pg-h"><span class="lbl">Programação</span><h3 class="disp">Como vai ser a tarde?</h3><small>20 de março de 2027 · Vila de Abrantes, Camaçari-BA</small></div>
             <div class="pgv pg1"><ol class="tl1" id="tl1"><span class="fill" id="tl1f"></span></ol></div>
-            <div class="pgv pg2"><div class="pp"><div class="pp-t"><svg aria-hidden="true"><use href="#star2"/></svg><span class="lbl">AME 27 · 2ª edição</span><b>Programa</b></div><ul id="pp"></ul><p class="pp-f">Teatro Tupinambá · Vila de Abrantes</p></div></div>
+            <div class="pgv pg2"><div class="pp"><div class="pp-t"><svg aria-hidden="true"><use href="#star2"/></svg><span class="lbl">AME 27 · 2ª edição</span><b>Programa</b></div><ul id="pp"></ul><p class="pp-f">Vila de Abrantes · Camaçari-BA</p></div></div>
             <div class="pgv pg3"><div class="chips3" id="chips3" role="group" aria-label="Horários"></div><div class="big3" id="big3"></div><div class="nav3"><span class="lbl" id="n3"></span><div class="arrows"><button class="arr" type="button" data-p3="-1" aria-label="Anterior">←</button><button class="arr" type="button" data-p3="1" aria-label="Próximo">→</button></div></div></div>
             <div class="pgv pg4" id="pg4"></div>
             <div class="pgv pg5"><div class="day" id="day"></div><p class="day-n" id="dayn"></p></div>
@@ -1076,7 +1089,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
 
         <section class="buy" id="buy" data-bg="pink">
           <div class="col">
-            <div class="buy-h"><span class="lbl">Ingressos</span><h3 class="disp">Garanta seu lugar</h3><div class="buy-lead"><p>O ingresso é nominal e chega por e-mail, em PDF, com o QR code da entrada. Vindo em grupo sai mais barato: 2 ingressos por R$ 170,00 na Casadinha e 4 por R$ 280,00 no combo A Mais Excelente.</p><p>As camisas rosa e marrom podem ir junto ou sozinhas. Levando uma de cada cor, o combo sai por R$ 120,00.</p><ul><li><b>20.03.2027</b><span>13h30 às 18h15</span></li><li><b>Teatro Tupinambá</b><span>Vila de Abrantes</span></li><li><b>Pix, cartão ou boleto</b><span>pelo Mercado Pago</span></li></ul></div></div>
+            <div class="buy-h"><span class="lbl">Ingressos</span><h3 class="disp">Garanta seu lugar</h3><div class="buy-lead"><p>O ingresso é nominal e chega por e-mail, em PDF, com o QR code da entrada. Vindo em grupo sai mais barato: 2 ingressos por R$ 170,00 na Casadinha e 4 por R$ 280,00 no combo A Mais Excelente.</p><p>As camisas rosa e marrom podem ir junto ou sozinhas. Levando uma de cada cor, o combo sai por R$ 120,00.</p><ul><li><b>20.03.2027</b><span>13h30 às 18h15</span></li><li><b>Vila de Abrantes</b><span>local exato a confirmar</span></li><li><b>Pix, cartão ou boleto</b><span>pelo Mercado Pago</span></li></ul></div></div>
             <div id="tkroot" style="margin-top:26px"></div>
           </div>
         </section>
@@ -1107,7 +1120,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
           </a>
           <a class="sp-ig" href="https://instagram.com/elaamiloficial" target="_blank" rel="noopener">@elaamiloficial</a>
         </div></section>
-        <footer class="foot" data-bg="choc"><div class="deco" aria-hidden="true"><svg class="one" style="--s:40px;right:16%;top:30%"><use href="#star2"/></svg><div class="flow" style="--ft:10%;--fh:60%"></div></div><div class="col fcol"><div class="f-a"><img src="img/logo-creme.png" alt="ame" width="1400" height="441"><span class="lbl">20 de março de 2027 · 13h30 · Teatro Tupinambá, Vila de Abrantes</span></div><div class="f-b"><a class="ig" href="https://instagram.com/amexcelente" target="_blank" rel="noopener">@amexcelente</a><a class="ig" href="https://wa.me/5571986384948" target="_blank" rel="noopener">WhatsApp (71) 98638-4948</a></div><div class="f-c"><nav class="legal"><a href="#" data-sheet="privacidade">Política de privacidade</a><a href="#" data-sheet="termos">Termos de compra</a></nav><small class="copy">© 2027 AME · A Mais Excelente</small></div></div></footer>
+        <footer class="foot" data-bg="choc"><div class="deco" aria-hidden="true"><svg class="one" style="--s:40px;right:16%;top:30%"><use href="#star2"/></svg><div class="flow" style="--ft:10%;--fh:60%"></div></div><div class="col fcol"><div class="f-a"><img src="img/logo-creme.png" alt="ame" width="1400" height="441"><span class="lbl">20 de março de 2027 · 13h30 · Vila de Abrantes, Camaçari-BA</span></div><div class="f-b"><a class="ig" href="https://instagram.com/amexcelente" target="_blank" rel="noopener">@amexcelente</a><a class="ig" href="https://wa.me/5571986384948" target="_blank" rel="noopener">WhatsApp (71) 98638-4948</a></div><div class="f-c"><nav class="legal"><a href="#" data-sheet="privacidade">Política de privacidade</a><a href="#" data-sheet="termos">Termos de compra</a></nav><small class="copy">© 2027 AME · A Mais Excelente</small></div></div></footer>
 
         <div class="dock lbl" id="dock"><span class="b1">Inscrever-se</span><a class="b2" href="https://www.instagram.com/p/DgJTWiBRQDh/" target="_blank" rel="noopener"><span class="play"></span>Assistir completo</a></div>
       </div>
@@ -1404,7 +1417,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     '<h4>Seus direitos</h4><p>Você pode pedir, a qualquer momento: confirmação de que tratamos seus dados, acesso a eles, correção, anonimização ou exclusão do que não for mais necessário, portabilidade, informação sobre com quem compartilhamos e a retirada do consentimento. Basta escrever para <a href="mailto:' + CONTATO + '">' + CONTATO + '</a>. Respondemos em até 15 dias. Você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).</p>' +
     '<h4>Mudanças nesta política</h4><p>Se esta política mudar, a nova versão será publicada aqui, com a data de atualização.</p>');
   var TERMOS = ans('<p class="upd">Atualizados em 29 de novembro de 2026</p>' +
-    '<h4>O evento</h4><p>AME 27, A Mais Excelente: 20 de março de 2027, das 13h30 às 18h15, no Teatro Tupinambá (Av. Tiradentes, 960, Vila de Abrantes, Camaçari, BA). A programação pode ter pequenos ajustes de horário, que serão avisados no Instagram @amexcelente.</p>' +
+    '<h4>O evento</h4><p>AME 27, A Mais Excelente: 20 de março de 2027, das 13h30 às 18h15, em Vila de Abrantes, Camaçari-BA. O local exato será informado por e-mail a quem tem ingresso e no Instagram @amexcelente. A programação pode ter pequenos ajustes de horário, que serão avisados no Instagram @amexcelente.</p>' +
     '<h4>Ingresso</h4><ul><li>R$ 97,00 por pessoa, sem limite de quantidade por compra.</li><li>Combos aplicados automaticamente: Casadinha, 2 ingressos por R$ 170,00 (R$ 85,00 cada), e A Mais Excelente, 4 ingressos por R$ 280,00 (R$ 70,00 cada).</li><li>Cada ingresso é nominal e chega por e-mail, em PDF com QR code. Para trocar o nome de um ingresso, fale com a gente pelo WhatsApp <a href="https://wa.me/5571986384948" target="_blank" rel="noopener">(71) 98638-4948</a>.</li><li>Na entrada, apresente o QR code e um documento com foto. Cada QR code vale uma entrada.</li><li>Idade mínima: 16 anos. Crianças de até 3 anos podem entrar acompanhadas.</li></ul>' +
     '<h4>Camisas</h4><ul><li>R$ 70,00 cada, ou R$ 120,00 no combo de uma rosa com uma marrom. Podem ser compradas com ou sem ingresso.</li><li>Pedidos até 6 de março de 2027.</li><li>Retirada na Barbearia Dhuiack (Rua do Cemitério, Vila de Abrantes) ou por Uber Flash, pedido e pago por você, nas datas 13, 14 e 15 de março de 2027. Você recebe as datas por e-mail e um lembrete automático antes da retirada.</li></ul>' +
     '<h4>Pagamento</h4><p>Pelo Mercado Pago, por Pix, cartão de crédito ou boleto. Pix e cartão são aprovados na hora; o boleto leva até 3 dias úteis para compensar. O ingresso é enviado depois da aprovação.</p>' +
@@ -1550,7 +1563,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
   root.innerHTML =
     '<form class="tk" novalidate>' +
     '<div class="wz"><div class="wz-t"><span class="lbl" id="wzT"></span><span class="lbl" id="wzN"></span></div><div class="wz-b"><i id="wzB"></i></div></div>' +
-    '<div class="tk-head" data-step="1"><div class="tk-title"><span class="lbl">Ingresso</span><b>AME 27</b><small>20.03.2027 · 13h30 · Teatro Tupinambá</small><small>Nominal, com QR code para a entrada</small></div><div class="tk-price"><b>R$ 97,00</b><small>por pessoa</small></div></div>' +
+    '<div class="tk-head" data-step="1"><div class="tk-title"><span class="lbl">Ingresso</span><b>AME 27</b><small>20.03.2027 · 13h30 · Vila de Abrantes</small><small>Nominal, com QR code para a entrada</small></div><div class="tk-price"><b>R$ 97,00</b><small>por pessoa</small></div></div>' +
     '<div class="line ql" data-step="1"><div><strong>Ingressos</strong></div>' + stepper("ing", "ingressos") + "</div>" +
     '<div class="ing-cb" data-step="1"><div class="cbx" data-c="casal"><span class="cbw"><span class="cbb lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>Casadinha</span><i class="cbn"></i></span><small>2 ingressos<br>R$ 85,00 cada</small></div><div class="cbx" data-c="ame"><span class="cbw"><span class="cbb lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>A Mais Excelente</span><i class="cbn"></i></span><small>4 ingressos<br>R$ 70,00 cada</small></div></div>' +
     '<button class="cta cta-top" type="submit" data-step="1"><span id="ctaTop"></span>' + AR + "</button>" +
@@ -1763,7 +1776,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
 
   // ===== perguntas frequentes
   var FAQ = [
-    { tg: "dia", q: "Quando e onde vai ser o AME?", a: "No dia 20 de março de 2027, das 13h30 às 18h15, no Teatro Tupinambá, dentro do Colégio Estadual de Tempo Integral de Vila de Abrantes (Av. Tiradentes, 960, Camaçari, BA)." },
+    { tg: "dia", q: "Quando e onde vai ser o AME?", a: "No dia 20 de março de 2027, das 13h30 às 18h15, em Vila de Abrantes, Camaçari-BA. O local exato está sendo confirmado e será anunciado no Instagram @amexcelente e enviado por e-mail para quem tem ingresso." },
     { tg: "dia", q: "Quem pode participar?", a: "O AME é uma tarde para mulheres a partir de 16 anos, por causa da complexidade dos assuntos. Crianças de até 3 anos podem ir acompanhadas; acima dessa idade e abaixo dos 16, a entrada não é permitida." },
     { tg: "ingresso", q: "Quanto custa?", a: "O ingresso custa R$ 97,00. Em combo sai mais barato: Casadinha, 2 ingressos por R$ 170,00 (R$ 85,00 cada), e A Mais Excelente, 4 ingressos por R$ 280,00 (R$ 70,00 cada). O desconto entra sozinho conforme a quantidade. A camisa custa R$ 70,00 cada no individual, ou R$ 60,00 cada no combo duas cores (uma rosa + uma marrom, R$ 120,00 o par)." },
     { tg: "ingresso", q: "Como compro o ingresso?", a: "Pelo botão Inscrever-se, aqui no site. Você escolhe quantos ingressos e camisas quer, sem limite de quantidade, e preenche os dados de cada pessoa e paga no Mercado Pago, por Pix, cartão de crédito ou boleto. Assim que o pagamento é aprovado, cada ingresso chega por e-mail, em PDF com QR code." },
@@ -1774,7 +1787,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     { tg: "camisa", q: "Qual tamanho escolher?", a: "As camisas têm modelagem tradicional, do P ao XG. A tabela de medidas fica logo abaixo dos tamanhos, na hora de escolher a camisa. Se ficar entre dois tamanhos, prefira o maior." },
     { tg: "ingresso", q: "Posso cancelar ou trocar?", a: "Antes de pagar, você pode desistir da compra a qualquer momento, e se sair do site e voltar, o seu carrinho continua salvo. Depois do pagamento, você tem 7 dias para desistir com reembolso integral. Passado esse prazo, reembolso, devolução e troca de tamanho da camisa são resolvidos por mensagem com a nossa equipe, pelo WhatsApp <a href='https://wa.me/5571986384948' target='_blank' rel='noopener'>(71) 98638-4948</a> ou pelo Instagram @amexcelente." },
     { tg: "dia", q: "Vai ter comida?", a: "Sim. Das 15h45 às 16h15 tem a pausa para o lanche, que é vendido no local e pago na hora." },
-    { tg: "local", q: "Como chego lá?", a: "O teatro fica na Av. Tiradentes, 960, em Vila de Abrantes. Os botões de Google Maps e Waze, na parte Onde e quando, abrem a rota no seu celular." }
+    { tg: "local", q: "Como chego lá?", a: "Assim que o local for confirmado, publicamos o endereço com o link do mapa no Instagram @amexcelente e mandamos por e-mail para quem tem ingresso." }
   ];
   function ans(s) { return s.replace(/\[\[(.+?)\]\]/g, '<span class="ph">$1</span>'); }
   function accHTML(list, openFirst, term) {

@@ -23,7 +23,7 @@ def rep(velho, novo, n=1):
     t = t.replace(velho, novo)
 
 
-DESC = "AME 27, A Mais Excelente: uma tarde para mulheres, com palavra, louvor e conversas reais. 20 de março de 2027, Teatro Tupinambá, Vila de Abrantes, Camaçari."
+DESC = "AME 27, A Mais Excelente: uma tarde para mulheres, com palavra, louvor e conversas reais. 20 de março de 2027, em Vila de Abrantes, Camaçari-BA."
 HEAD = """<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -40,7 +40,7 @@ HEAD = """<!doctype html>
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="AME · A Mais Excelente">
 <meta property="og:title" content="AME 27 · A Mais Excelente">
-<meta property="og:description" content="20 de março de 2027 · Teatro Tupinambá, Vila de Abrantes. Ingressos e camisas no site.">
+<meta property="og:description" content="20 de março de 2027 · Vila de Abrantes, Camaçari-BA. Ingressos e camisas no site.">
 <meta property="og:url" content="%(s)s/">
 <meta property="og:image" content="%(s)s/og-ame3.jpg">
 <meta property="og:image:secure_url" content="%(s)s/og-ame3.jpg">
