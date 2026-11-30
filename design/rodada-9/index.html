@@ -1123,7 +1123,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
         </div></section>
         <footer class="foot" data-bg="choc"><div class="deco" aria-hidden="true"><svg class="one" style="--s:40px;right:16%;top:30%"><use href="#star2"/></svg><div class="flow" style="--ft:10%;--fh:60%"></div></div><div class="col fcol"><div class="f-a"><img src="img/logo-creme.png" alt="ame" width="1400" height="441"><span class="lbl">20 de março de 2027 · 13h30 · Vila de Abrantes, Camaçari-BA</span></div><div class="f-b"><a class="ig" href="https://instagram.com/amexcelente" target="_blank" rel="noopener">@amexcelente</a><a class="ig" href="https://wa.me/5571986384948" target="_blank" rel="noopener">WhatsApp (71) 98638-4948</a></div><div class="f-c"><nav class="legal"><a href="#" data-sheet="privacidade">Política de privacidade</a><a href="#" data-sheet="termos">Termos de compra</a></nav><small class="copy">© 2027 AME · A Mais Excelente</small></div></div></footer>
 
-        <div class="dock lbl" id="dock"><span class="b1">Inscrever-se</span><a class="b2" href="https://www.instagram.com/p/DgJTWiBRQDh/" target="_blank" rel="noopener"><span class="play"></span>Assistir completo</a></div>
+        <div class="dock lbl" id="dock"><a class="b1" href="#buy" data-go="buy">Inscrever-se</a><a class="b2" href="https://www.instagram.com/p/DgJTWiBRQDh/" target="_blank" rel="noopener"><span class="play"></span>Assistir completo</a></div>
       </div>
     </div>
   </section>
@@ -1181,6 +1181,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     var el = where === "pv" ? document.getElementById("pv" + scr.getAttribute("data-pv")) : where === "top" ? document.getElementById("hero") : document.getElementById(where);
     scr.scrollTo({ top: el.offsetTop - (where === "top" ? 0 : 10), behavior: reduce ? "auto" : "smooth" });
   }
+  document.querySelector("#dock .b1").addEventListener("click", function (e) { e.preventDefault(); scrollTo("buy"); });
   document.querySelector(".jump").addEventListener("click", function (e) { var b = e.target.closest("button[data-go]"); if (b) scrollTo(b.getAttribute("data-go")); });
 
   // visibilidade
