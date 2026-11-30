@@ -96,11 +96,24 @@ SITE_URL=http://127.0.0.1:8788
 - Campo invisível no formulário: se vier preenchido, é robô e o pedido é recusado.
 - Cabeçalhos: HSTS, proibido abrir o site dentro de outro site (X-Frame-Options e frame-ancestors).
 
+## Lembretes das camisas e agendador
+
+`/api/lembretes` manda os lembretes (05/03: quem tem ingresso e não pediu camisa; 12/03 e 13/03: quem comprou
+camisa), uma vez por pessoa. Quem chama é o Worker `ame-lembretes` (pasta `agendador/`), às 9h, 12h e 15h no
+horário da Bahia. Os dois usam o segredo `LEMBRETE_KEY`. Publicar o agendador: `cd site/agendador && npx wrangler deploy`.
+
+## Avisos para a organização
+
+`NOTIFICAR` (segredo na Cloudflare) guarda os e-mails que recebem o aviso de cada venda aprovada e de cada
+ficha de patrocínio, separados por vírgula.
+
 ## Mudanças no banco
 
 - `migracao-1.sql`: coluna `origem` (já aplicada no banco de produção em 29/11).
 - `migracao-2.sql`: colunas `valor_taxa` e `valor_liquido` (já aplicada no banco de produção em 29/11).
 - `migracao-3.sql`: tabela `contagens` (já aplicada no banco de produção em 29/11).
+- `migracao-4.sql`: tabela `falhas` (já aplicada).
+- `migracao-5.sql`: tabelas `patrocinios` e `lembretes` (já aplicada em 30/11).
 
 ## Ainda falta
 
