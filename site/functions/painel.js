@@ -8,7 +8,9 @@ import { lePedido, entrega, logoClaro, confereDevolucoes } from "./api/_lib/pedi
 import { pacotes } from "./api/_lib/regras.js";
 import { brl, novoId, conteudoQR } from "./api/_lib/util.js";
 import { pdfIngressos } from "./api/_lib/ingresso-pdf.js";
-import { emailsDoPedido } from "./api/_lib/email.js";
+import { emailsDoPedido, envia, moldura, organizacao } from "./api/_lib/email.js";
+import { LEMBRETES } from "./api/lembretes.js";
+import { COTAS } from "./api/patrocinio.js";
 import { logado, senhaCerta, entra, sai, telaSenha, lerFormulario, esc, ESTILO } from "./api/_lib/sessao.js";
 
 const cel = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
@@ -56,6 +58,16 @@ export async function onRequestPost({ request, env }) {
       return volta("O envio falhou: " + String(e.message || e).slice(0, 200));
     }
   }
+  if (acao === "lembrete") {
+    const L = LEMBRETES[f.get("tipo")];
+    if (!L) return volta("");
+    const para = organizacao(env);
+    if (!para.length) return volta("Nenhum e-mail da organização cadastrado (variável NOTIFICAR).");
+    try {
+      await envia(env, { para, assunto: "[TESTE] " + L.assunto, html: moldura(env, L.titulo, L.corpo("Maria", new URL(request.url).origin)) });
+      return volta("Exemplo do lembrete enviado para " + para.join(", ") + ".");
+    } catch (e) { return volta("O envio falhou: " + String(e.message || e).slice(0, 200)); }
+  }
   if (acao === "conferir") {
     const r = await confereDevolucoes(env, request.url);
     return volta(`${r.conferidos} venda(s) conferida(s) no Mercado Pago. ${r.devolvidos ? r.devolvidos + " devolvida(s) ou cancelada(s) foram atualizadas." : "Nenhuma devolução nova."}`);
@@ -79,6 +91,15 @@ async function painel(env, tipo, msg) {
   const { results: ings } = await env.DB.prepare("SELECT i.* FROM ingressos i JOIN pedidos p ON p.id = i.pedido_id WHERE p.status = 'pago' ORDER BY i.nome COLLATE NOCASE").all();
   const porPedido = Object.fromEntries(pagos.map((p) => [p.id, p]));
 
+  if (tipo === "patrocinios") {
+    const { results } = await env.DB.prepare("SELECT * FROM patrocinios ORDER BY criado_em").all();
+    const linhas = [["Ficha", "Enviada em", "Empresa", "Responsável", "WhatsApp", "Instagram", "E-mail", "Cidade", "Ramo", "O que vende", "Participação", "Permuta", "Falar por", "Horário", "Mensagem"]];
+    for (const r of results) {
+      const d = JSON.parse(r.dados);
+      linhas.push([r.id, quando(r.criado_em), d.empresa, d.responsavel, d.whatsapp, d.instagram ? "@" + d.instagram : "", d.email, d.cidade, d.ramos.join(", ") + (d.ramoOutro ? " (" + d.ramoOutro + ")" : ""), d.vende, COTAS[d.cota] || d.cota, d.permuta, d.contatos.join(", "), d.horarios.join(", "), d.mensagem]);
+    }
+    return baixa("ame27-patrocinios.csv", linhas);
+  }
   if (tipo === "camisas") {
     const linhas = [["Pedido", "Comprador", "WhatsApp", "Cor", "Tamanho", "Pago em"]];
     for (const p of pagos) {
@@ -123,6 +144,9 @@ async function painel(env, tipo, msg) {
   const reemb = todos.filter((p) => p.status === "reembolsado" || p.status === "cancelado");
   const erros = pagos.filter((p) => p.erro_email);
   const entraram = ings.filter((i) => i.usado_em).length;
+  const { results: fichas } = await env.DB.prepare("SELECT * FROM patrocinios ORDER BY criado_em DESC").all();
+  const COTA_CURTA = { bronze: "Bronze", prata: "Prata", ouro: "Ouro", permuta: "Permuta", conversar: "Quer conversar" };
+  const listaFichas = fichas.map((r) => { const d = JSON.parse(r.dados); return `<tr><td>${esc(quando(r.criado_em))}</td><td><b>${esc(d.empresa)}</b><br><small>${esc(d.cidade)}</small></td><td>${esc(d.responsavel)}<br><small><a href="https://wa.me/55${esc(d.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>${d.instagram ? ` · <a href="https://instagram.com/${encodeURIComponent(d.instagram)}" target="_blank" rel="noopener">@${esc(d.instagram)}</a>` : ""}</small></td><td>${esc(COTA_CURTA[d.cota] || d.cota)}</td></tr>`; }).join("");
   let falhas = [];
   try { falhas = (await env.DB.prepare("SELECT quando, onde, msg FROM falhas ORDER BY quando DESC LIMIT 15").all()).results; } catch { /* tabela ainda não criada */ }
   // funil: visitas e aberturas do pedido são contagens anônimas; "foram ao pagamento" é cada pedido criado
@@ -183,6 +207,9 @@ ${erros.length ? `<p class="aviso">${erros.length} pedido(s) pago(s) com falha n
 <div class="wrap"><table><tr><th>Etapa</th><th class="r">Pessoas</th><th class="r">Passaram</th></tr>${funil}</table></div>
 <h2>Não concluíram a compra (${naoConcluiram.length})</h2><p class="sub" style="margin:0 0 8px">Foram até o Mercado Pago e não pagaram (há mais de 30 minutos), ou tiveram o pagamento recusado.</p>
 <div class="wrap scroll"><table><tr><th>Quando</th><th>Comprador</th><th>WhatsApp</th><th>Itens</th><th class="r">Valor</th><th>Situação</th></tr>${listaNao || '<tr><td colspan="6">Ninguém por enquanto.</td></tr>'}</table></div>
+<h2>Fichas de patrocínio (${fichas.length})</h2>
+<div class="wrap scroll"><table><tr><th>Quando</th><th>Empresa</th><th>Responsável</th><th>Participação</th></tr>${listaFichas || '<tr><td colspan="4">Nenhuma ficha ainda.</td></tr>'}</table></div>
+<div class="dl"><a class="bt" href="?tipo=patrocinios">Baixar fichas completas</a></div>
 <h2>Ingressos (${ings.length})</h2>
 <input type="search" id="busca" placeholder="Buscar por nome, comprador ou código">
 <div class="wrap scroll" style="margin-top:8px"><table id="tIng"><tr><th>Nome</th><th>Nascimento</th><th>Código</th><th>Comprador</th><th>Entrada</th></tr>${listaIng || '<tr><td colspan="5">Nenhum ingresso vendido ainda.</td></tr>'}</table></div>
@@ -195,6 +222,8 @@ ${Object.entries(porForma).map(([fm, x]) => `<tr><td>${esc(fm)}</td><td class="r
 <form method="post" class="lin"><input type="hidden" name="acao" value="teste"><input type="email" name="email" placeholder="seu@email.com" required><button>Enviar</button></form>
 <h2>Erros recentes (${falhas.length})</h2><p class="sub" style="margin:0 0 8px">Se aparecer algo aqui, me mande um print.</p>
 <div class="wrap scroll"><table><tr><th>Quando</th><th>Onde</th><th>Detalhe</th></tr>${falhas.map((x) => `<tr><td>${esc(quando(x.quando))}</td><td>${esc(x.onde)}</td><td><small>${esc(String(x.msg).slice(0, 300))}</small></td></tr>`).join("") || '<tr><td colspan="3">Nenhum erro.</td></tr>'}</table></div>
+<h2>Lembretes das camisas</h2><p class="sub" style="margin:0">Saem sozinhos: 05/03 para quem tem ingresso e não pediu camisa; 12/03 e 13/03 para quem comprou camisa. Para ver como ficam, mande um exemplo para a organização:</p>
+<div class="dl">${Object.entries({ "ultimo-dia": "05/03 · último dia", "retirada-amanha": "12/03 · retirada amanhã", "retirada-hoje": "13/03 · retirada hoje" }).map(([k, n]) => `<form method="post"><input type="hidden" name="acao" value="lembrete"><input type="hidden" name="tipo" value="${k}"><button>${n}</button></form>`).join("")}</div>
 <h2>Conferir devoluções</h2><p class="sub" style="margin:0">Depois de devolver uma venda no Mercado Pago, toque aqui para o painel e a portaria atualizarem na hora.</p>
 <form method="post" class="lin"><input type="hidden" name="acao" value="conferir"><button>Conferir no Mercado Pago</button></form>
 <h2>Reenviar os e-mails de um pedido</h2>

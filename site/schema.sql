@@ -40,3 +40,9 @@ CREATE TABLE IF NOT EXISTS contagens (dia TEXT NOT NULL, tipo TEXT NOT NULL, n I
 
 -- erros guardados para diagnóstico
 CREATE TABLE IF NOT EXISTS falhas (quando TEXT NOT NULL, onde TEXT NOT NULL, msg TEXT);
+
+-- fichas de interesse de patrocínio (página /patrocinio)
+CREATE TABLE IF NOT EXISTS patrocinios (id TEXT PRIMARY KEY, criado_em TEXT NOT NULL, dados TEXT NOT NULL, origem TEXT, situacao TEXT);
+
+-- lembretes das camisas já enviados (um por pessoa e por tipo)
+CREATE TABLE IF NOT EXISTS lembretes (tipo TEXT NOT NULL, email TEXT NOT NULL, enviado_em TEXT NOT NULL, PRIMARY KEY (tipo, email));

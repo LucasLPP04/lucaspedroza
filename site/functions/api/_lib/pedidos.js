@@ -1,7 +1,7 @@
 // Guarda os pedidos no banco (Cloudflare D1) e entrega os ingressos quando o pagamento é aprovado.
 import { buscaPagamento, pagamentosDoPedido } from "./mercadopago.js";
 import { pdfIngressos } from "./ingresso-pdf.js";
-import { emailsDoPedido } from "./email.js";
+import { emailsDoPedido, avisaVenda } from "./email.js";
 import { conteudoQR, agoraISO } from "./util.js";
 
 // Guarda os erros para a organização (e eu) conseguirmos ver o que aconteceu.
@@ -72,7 +72,14 @@ export async function aplicaPagamento(env, pagamento, base) {
     const v = valores(pagamento);
     const r = await env.DB.prepare("UPDATE pedidos SET status = 'pago', mp_pagamento = ?, mp_status = ?, forma_pagamento = ?, pago_em = ?, valor_taxa = ?, valor_liquido = ? WHERE id = ? AND status != 'pago'")
       .bind(String(pagamento.id), pagamento.status, pagamento.payment_type_id || null, agoraISO(), v.taxa, v.liquido, id).run();
-    if (r.meta && r.meta.changes === 1) await entrega(env, { ...pedido, status: "pago" }, base);
+    if (r.meta && r.meta.changes === 1) {
+      await entrega(env, { ...pedido, status: "pago" }, base);
+      // aviso para a organização (nunca atrapalha a entrega do ingresso)
+      try {
+        const { results } = await env.DB.prepare("SELECT nome FROM ingressos WHERE pedido_id = ? ORDER BY rowid").bind(pedido.id).all();
+        await avisaVenda(env, { ...pedido, status: "pago" }, results);
+      } catch (e) { await registraFalha(env, "aviso de venda " + pedido.id, e); }
+    }
     return "pago";
   }
 

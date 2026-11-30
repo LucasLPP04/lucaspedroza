@@ -7,9 +7,9 @@ function b64(bytes) {
   return btoa(s);
 }
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-function moldura(env, titulo, corpoHtml) {
+export function moldura(env, titulo, corpoHtml) {
   const site = env.SITE_URL.replace(/\/$/, "");
   return `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#F5F1E6;font-family:Helvetica,Arial,sans-serif;color:#48281C">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F1E6"><tr><td align="center" style="padding:24px 12px">
@@ -27,16 +27,16 @@ function nomeArquivo(nome) {
   return `ingresso-ame27-${s || "participante"}.pdf`;
 }
 
-const p = (t) => `<p style="margin:0 0 12px;font-size:15px;line-height:1.6">${t}</p>`;
+export const p = (t) => `<p style="margin:0 0 12px;font-size:15px;line-height:1.6">${t}</p>`;
 
-async function envia(env, { para, assunto, html, anexos }) {
+export async function envia(env, { para, assunto, html, anexos, responderPara }) {
   const r = await fetch((env.RESEND_API || "https://api.resend.com") + "/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: env.EMAIL_FROM,
-      to: [para],
-      reply_to: env.EMAIL_REPLY,
+      to: Array.isArray(para) ? para : [para],
+      reply_to: responderPara || env.EMAIL_REPLY,
       subject: assunto,
       html,
       attachments: (anexos || []).map((a) => ({ filename: a.nome, content: b64(a.bytes) })),
@@ -90,4 +90,30 @@ export async function emailsDoPedido(env, pedido, ingressos, pdfs) {
     enviados.push(i.email);
   }
   return enviados;
+}
+
+// ---------- avisos para a organização (Lucas e Sara): e-mails na variável NOTIFICAR, separados por vírgula
+export function organizacao(env) {
+  return String(env.NOTIFICAR || "").split(",").map((s) => s.trim()).filter((s) => /@/.test(s));
+}
+
+export async function avisaOrganizacao(env, { assunto, titulo, corpo, responderPara }) {
+  const para = organizacao(env);
+  if (!para.length) return false;
+  await envia(env, { para, assunto, html: moldura(env, titulo, corpo), responderPara });
+  return true;
+}
+
+const COR_NOME = { rosa: "rosa", marrom: "marrom" };
+export async function avisaVenda(env, pedido, ingressos) {
+  const c = pedido.comprador, site = env.SITE_URL.replace(/\/$/, "");
+  const grupos = {};
+  for (const x of pedido.camisas) { const k = `camisa ${COR_NOME[x.cor]} ${x.tam}`; grupos[k] = (grupos[k] || 0) + 1; }
+  const itens = [ingressos.length ? `${ingressos.length} ingresso(s)` : "", ...Object.entries(grupos).map(([k, q]) => `${q}× ${k}`)].filter(Boolean).join(" · ");
+  const tel = String(c.tel || "").replace(/\D/g, "");
+  const corpo = p(`<b>${brl(pedido.total)}</b> · ${esc(itens)}`) +
+    p(`Comprador: ${esc(c.nome)}${tel ? ` · <a href="https://wa.me/55${tel}" style="color:#48281C">WhatsApp</a>` : ""}`) +
+    (ingressos.length > 1 ? p(`Ingressos: ${ingressos.map((i) => esc(i.nome)).join(", ")}`) : "") +
+    p(`Pedido ${esc(pedido.id)} · <a href="${site}/painel" style="color:#48281C">abrir o painel</a>`);
+  return avisaOrganizacao(env, { assunto: `Nova venda AME 27: ${brl(pedido.total)}`, titulo: "Nova venda aprovada", corpo });
 }
