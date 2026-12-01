@@ -171,7 +171,6 @@ footer .in { max-width: 720px; margin: 0 auto; display: flex; flex-wrap: wrap; j
       <div class="fd"><span>Melhor horário</span></div>
       <div class="chips" id="horarios"></div>
       <label class="fd"><span>Mensagem ou dúvida <i>(opcional)</i></span><textarea name="mensagem" rows="3"></textarea></label>
-      <input class="hp" type="text" name="site_url" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="ck"><input type="checkbox" name="aceite"><span>Autorizo o AME a entrar em contato comigo sobre a parceria. Os dados são usados só para isso, como explica a <a href="/#privacidade">política de privacidade</a> do site.</span></label>
       <p class="erro" id="erro" role="alert"></p>
       <button type="submit" id="bt">Enviar ficha</button>
@@ -220,7 +219,7 @@ footer .in { max-width: 720px; margin: 0 auto; display: flex; flex-wrap: wrap; j
     if (!f.aceite.checked) return mostra("Para enviar, marque a autorização de contato.", f.aceite);
     var corpo = { empresa: v("empresa"), responsavel: v("responsavel"), whatsapp: v("whatsapp"), instagram: v("instagram"), email: v("email"), cidade: v("cidade"),
       ramos: marcados("ramos"), ramoOutro: v("ramoOutro"), vende: v("vende"), cota: cota.value, permuta: v("permuta"),
-      contatos: marcados("contatos"), horarios: marcados("horarios"), mensagem: v("mensagem"), aceite: true, hp: f.site_url.value };
+      contatos: marcados("contatos"), horarios: marcados("horarios"), mensagem: v("mensagem"), aceite: true };
     bt.disabled = true; bt.textContent = "Enviando…";
     fetch("/api/patrocinio", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) })
       .then(function (r) { return r.json().catch(function () { return {}; }); })

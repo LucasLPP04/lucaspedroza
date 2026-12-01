@@ -19,7 +19,6 @@ export async function onRequestPost({ request, env }) {
     if (Number(request.headers.get("content-length") || 0) > 20000) return json({ erro: "Ficha grande demais." }, 413);
     let b;
     try { b = await request.json(); } catch { return json({ erro: "Ficha inválida." }, 400); }
-    if (b.hp) return json({ erro: "Não deu para enviar a ficha." }, 400); // campo invisível: só robô preenche
 
     const f = {
       empresa: txt(b.empresa, 120), responsavel: txt(b.responsavel, 120), whatsapp: soDigitos(b.whatsapp).slice(0, 13),

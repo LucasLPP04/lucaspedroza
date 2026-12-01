@@ -85,7 +85,7 @@ export function limpaIngresso(p, rotulo) {
 // Confere o pedido inteiro.
 export function conferePedido(b, agora = Date.now()) {
   if (!b || typeof b !== "object") return { ok: false, erro: "Pedido inválido." };
-  if (b.hp) return { ok: false, erro: "Não deu para concluir o pedido." }; // campo invisível: só robô preenche
+  // (sem campo-armadilha: o preenchimento automático do celular preenchia e barrava compras de verdade; o limite por origem segura robôs)
   const ingressos = Array.isArray(b.ingressos) ? b.ingressos : [];
   const camisasIn = Array.isArray(b.camisas) ? b.camisas : [];
   if (!ingressos.length && !camisasIn.length) return { ok: false, erro: "O pedido está vazio." };

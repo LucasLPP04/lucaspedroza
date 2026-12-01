@@ -1480,7 +1480,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     if (cams.length) h += '<fieldset><legend>Retirada das camisas</legend><div class="ret-info">' + ans('<p><b>Quando:</b> 13, 14 e 15 de março de 2027.</p><p><b>Onde:</b> na Barbearia Dhuiack, Rua do Cemitério, Vila de Abrantes. Se preferir, peça um Uber Flash para buscar, por sua conta.</p><p>Você recebe as datas por e-mail e um <b>lembrete automático</b> antes da retirada.</p>') + '</div></fieldset>';
     h += '<label class="ck"><input type="checkbox" name="aceite"><span>Li e aceito os <a href="#" data-sheet="termos">Termos de compra</a> e a <a href="#" data-sheet="privacidade">Política de privacidade</a>.</span></label><em class="co-err" id="coAc">Para continuar, aceite os termos.</em>' +
       '<label class="ck"><input type="checkbox" name="novidades"><span>Quero receber novidades das próximas edições do AME.</span></label>' +
-      '<input class="hp" type="text" name="site_url" tabindex="-1" autocomplete="off" aria-hidden="true">' + '<button class="pay" type="submit"><span>Pagar ' + brl(tot) + "</span>" + AR + '</button><p class="co-note">Pix, cartão ou boleto, no ambiente seguro do Mercado Pago.</p><div class="co-msg" hidden></div></form>';
+      '<button class="pay" type="submit"><span>Pagar ' + brl(tot) + "</span>" + AR + '</button><p class="co-note">Pix, cartão ou boleto, no ambiente seguro do Mercado Pago.</p><div class="co-msg" hidden></div></form>';
     conta("abriu");
     sheet("co", "Finalizar pedido", h, function (c) {
       var f = c.querySelector("form");
@@ -1514,7 +1514,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     if (!ok) { var e1 = f.querySelector(".fd.err input") || f.elements.aceite; e1.focus(); e1.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     var btn = f.querySelector(".pay"), lbl = btn.querySelector("span"), old = lbl.textContent, msg = f.querySelector(".co-msg");
     btn.disabled = true; lbl.textContent = "Abrindo o Mercado Pago…"; msg.hidden = true;
-    var corpo = { comprador: comp, ingressos: ings, camisas: cams, entrega: null, hp: f.elements.site_url ? f.elements.site_url.value : "", novidades: f.elements.novidades.checked };
+    var corpo = { comprador: comp, ingressos: ings, camisas: cams, entrega: null, novidades: f.elements.novidades.checked };
     function falha(texto) { btn.disabled = false; lbl.textContent = old; msg.hidden = false; msg.textContent = texto; }
     // se o servidor falhar (erro 5xx), tenta mais uma vez sozinho antes de mostrar o aviso
     function tenta(n) {
