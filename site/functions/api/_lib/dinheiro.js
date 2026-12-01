@@ -101,7 +101,7 @@ export function secaoHtml(env, pagos, movs) {
 <div class="wrap scroll"><table><tr><th>Data</th><th>Descrição</th><th>Nota</th><th class="r">Valor</th><th></th></tr>${lista || '<tr><td colspan="5">Nada registrado ainda.</td></tr>'}</table></div>
 ${linhasCat ? `<h2 style="font-size:18px">Gastos por categoria</h2><div class="wrap"><table><tr><th>Categoria</th><th class="r">Total</th></tr>${linhasCat}<tr><td><b>Total</b></td><td class="r"><b>${brl(s.gastos)}</b></td></tr></table></div>` : ""}
 <div class="dl"><a class="bt" href="/saldo">Ver o saldo (tela de banco)</a>${env.PLANILHA_LINK ? `<a class="bt" href="${esc(env.PLANILHA_LINK)}" target="_blank" rel="noopener">Abrir a planilha do Google</a>` : ""}<a class="bt" href="?tipo=dinheiro">Baixar planilha (CSV)</a></div>
-${env.PLANILHA_URL ? `<form method="post" class="lin"><input type="hidden" name="acao" value="planilha"><button>Atualizar a planilha do Google agora</button></form><p class="sub" style="margin:6px 0 0">Ela já se atualiza sozinha a cada registro. Use só se algo não apareceu lá.</p>` : ""}`;
+<form method="post" class="lin"><input type="hidden" name="acao" value="planilha"><button>Atualizar a planilha do Google agora</button></form><p class="sub" style="margin:6px 0 0">Ela já se atualiza sozinha a cada registro. Use só se algo não apareceu lá.</p>`;
 }
 
 export const ESTILO_DINHEIRO = `
