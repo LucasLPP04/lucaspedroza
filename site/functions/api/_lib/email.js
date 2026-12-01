@@ -97,10 +97,10 @@ export function organizacao(env) {
   return String(env.NOTIFICAR || "").split(",").map((s) => s.trim()).filter((s) => /@/.test(s));
 }
 
-export async function avisaOrganizacao(env, { assunto, titulo, corpo, responderPara }) {
+export async function avisaOrganizacao(env, { assunto, titulo, corpo, responderPara, anexos }) {
   const para = organizacao(env);
   if (!para.length) return false;
-  await envia(env, { para, assunto, html: moldura(env, titulo, corpo), responderPara });
+  await envia(env, { para, assunto, html: moldura(env, titulo, corpo), responderPara, anexos });
   return true;
 }
 

@@ -15,12 +15,13 @@ import { emailsDoPedido, envia, moldura, organizacao } from "./api/_lib/email.js
 import { LEMBRETES } from "./api/lembretes.js";
 import { COTAS } from "./api/patrocinio.js";
 import { planilhaCompleta } from "./api/_lib/planilha.js";
-import { movimentos, secaoHtml, registra, apaga, nota, planilha, ESTILO_DINHEIRO, SCRIPT_DINHEIRO } from "./api/_lib/dinheiro.js";
+import { patrociniosPagos, movimentos, secaoHtml, registra, apaga, nota, planilha, ESTILO_DINHEIRO, SCRIPT_DINHEIRO } from "./api/_lib/dinheiro.js";
 import { logado, senhaCerta, entra, sai, telaSenha, lerFormulario, esc, ESTILO } from "./api/_lib/sessao.js";
 
 const cel = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
 const csv = (linhas) => "﻿" + linhas.map((l) => l.map(cel).join(";")).join("\r\n");
 const FORMA = { bank_transfer: "Pix", credit_card: "Cartão de crédito", debit_card: "Cartão de débito", ticket: "Boleto", account_money: "Saldo Mercado Pago", prepaid_card: "Cartão pré-pago" };
+const SIT_PAT = { pago: "Pago", aguardando: "Aguardando pagamento", recusado: "Pagamento recusado", cancelado: "Pagamento cancelado", devolvido: "Devolvido" };
 const forma = (f) => FORMA[f] || f || "";
 const num = (v) => (v == null || v === "" ? "" : Number(v).toFixed(2).replace(".", ","));
 // data e hora no horário da Bahia
@@ -35,6 +36,11 @@ export async function onRequestGet({ request, env }) {
   if (!(await logado(request, env, "adm"))) return telaSenha({ titulo: "Painel de vendas", acao: "/painel" });
   const url = new URL(request.url);
   if (url.searchParams.get("nota")) return nota(env, url.searchParams.get("nota"));
+  if (url.searchParams.get("logo")) {
+    const r = await env.DB.prepare("SELECT logo, logo_tipo FROM patrocinios WHERE id = ? AND logo IS NOT NULL").bind(url.searchParams.get("logo")).first();
+    if (!r) return new Response("Logo não encontrada.", { status: 404 });
+    return new Response(new Uint8Array(r.logo), { headers: { "Content-Type": r.logo_tipo || "application/octet-stream", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:" } });
+  }
   return painel(env, url.searchParams.get("tipo"), url.searchParams.get("msg"));
 }
 
@@ -81,7 +87,7 @@ export async function onRequestPost({ request, env }) {
   if (acao === "mov") {
     try {
       const { results: pagos } = await env.DB.prepare("SELECT * FROM pedidos WHERE status = 'pago'").all();
-      return volta(await registra(env, f, pagos), "dinheiro");
+      return volta(await registra(env, f, pagos.concat(await patrociniosPagos(env))), "dinheiro");
     } catch (e) {
       return volta("Não deu para registrar: " + String(e.message || e).slice(0, 200), "dinheiro");
     }
@@ -110,13 +116,14 @@ async function painel(env, tipo, msg) {
   const porPedido = Object.fromEntries(pagos.map((p) => [p.id, p]));
 
   const movs = await movimentos(env);
-  if (tipo === "dinheiro") return baixa("ame27-dinheiro.csv", planilha(env, pagos, movs));
+  const pagosMP = pagos.concat(await patrociniosPagos(env)); // dinheiro no Mercado Pago: vendas + patrocínios pagos pelo site
+  if (tipo === "dinheiro") return baixa("ame27-dinheiro.csv", planilha(env, pagosMP, movs));
   if (tipo === "patrocinios") {
-    const { results } = await env.DB.prepare("SELECT * FROM patrocinios ORDER BY criado_em").all();
-    const linhas = [["Ficha", "Enviada em", "Empresa", "Responsável", "WhatsApp", "Instagram", "E-mail", "Cidade", "Ramo", "O que vende", "Participação", "Proposta", "Falar por", "Horário", "Mensagem"]];
+    const { results } = await env.DB.prepare("SELECT id, criado_em, dados, situacao, cota, valor, aceite, forma_pagamento, pago_em, valor_liquido, length(logo) AS logo_tam FROM patrocinios ORDER BY criado_em").all();
+    const linhas = [["Ficha", "Enviada em", "Situação", "Valor (R$)", "Líquido (R$)", "Forma", "Pago em", "Empresa", "Nome na divulgação", "CNPJ ou CPF", "Responsável", "WhatsApp", "Instagram", "E-mail", "Site", "Cidade", "Ramo", "O que vende", "Participação", "Proposta", "Falar por", "Horário", "Mensagem", "Logo enviada", "Termo aceito em"]];
     for (const r of results) {
-      const d = JSON.parse(r.dados);
-      linhas.push([r.id, quando(r.criado_em), d.empresa, d.responsavel, d.whatsapp, d.instagram ? "@" + d.instagram : "", d.email, d.cidade, d.ramos.join(", ") + (d.ramoOutro ? " (" + d.ramoOutro + ")" : ""), d.vende, COTAS[d.cota] || d.cota, d.permuta, d.contatos.join(", "), d.horarios.join(", "), d.mensagem]);
+      const d = JSON.parse(r.dados), a = r.aceite ? JSON.parse(r.aceite) : null;
+      linhas.push([r.id, quando(r.criado_em), SIT_PAT[r.situacao] || "Ficha", num(r.valor), num(r.valor_liquido), forma(r.forma_pagamento), quando(r.pago_em), d.empresa, d.divulgacao || "", d.documento || "", d.responsavel, d.whatsapp, d.instagram ? "@" + d.instagram : "", d.email, d.site || "", d.cidade, d.ramos.join(", ") + (d.ramoOutro ? " (" + d.ramoOutro + ")" : ""), d.vende, COTAS[d.cota] || d.cota, d.permuta, d.contatos.join(", "), d.horarios.join(", "), d.mensagem, r.cota ? (r.logo_tam ? "sim" : "não") : "", a ? quando(a.quando) + " por " + a.nome : ""]);
     }
     return baixa("ame27-patrocinios.csv", linhas);
   }
@@ -164,9 +171,11 @@ async function painel(env, tipo, msg) {
   const reemb = todos.filter((p) => p.status === "reembolsado" || p.status === "cancelado");
   const erros = pagos.filter((p) => p.erro_email);
   const entraram = ings.filter((i) => i.usado_em).length;
-  const { results: fichas } = await env.DB.prepare("SELECT * FROM patrocinios ORDER BY criado_em DESC").all();
+  let fichas = [];
+  try { fichas = (await env.DB.prepare("SELECT id, criado_em, dados, situacao, cota, valor, aceite, forma_pagamento, pago_em, valor_liquido, length(logo) AS logo_tam FROM patrocinios ORDER BY criado_em DESC").all()).results; }
+  catch { fichas = (await env.DB.prepare("SELECT id, criado_em, dados FROM patrocinios ORDER BY criado_em DESC").all()).results; }
   const COTA_CURTA = { bronze: "Bronze · R$ 199", prata: "Prata · R$ 399", excelente: "A Mais Excelente · R$ 799", personalizado: "Personalizada", conversar: "Quer conversar", ouro: "Ouro", permuta: "Permuta" };
-  const listaFichas = fichas.map((r) => { const d = JSON.parse(r.dados); return `<tr><td>${esc(quando(r.criado_em))}</td><td><b>${esc(d.empresa)}</b><br><small>${esc(d.cidade)}</small></td><td>${esc(d.responsavel)}<br><small><a href="https://wa.me/55${esc(d.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>${d.instagram ? ` · <a href="https://instagram.com/${encodeURIComponent(d.instagram)}" target="_blank" rel="noopener">@${esc(d.instagram)}</a>` : ""}</small></td><td>${esc(COTA_CURTA[d.cota] || d.cota)}</td></tr>`; }).join("");
+  const listaFichas = fichas.map((r) => { const d = JSON.parse(r.dados); return `<tr><td>${esc(quando(r.criado_em))}</td><td><b>${esc(d.empresa)}</b><br><small>${esc(d.cidade)}</small></td><td>${esc(d.responsavel)}<br><small><a href="https://wa.me/55${esc(d.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>${d.instagram ? ` · <a href="https://instagram.com/${encodeURIComponent(d.instagram)}" target="_blank" rel="noopener">@${esc(d.instagram)}</a>` : ""}</small></td><td>${esc(COTA_CURTA[d.cota] || d.cota)}</td><td>${r.situacao === "pago" ? `<b style="color:#137333">Pago</b><br><small>${esc(quando(r.pago_em))}</small>` : r.cota ? esc(SIT_PAT[r.situacao] || "Aguardando pagamento") : "Ficha"}${r.logo_tam ? `<br><small><a href="?logo=${esc(r.id)}" target="_blank" rel="noopener">ver logo</a></small>` : ""}</td></tr>`; }).join("");
   let falhas = [];
   try { falhas = (await env.DB.prepare("SELECT quando, onde, msg FROM falhas ORDER BY quando DESC LIMIT 15").all()).results; } catch { /* tabela ainda não criada */ }
   // funil: visitas e aberturas do pedido são contagens anônimas; "foram ao pagamento" é cada pedido criado
@@ -223,13 +232,13 @@ ${erros.length ? `<p class="aviso">${erros.length} pedido(s) pago(s) com falha n
 <div class="c"><small>Aguardando pagamento (ex.: boleto)</small><b>${pend.length}</b><small>${brl(soma(pend, (p) => p.total))}</small></div>
 <div class="c"><small>Devolvidos ou cancelados</small><b>${reemb.length}</b><small>${brl(soma(reemb, (p) => p.total))}</small></div>
 </div>
-${secaoHtml(env, pagos, movs)}
+${secaoHtml(env, pagosMP, movs)}
 <h2>Funil de vendas</h2><p class="sub" style="margin:0 0 8px">Visitas e aberturas do pedido são contadas sem identificar ninguém.</p>
 <div class="wrap"><table><tr><th>Etapa</th><th class="r">Pessoas</th><th class="r">Passaram</th></tr>${funil}</table></div>
 <h2>Não concluíram a compra (${naoConcluiram.length})</h2><p class="sub" style="margin:0 0 8px">Foram até o Mercado Pago e não pagaram (há mais de 30 minutos), ou tiveram o pagamento recusado.</p>
 <div class="wrap scroll"><table><tr><th>Quando</th><th>Comprador</th><th>WhatsApp</th><th>Itens</th><th class="r">Valor</th><th>Situação</th></tr>${listaNao || '<tr><td colspan="6">Ninguém por enquanto.</td></tr>'}</table></div>
 <h2>Fichas de patrocínio (${fichas.length})</h2>
-<div class="wrap scroll"><table><tr><th>Quando</th><th>Empresa</th><th>Responsável</th><th>Participação</th></tr>${listaFichas || '<tr><td colspan="4">Nenhuma ficha ainda.</td></tr>'}</table></div>
+<div class="wrap scroll"><table><tr><th>Quando</th><th>Empresa</th><th>Responsável</th><th>Participação</th><th>Situação</th></tr>${listaFichas || '<tr><td colspan="5">Nenhuma ficha ainda.</td></tr>'}</table></div>
 <div class="dl"><a class="bt" href="?tipo=patrocinios">Baixar fichas completas</a></div>
 <h2>Ingressos (${ings.length})</h2>
 <input type="search" id="busca" placeholder="Buscar por nome, comprador ou código">

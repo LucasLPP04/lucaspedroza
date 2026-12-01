@@ -152,3 +152,17 @@ ficha de patrocínio, separados por vírgula.
   "Atualizar a planilha do Google agora" para mandar tudo de novo (não duplica: cada linha tem código).
 - As notas fiscais vão para a pasta "Notas fiscais AME 27", ao lado da planilha.
 
+## Patrocínio pago pelo site
+
+- Cotas Bronze (R$ 199), Prata (R$ 399) e A Mais Excelente (R$ 799) podem ser pagas na página
+  /patrocinio, à vista pelo Mercado Pago (Pix, cartão à vista ou boleto). Personalizada e
+  "Ainda não sei" continuam só como ficha.
+- A empresa aceita o termo (/patrocinio/termo/) antes de pagar; o aceite fica guardado (nome, empresa,
+  documento, data e hora) e vai no e-mail de recibo.
+- A Mais Excelente: recomendação e botão de WhatsApp com mensagem pronta antes e depois do pagamento.
+  Exclusividade de ramo automática (a primeira que paga garante o ramo). Limite de vagas opcional:
+  variável `EXCELENTE_VAGAS` (sem ela, não há limite).
+- Pagamento aprovado: recibo para a empresa, aviso para a organização (com a logo em anexo), entrada
+  verde na planilha e no saldo (sem reserva de 10%, porque patrocínio não tem devolução).
+- Colunas novas em `patrocinios` (migracao-8.sql).
+

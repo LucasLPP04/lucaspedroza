@@ -1,6 +1,6 @@
 // Extrato do dinheiro do evento: cada venda (valor líquido), devolução, outra entrada, gasto e retirada.
 // É a mesma lista usada na tela de saldo (/saldo) e na planilha do Google (planilha.js).
-import { resumo, movimentos, reserva } from "./dinheiro.js";
+import { resumo, movimentos, reserva, patrociniosPagos } from "./dinheiro.js";
 
 const r2 = (v) => Math.round(v * 100) / 100;
 // data no horário da Bahia (AAAA-MM-DD)
@@ -26,6 +26,16 @@ export async function extrato(env, { comApagados = false } = {}) {
       L.push({ id: "D-" + p.id, quando: q, data: diaBahia(q), tipo: "Devolução", descricao: `Devolução · pedido ${p.id} · ${nome}`, categoria: "Devoluções", quem: "", conta: p.conta || "Lucas", valor: -r2(liq(p)), situacao: "Ok" });
     }
   }
+  // patrocínios pagos pelo site
+  try {
+    const { results: pats } = await env.DB.prepare("SELECT id, cota, valor, valor_liquido, pago_em, conta, situacao, dados FROM patrocinios WHERE pago_em IS NOT NULL AND situacao IN ('pago', 'devolvido') ORDER BY pago_em").all();
+    const NOME = { bronze: "Bronze", prata: "Prata", excelente: "A Mais Excelente" };
+    for (const r of pats) {
+      const emp = JSON.parse(r.dados || "{}").empresa || "";
+      const v = r2(r.valor_liquido != null ? r.valor_liquido : r.valor);
+      L.push({ id: "P-" + r.id, quando: r.pago_em, data: diaBahia(r.pago_em), tipo: "Entrada", descricao: `Patrocínio ${NOME[r.cota] || r.cota} · ${emp}`, categoria: "Patrocínio pelo site", quem: "", conta: r.conta || "Lucas", valor: v, situacao: r.situacao === "pago" ? "Ok" : "Apagado" });
+    }
+  } catch { /* colunas novas ainda não criadas */ }
   let movs = await movimentos(env);
   if (comApagados) {
     try { movs = (await env.DB.prepare("SELECT id, criado_em, data, tipo, valor, descricao, categoria, fornecedor, forma, conta, quem, nota_nome, nota_tipo, length(nota) AS nota_tam, apagado_em FROM movimentos ORDER BY data, criado_em").all()).results; } catch { /* sem tabela */ }
@@ -50,7 +60,7 @@ export async function numeros(env) {
   const soma = (t) => r2(L.filter((x) => x.tipo === t).reduce((s, x) => s + x.valor, 0));
   const vendas = soma("Venda"), devolucoes = soma("Devolução"), entradas = soma("Entrada"), gastos = -soma("Gasto");
   const { results: pagos } = await env.DB.prepare("SELECT * FROM pedidos WHERE status = 'pago'").all();
-  const res = resumo(env, pagos, await movimentos(env));
+  const res = resumo(env, pagos.concat(await patrociniosPagos(env)), await movimentos(env));
   const entrou = r2(vendas + entradas);
   const saldo = r2(entrou + devolucoes - gastos);
   const guardar = r2((vendas + devolucoes) * reserva(env));

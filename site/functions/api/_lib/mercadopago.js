@@ -66,6 +66,25 @@ export async function criaPreferencia(env, pedido, conta) {
   return { id: pref.id, url: pref.init_point };
 }
 
+// Preferência de pagamento de uma cota de patrocínio: sempre à vista (sem parcelamento).
+export async function criaPreferenciaPatrocinio(env, { id, titulo, valor, empresa, email, documento, responsavel }) {
+  const site = env.SITE_URL.replace(/\/$/, "");
+  const partes = String(responsavel || empresa).split(" ");
+  const corpo = {
+    items: [{ id: "patrocinio", title: titulo, quantity: 1, unit_price: valor, currency_id: "BRL" }],
+    payer: { name: partes[0], surname: partes.slice(1).join(" "), email, identification: { type: documento.length === 14 ? "CNPJ" : "CPF", number: documento } },
+    external_reference: "PAT-" + id,
+    notification_url: `${site}/api/webhook`,
+    back_urls: { success: `${site}/patrocinio/?p=${id}`, pending: `${site}/patrocinio/?p=${id}`, failure: `${site}/patrocinio/?p=${id}` },
+    auto_return: "approved",
+    statement_descriptor: "AME27",
+    payment_methods: { installments: 1, default_installments: 1 },
+    metadata: { patrocinio: id },
+  };
+  const pref = await mp(env, "/checkout/preferences", { method: "POST", body: JSON.stringify(corpo), headers: { "X-Idempotency-Key": "pat-" + id } });
+  return { id: pref.id, url: pref.init_point };
+}
+
 // Procura o pagamento em cada conta (o aviso do Mercado Pago não diz de qual conta ele é).
 export async function buscaPagamento(env, id, preferida) {
   const l = ordem(env, preferida);

@@ -45,7 +45,10 @@ CREATE TABLE IF NOT EXISTS contagens (dia TEXT NOT NULL, tipo TEXT NOT NULL, n I
 CREATE TABLE IF NOT EXISTS falhas (quando TEXT NOT NULL, onde TEXT NOT NULL, msg TEXT);
 
 -- fichas de interesse de patrocínio (página /patrocinio)
-CREATE TABLE IF NOT EXISTS patrocinios (id TEXT PRIMARY KEY, criado_em TEXT NOT NULL, dados TEXT NOT NULL, origem TEXT, situacao TEXT);
+CREATE TABLE IF NOT EXISTS patrocinios (id TEXT PRIMARY KEY, criado_em TEXT NOT NULL, dados TEXT NOT NULL, origem TEXT, situacao TEXT,
+  -- pagamento da cota pelo site (Mercado Pago, à vista)
+  cota TEXT, valor REAL, aceite TEXT, mp_preferencia TEXT, mp_pagamento TEXT, forma_pagamento TEXT, pago_em TEXT, valor_liquido REAL,
+  libera_em TEXT, conta TEXT, logo BLOB, logo_tipo TEXT);
 
 -- lembretes das camisas já enviados (um por pessoa e por tipo)
 CREATE TABLE IF NOT EXISTS lembretes (tipo TEXT NOT NULL, email TEXT NOT NULL, enviado_em TEXT NOT NULL, PRIMARY KEY (tipo, email));

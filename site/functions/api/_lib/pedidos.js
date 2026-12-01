@@ -4,6 +4,7 @@ import { pdfIngressos } from "./ingresso-pdf.js";
 import { emailsDoPedido, avisaVenda } from "./email.js";
 import { conteudoQR, agoraISO } from "./util.js";
 import { atualizaPlanilha } from "./planilha.js";
+import { aplicaPatrocinio } from "../patrocinio.js";
 
 // Guarda os erros para a organização (e eu) conseguirmos ver o que aconteceu.
 export async function registraFalha(env, onde, e) {
@@ -39,7 +40,7 @@ export async function logoClaro(env, base) {
 }
 
 // Quanto o Mercado Pago cobrou de taxa e quanto fica para a organização.
-function valores(pg) {
+export function valores(pg) {
   const bruto = Number(pg.transaction_amount) || 0;
   const det = pg.transaction_details || {};
   if (det.net_received_amount != null) {
@@ -123,6 +124,7 @@ export async function entrega(env, pedido, base) {
 
 export async function processaAviso(env, pagamentoId, base) {
   const pg = await buscaPagamento(env, pagamentoId);
+  if (String(pg.external_reference || "").startsWith("PAT-")) return aplicaPatrocinio(env, pg); // pagamento de cota de patrocínio
   return aplicaPagamento(env, pg, base);
 }
 
@@ -133,6 +135,14 @@ export async function confereDevolucoes(env, base) {
   for (const r of results) {
     try { const st = await sincroniza(env, r.id, base); if (st && st !== "pago") devolvidos++; } catch { /* segue para o próximo */ }
   }
+  // patrocínios pagos também
+  try {
+    const { results: pats } = await env.DB.prepare("SELECT id, mp_pagamento, conta FROM patrocinios WHERE situacao = 'pago' AND mp_pagamento IS NOT NULL").all();
+    for (const r of pats) {
+      try { const st = await aplicaPatrocinio(env, await buscaPagamento(env, r.mp_pagamento, r.conta)); if (st && st !== "pago") devolvidos++; } catch { /* segue */ }
+    }
+    return { conferidos: results.length + pats.length, devolvidos };
+  } catch { /* colunas novas ainda não criadas */ }
   return { conferidos: results.length, devolvidos };
 }
 

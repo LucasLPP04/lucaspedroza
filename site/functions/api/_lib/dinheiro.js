@@ -33,6 +33,14 @@ export async function movimentos(env) {
   } catch { return []; } // tabela ainda não criada
 }
 
+// Patrocínios pagos pelo site: o dinheiro está no Mercado Pago, como as vendas (mas sem reserva: não tem devolução)
+export async function patrociniosPagos(env) {
+  try {
+    const { results } = await env.DB.prepare("SELECT id, valor, valor_liquido, libera_em, conta FROM patrocinios WHERE situacao = 'pago'").all();
+    return results.map((r) => ({ id: r.id, patro: true, conta: r.conta || "Lucas", total: r.valor, valor_liquido: r.valor_liquido, valor_taxa: null, libera_em: r.libera_em }));
+  } catch { return []; } // colunas novas ainda não criadas
+}
+
 // As contas: vendas líquidas, reserva, o que já liberou, o que já foi retirado e o que ainda pode sair.
 export function resumo(env, pagos, movs) {
   const R = reserva(env), agora = new Date().toISOString();
@@ -43,7 +51,7 @@ export function resumo(env, pagos, movs) {
     const liquido = r2(v.reduce((s, x) => s + liq(x), 0));
     const aLiberar = r2(v.filter((x) => x.libera_em && x.libera_em > agora).reduce((s, x) => s + liq(x), 0));
     const retirado = r2(movs.filter((m) => m.tipo === "retirada" && (m.conta || "Lucas") === nome).reduce((s, m) => s + m.valor, 0));
-    const guardar = r2(liquido * R);
+    const guardar = r2(v.filter((x) => !x.patro).reduce((s, x) => s + liq(x), 0) * R); // reserva só sobre as vendas
     const pode = Math.max(0, r2(liquido - aLiberar - guardar - retirado));
     return { nome, vendas: v.length, liquido, aLiberar, guardar, retirado, pode, saldoMP: r2(liquido - retirado) };
   }).filter((c) => c.vendas || c.retirado || contas(env).some((x) => x.nome === c.nome));

@@ -230,6 +230,27 @@ button[type=submit]:hover { transform: translateY(-2px); box-shadow: 0 18px 30px
 button[disabled] { opacity: .6; cursor: default; transform: none !important; }
 .nota { margin-top: 14px; font-size: 13px; opacity: .72; text-align: center; }
 
+/* pagamento */
+.pagto { border-bottom: 0; }
+.pg-res { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 14px; padding: 18px 20px; border-radius: 18px; margin-bottom: 18px;
+  background: linear-gradient(140deg, var(--choc), #6a3b29); color: var(--beach); box-shadow: 0 18px 30px -20px rgba(30, 14, 8, .7); }
+.pg-res span { font-size: 14px; opacity: .85; } .pg-res b { font-weight: 500; }
+.pg-res strong { grid-row: span 2; font: 400 40px/1 var(--fd); -webkit-text-stroke: .02em currentColor; }
+.pg-res small { font-size: 12.5px; opacity: .7; }
+.ex-aviso { display: grid; grid-template-columns: 26px 1fr; gap: 14px; padding: 18px 20px; border-radius: 18px; margin-bottom: 18px; background: linear-gradient(140deg, #fbf1df, #f3dcc0); }
+.ex-aviso > svg { width: 22px; height: 30px; color: var(--gold); }
+.ex-aviso b { font-weight: 500; } .ex-aviso p { margin: 4px 0 12px; font-size: 14.5px; }
+.bt.zap { background: #1f9d55; color: #fff; height: 48px; font-size: 11.5px; }
+.bt.zap svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.6; }
+.bt.zap:hover { transform: translateY(-2px); }
+.arq input[type=file] { width: 100%; padding: 12px 14px; border: 1px dashed rgba(72, 40, 28, .35); border-radius: 14px; background: var(--beach); font: 400 14px var(--ft); color: var(--choc); }
+.acoes { display: flex; flex-direction: column; padding-top: 6px; }
+.bt.ln2 { margin-top: 10px; width: 100%; background: transparent; color: var(--choc); border: 1px solid rgba(72, 40, 28, .3); height: 50px; font-size: 11px; }
+.bt.ln2:hover { background: var(--beach); }
+#pago .bt { margin: 18px 6px 0; }
+#pago .bt.zap, .ok .bt.zap { background: #1f9d55; color: #fff; }
+.bt.zap { white-space: nowrap; padding: 0 20px; letter-spacing: .12em; }
+
 /* enviado */
 .ok { display: none; text-align: center; padding: 50px 10px 30px; }
 .ok.on { display: block; animation: sobe .8s var(--ease); }
@@ -462,11 +483,37 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <div class="chips" id="horarios"></div>
           <label class="fd"><span>Mensagem ou dúvida <i>(opcional)</i></span><textarea name="mensagem" rows="3"></textarea></label>
           <label class="ck"><input type="checkbox" name="aceite"><span>Autorizo o AME a entrar em contato comigo sobre a parceria. Os dados são usados só para isso, como explica a <a href="/#privacidade">política de privacidade</a> do site.</span></label>
+        </fieldset>
+        <fieldset class="pagto" id="pagto" hidden>
+          <h3 class="lg"><span class="n">05</span>Pagamento</h3>
+          <div class="pg-res"><span>Cota <b id="pgNome">Prata</b></span><strong id="pgValor">R$ 399</strong><small>à vista · Pix, cartão ou boleto</small></div>
+          <div class="ex-aviso" id="exAviso" hidden>
+            <svg class="star"><use href="#star2"/></svg>
+            <div><b>A Mais Excelente tem vagas limitadas e exclusividade de ramo.</b><p>Recomendamos falar com a gente no WhatsApp antes de pagar, para confirmar o espaço da mesa ou do estande.</p>
+            <a class="bt zap" id="zapAntes" href="https://wa.me/5571986384948" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.3L3.2 21l4.6-1.2A8.8 8.8 0 1 0 12 3.2z"/><path d="M8.8 8.4c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.6 2 2.6 2.4.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .4-.1 1-.5 1.4-.5.5-1.4.8-2.3.6-1.9-.5-4.3-2.6-5.2-4.6-.5-1-.5-2.1.2-3z"/></svg>Falar no WhatsApp</a></div>
+          </div>
+          <div class="two">
+            <label class="fd"><span>CNPJ ou CPF</span><input type="text" name="documento" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00"></label>
+            <label class="fd"><span>Nome da marca na divulgação <i>(opcional)</i></span><input type="text" name="divulgacao" placeholder="Como aparece no telão e no site"></label>
+          </div>
+          <label class="fd"><span>Site ou loja <i>(opcional, vira o link da sua logo)</i></span><input type="text" name="site" inputmode="url" autocapitalize="off" placeholder="www.sualoja.com.br"></label>
+          <label class="fd arq"><span>Logo da marca <i>(PNG transparente, SVG ou PDF, até 2 MB · se não tiver agora, envie depois pelo e-mail)</i></span><input type="file" name="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml,application/pdf"></label>
+          <label class="ck"><input type="checkbox" name="termo"><span>Li e aceito o <a href="/patrocinio/termo/" target="_blank" rel="noopener">termo de patrocínio</a>. Entendo que o pagamento é à vista e que <b>não há devolução em caso de desistência</b>.</span></label>
+        </fieldset>
+        <div class="acoes">
           <p class="erro" id="erro" role="alert"></p>
           <button class="bt" type="submit" id="bt">Enviar ficha <span class="ar">→</span></button>
+          <button class="bt ln2" type="button" id="soFicha" hidden>Prefiro conversar antes: só enviar a ficha</button>
           <p class="nota">Prefere falar direto? WhatsApp <a href="https://wa.me/5571986384948" target="_blank" rel="noopener">(71) 98638-4948</a> ou Instagram <a href="https://instagram.com/amexcelente" target="_blank" rel="noopener">@amexcelente</a>.</p>
-        </fieldset>
+        </div>
       </form>
+      <div class="ok" id="pago" role="status" hidden>
+        <div class="st"><svg class="star"><use href="#star2"/></svg></div>
+        <h3 id="pgT">Confirmando o pagamento…</h3>
+        <p id="pgP">Só um instante.</p>
+        <a class="bt zap" id="zapDepois" href="#" target="_blank" rel="noopener" hidden>Falar com a organização no WhatsApp</a>
+        <a class="bt" id="pgNovo" href="/patrocinio/#ficha" hidden>Tentar de novo</a>
+      </div>
       <div class="ok" id="ok" role="status">
         <div class="st"><svg class="star"><use href="#star2"/></svg></div>
         <h3>Ficha recebida!</h3>
@@ -517,14 +564,32 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
   // ficha
   var RAMOS = ["Moda / roupas", "Beleza / salão / estética", "Maquiagem", "Livraria / artigos cristãos", "Confeitaria / café / alimentação", "Flores / decoração", "Saúde (ótica, farmácia, clínica)", "Outro"];
+  var PRECO = { bronze: 199, prata: 399, excelente: 799 }, NOME = { bronze: "Bronze", prata: "Prata", excelente: "A Mais Excelente" };
+  var ZAP = "5571986384948";
   function chips(id, nome, lista) { document.getElementById(id).innerHTML = lista.map(function (v) { return '<label class="chip"><input type="checkbox" name="' + nome + '" value="' + v + '"><span>' + v + "</span></label>"; }).join(""); }
   chips("ramos", "ramos", RAMOS); chips("contatos", "contatos", ["WhatsApp", "Instagram", "E-mail", "Ligação"]); chips("horarios", "horarios", ["Manhã", "Tarde", "Noite"]);
-  var f = document.getElementById("f"), erro = document.getElementById("erro"), bt = document.getElementById("bt");
-  function cotaMuda() { var c = f.querySelector('input[name="cota"]:checked'); f.querySelector(".so-perso").hidden = !c || c.value !== "personalizado"; }
+  var f = document.getElementById("f"), erro = document.getElementById("erro"), bt = document.getElementById("bt"), so = document.getElementById("soFicha"), pagto = document.getElementById("pagto");
+  function zapLink(t) { return "https://wa.me/" + ZAP + "?text=" + encodeURIComponent(t); }
+  function cotaAtual() { var c = f.querySelector('input[name="cota"]:checked'); return c ? c.value : ""; }
+  function cotaMuda() {
+    var c = cotaAtual(), paga = !!PRECO[c];
+    f.querySelector(".so-perso").hidden = c !== "personalizado";
+    pagto.hidden = !paga; so.hidden = !paga;
+    bt.innerHTML = paga ? "Pagar R$ " + PRECO[c] + " à vista <span class=\"ar\">→</span>" : "Enviar ficha <span class=\"ar\">→</span>";
+    if (paga) { document.getElementById("pgNome").textContent = NOME[c]; document.getElementById("pgValor").textContent = "R$ " + PRECO[c]; }
+    document.getElementById("exAviso").hidden = c !== "excelente";
+    zapAntes();
+  }
+  function zapAntes() {
+    var emp = (f.empresa.value || "").trim();
+    document.getElementById("zapAntes").href = zapLink("Olá! " + (emp ? "Sou da " + emp + " e tenho" : "Tenho") + " interesse na cota A Mais Excelente do AME 27. Quero confirmar o espaço da mesa ou do estande antes de pagar.");
+  }
   f.addEventListener("change", function (e) {
     if (e.target.name === "cota") cotaMuda();
     if (e.target.name === "ramos" && e.target.value === "Outro") f.querySelector(".so-outro").hidden = !e.target.checked;
+    if (e.target.name === "logo" && e.target.files[0] && e.target.files[0].size > 2000000) { e.target.value = ""; mostra("A logo tem mais de 2 MB. Escolha um arquivo menor ou envie depois pelo e-mail.", e.target); }
   });
+  f.empresa.addEventListener("input", zapAntes);
   // "Quero a Prata" já marca a cota na ficha
   [].forEach.call(document.querySelectorAll("[data-cota]"), function (a) {
     a.addEventListener("click", function () {
@@ -539,12 +604,25 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     for (var i = 0; i < pat.length && j < d.length; i++) o += pat[i] === "#" ? d[j++] : pat[i];
     f.whatsapp.value = o;
   });
+  f.documento.addEventListener("input", function (e) {
+    if (e.inputType && e.inputType.indexOf("delete") === 0) return;
+    var d = f.documento.value.replace(/\D/g, "").slice(0, 14), pat = d.length > 11 ? "##.###.###/####-##" : "###.###.###-##", o = "", j = 0;
+    for (var i = 0; i < pat.length && j < d.length; i++) o += pat[i] === "#" ? d[j++] : pat[i];
+    f.documento.value = o;
+  });
   function marcados(nome) { return [].slice.call(f.querySelectorAll('input[name="' + nome + '"]:checked')).map(function (x) { return x.value; }); }
-  function mostra(t, campo) { erro.textContent = t; erro.classList.add("on"); if (campo) { if (campo.focus) campo.focus({ preventScroll: true }); campo.scrollIntoView({ block: "center", behavior: "smooth" }); } }
-  var TXT = bt.innerHTML;
-  f.addEventListener("submit", function (e) {
-    e.preventDefault(); erro.classList.remove("on");
-    var v = function (n) { return (f.elements[n].value || "").trim(); }, cota = f.querySelector('input[name="cota"]:checked');
+  function mostra(t, campo, zap) {
+    erro.innerHTML = ""; erro.appendChild(document.createTextNode(t));
+    if (zap) { var a = document.createElement("a"); a.href = zapLink("Olá! Tentei patrocinar o AME 27 pelo site e preciso de ajuda."); a.target = "_blank"; a.rel = "noopener"; a.textContent = " Falar no WhatsApp"; a.style.fontWeight = "500"; erro.appendChild(a); }
+    erro.classList.add("on"); if (campo) { if (campo.focus) campo.focus({ preventScroll: true }); campo.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  }
+  function cpfOK(c) { if (!/^\d{11}$/.test(c) || /^(\d)\1+$/.test(c)) return false; for (var t = 9; t < 11; t++) { var s = 0; for (var i = 0; i < t; i++) s += c[i] * (t + 1 - i); if (((s * 10) % 11) % 10 != c[t]) return false; } return true; }
+  function cnpjOK(c) { if (!/^\d{14}$/.test(c) || /^(\d)\1+$/.test(c)) return false; function dv(b) { var s = 0, w = b.length - 7; for (var i = 0; i < b.length; i++) { s += b[i] * w--; if (w < 2) w = 9; } var r = s % 11; return r < 2 ? 0 : 11 - r; } return dv(c.slice(0, 12)) == c[12] && dv(c.slice(0, 13)) == c[13]; }
+  function lerArquivo(file) { return new Promise(function (ok, nao) { if (!file) return ok(null); var r = new FileReader(); r.onload = function () { ok({ nome: file.name, tipo: file.type, base64: String(r.result).split(",")[1] }); }; r.onerror = nao; r.readAsDataURL(file); }); }
+  var TXT_SO = so.innerHTML;
+  function enviar(pagar) {
+    erro.classList.remove("on");
+    var v = function (n) { return (f.elements[n].value || "").trim(); }, cota = cotaAtual();
     if (v("empresa").length < 2) return mostra("Informe o nome da empresa.", f.empresa);
     if (v("responsavel").split(/\s+/).filter(function (w) { return w.length > 1; }).length < 2) return mostra("Informe o nome completo de quem é responsável.", f.responsavel);
     if (v("whatsapp").replace(/\D/g, "").length < 10) return mostra("Informe o WhatsApp com DDD.", f.whatsapp);
@@ -552,18 +630,54 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     if (v("cidade").length < 2) return mostra("Informe a cidade.", f.cidade);
     if (!cota) return mostra("Escolha como quer participar.", document.getElementById("opc"));
     if (!f.aceite.checked) return mostra("Para enviar, marque a autorização de contato.", f.aceite);
+    pagar = pagar && !!PRECO[cota];
+    if (pagar) {
+      var doc = v("documento").replace(/\D/g, "");
+      if (!(doc.length === 11 ? cpfOK(doc) : cnpjOK(doc))) return mostra("Confira o CNPJ ou CPF da empresa.", f.documento);
+      if (!f.termo.checked) return mostra("Para pagar, leia e aceite o termo de patrocínio.", f.termo);
+    }
     var corpo = { empresa: v("empresa"), responsavel: v("responsavel"), whatsapp: v("whatsapp"), instagram: v("instagram"), email: v("email"), cidade: v("cidade"),
-      ramos: marcados("ramos"), ramoOutro: v("ramoOutro"), vende: v("vende"), cota: cota.value, permuta: v("permuta"),
+      ramos: marcados("ramos"), ramoOutro: v("ramoOutro"), vende: v("vende"), cota: cota, permuta: v("permuta"),
       contatos: marcados("contatos"), horarios: marcados("horarios"), mensagem: v("mensagem"), aceite: true };
-    bt.disabled = true; bt.textContent = "Enviando…";
-    fetch("/api/patrocinio", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) })
+    var botao = pagar ? bt : so, antes = botao.innerHTML;
+    bt.disabled = so.disabled = true; botao.textContent = pagar ? "Abrindo o Mercado Pago…" : "Enviando…";
+    var pronto = pagar ? lerArquivo(f.logo.files[0]).then(function (logo) { corpo.pagar = true; corpo.documento = v("documento"); corpo.divulgacao = v("divulgacao"); corpo.site = v("site"); corpo.termo = true; corpo.logo = logo; }) : Promise.resolve();
+    function falha(t, zap) { bt.disabled = so.disabled = false; botao.innerHTML = antes; mostra(t, null, zap); }
+    pronto.then(function () { return fetch("/api/patrocinio", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }); })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (j) {
+        if (j.ok && j.url) { location.href = j.url; return; }
         if (j.ok) { f.style.display = "none"; document.getElementById("ok").classList.add("on"); document.getElementById("ficha").scrollIntoView({ behavior: "smooth" }); return; }
-        bt.disabled = false; bt.innerHTML = TXT; mostra(j.erro || "Não deu para enviar agora. Tente de novo em instantes.");
+        falha(j.erro || "Não deu para enviar agora. Tente de novo em instantes.", j.whatsapp);
       })
-      .catch(function () { bt.disabled = false; bt.innerHTML = TXT; mostra("Sem conexão. Confira a internet e tente de novo."); });
-  });
+      .catch(function () { falha("Sem conexão. Confira a internet e tente de novo."); });
+  }
+  f.addEventListener("submit", function (e) { e.preventDefault(); enviar(true); });
+  so.addEventListener("click", function () { enviar(false); });
+  cotaMuda();
+
+  // volta do Mercado Pago: /patrocinio/?p=CÓDIGO
+  var pid = (location.search.match(/[?&]p=(P[A-Z0-9]{7})/) || [])[1];
+  if (pid) {
+    f.style.display = "none"; var box = document.getElementById("pago"); box.hidden = false; box.classList.add("on");
+    setTimeout(function () { document.getElementById("ficha").scrollIntoView(); }, 300);
+    var tent = 0;
+    (function consulta() {
+      fetch("/api/patrocinio?id=" + pid).then(function (r) { return r.json(); }).then(function (j) {
+        var T = document.getElementById("pgT"), P = document.getElementById("pgP");
+        if (j.situacao === "pago") {
+          T.textContent = "Patrocínio confirmado!";
+          P.textContent = j.empresa + " agora faz parte do AME 27 com a cota " + j.nomeCota + ". O recibo e os próximos passos foram enviados para o seu e-mail.";
+          if (j.whatsapp) { var z = document.getElementById("zapDepois"); z.href = j.whatsapp; z.hidden = false; P.textContent += " Como a sua cota tem mesa ou estande e momento no palco, fale com a gente para combinar."; }
+          return;
+        }
+        if ((j.situacao === "aguardando" || !j.situacao) && tent++ < 8) { T.textContent = "Confirmando o pagamento…"; P.textContent = "Isso leva alguns segundos."; return setTimeout(consulta, 3000); }
+        if (j.situacao === "aguardando") { T.textContent = "Pagamento em processamento"; P.textContent = "Se você pagou com boleto, a aprovação pode levar até 3 dias úteis. Assim que for aprovado, o recibo chega no seu e-mail."; return; }
+        T.textContent = "Pagamento não concluído"; P.textContent = "O pagamento não foi finalizado. Você pode tentar de novo ou falar com a gente no WhatsApp.";
+        document.getElementById("pgNovo").hidden = false;
+      }).catch(function () { if (tent++ < 8) setTimeout(consulta, 3000); });
+    })();
+  }
 
   // botão flutuante some no topo e na ficha
   var dock = document.getElementById("dock"), hero = document.querySelector(".hero"), ficha = document.getElementById("ficha");
