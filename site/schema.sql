@@ -17,7 +17,9 @@ CREATE TABLE IF NOT EXISTS pedidos (
   erro_email TEXT,
   origem TEXT,                               -- código embaralhado da origem do pedido (limite contra abuso)
   valor_taxa REAL,                           -- taxa cobrada pelo Mercado Pago
-  valor_liquido REAL                         -- o que fica para a organização
+  valor_liquido REAL,                        -- o que fica para a organização
+  conta TEXT,                                -- conta do Mercado Pago em que a venda caiu (Lucas, Sara)
+  libera_em TEXT                             -- quando o dinheiro fica disponível no Mercado Pago
 );
 CREATE INDEX IF NOT EXISTS pedidos_origem ON pedidos(origem, criado_em);
 
@@ -46,3 +48,9 @@ CREATE TABLE IF NOT EXISTS patrocinios (id TEXT PRIMARY KEY, criado_em TEXT NOT 
 
 -- lembretes das camisas já enviados (um por pessoa e por tipo)
 CREATE TABLE IF NOT EXISTS lembretes (tipo TEXT NOT NULL, email TEXT NOT NULL, enviado_em TEXT NOT NULL, PRIMARY KEY (tipo, email));
+
+-- dinheiro: retiradas do Mercado Pago, gastos (com a nota fiscal) e outras entradas (painel, parte Dinheiro)
+CREATE TABLE IF NOT EXISTS movimentos (
+  id TEXT PRIMARY KEY, criado_em TEXT NOT NULL, data TEXT NOT NULL, tipo TEXT NOT NULL, valor REAL NOT NULL,
+  descricao TEXT NOT NULL, categoria TEXT, fornecedor TEXT, forma TEXT, conta TEXT, quem TEXT,
+  nota_nome TEXT, nota_tipo TEXT, nota BLOB, apagado_em TEXT);

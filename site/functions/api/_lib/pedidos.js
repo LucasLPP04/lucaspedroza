@@ -1,5 +1,5 @@
 // Guarda os pedidos no banco (Cloudflare D1) e entrega os ingressos quando o pagamento é aprovado.
-import { buscaPagamento, pagamentosDoPedido } from "./mercadopago.js";
+import { buscaPagamento, pagamentosDoPedido, nomeContaAtual } from "./mercadopago.js";
 import { pdfIngressos } from "./ingresso-pdf.js";
 import { emailsDoPedido, avisaVenda } from "./email.js";
 import { conteudoQR, agoraISO } from "./util.js";
@@ -11,8 +11,8 @@ export async function registraFalha(env, onde, e) {
 
 export async function salvaPedido(env, pedido) {
   const stmts = [
-    env.DB.prepare(`INSERT INTO pedidos (id, criado_em, status, total, n_ingressos, camisas, entrega, comprador, novidades, origem) VALUES (?, ?, 'pendente', ?, ?, ?, ?, ?, ?, ?)`)
-      .bind(pedido.id, agoraISO(), pedido.total, pedido.ingressos.length, JSON.stringify(pedido.camisas), pedido.entrega, JSON.stringify(pedido.comprador), pedido.novidades ? 1 : 0, pedido.origem || null),
+    env.DB.prepare(`INSERT INTO pedidos (id, criado_em, status, total, n_ingressos, camisas, entrega, comprador, novidades, origem, conta) VALUES (?, ?, 'pendente', ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(pedido.id, agoraISO(), pedido.total, pedido.ingressos.length, JSON.stringify(pedido.camisas), pedido.entrega, JSON.stringify(pedido.comprador), pedido.novidades ? 1 : 0, pedido.origem || null, nomeContaAtual(env)),
   ];
   for (const i of pedido.ingressos)
     stmts.push(env.DB.prepare(`INSERT INTO ingressos (codigo, pedido_id, nome, cpf, nasc, tel, email) VALUES (?, ?, ?, ?, ?, ?, ?)`).bind(i.codigo, pedido.id, i.nome, i.cpf, i.nasc, i.tel, i.email));
@@ -70,8 +70,12 @@ export async function aplicaPagamento(env, pagamento, base) {
     }
     // só um aviso consegue passar o pedido para "pago": os outros param aqui
     const v = valores(pagamento);
-    const r = await env.DB.prepare("UPDATE pedidos SET status = 'pago', mp_pagamento = ?, mp_status = ?, forma_pagamento = ?, pago_em = ?, valor_taxa = ?, valor_liquido = ? WHERE id = ? AND status != 'pago'")
-      .bind(String(pagamento.id), pagamento.status, pagamento.payment_type_id || null, agoraISO(), v.taxa, v.liquido, id).run();
+    const r = await env.DB.prepare("UPDATE pedidos SET status = 'pago', mp_pagamento = ?, mp_status = ?, forma_pagamento = ?, pago_em = ?, valor_taxa = ?, valor_liquido = ?, conta = ? WHERE id = ? AND status != 'pago'")
+      .bind(String(pagamento.id), pagamento.status, pagamento.payment_type_id || null, agoraISO(), v.taxa, v.liquido, pagamento._conta || pedido.conta || nomeContaAtual(env), id).run();
+    // quando o dinheiro fica disponível para retirar no Mercado Pago (cartão demora mais que Pix)
+    if (pagamento.money_release_date) {
+      try { await env.DB.prepare("UPDATE pedidos SET libera_em = ? WHERE id = ?").bind(new Date(pagamento.money_release_date).toISOString(), id).run(); } catch { /* coluna nova: nunca atrapalha */ }
+    }
     if (r.meta && r.meta.changes === 1) {
       await entrega(env, { ...pedido, status: "pago" }, base);
       // aviso para a organização (nunca atrapalha a entrega do ingresso)
@@ -133,12 +137,12 @@ export async function sincroniza(env, id, base) {
   const pedido = await lePedido(env, id);
   if (!pedido) return null;
   if (pedido.status === "pago" && pedido.mp_pagamento) {
-    const pg = await buscaPagamento(env, pedido.mp_pagamento);
+    const pg = await buscaPagamento(env, pedido.mp_pagamento, pedido.conta);
     const st = (await aplicaPagamento(env, pg, base)) || "pago";
     if (st === "pago" && !pedido.emails_em) await entrega(env, pedido, base); // o e-mail falhou antes: tenta de novo
     return st;
   }
-  const lista = await pagamentosDoPedido(env, id);
+  const lista = await pagamentosDoPedido(env, id, pedido.conta);
   let st = pedido.status;
   const aprovado = lista.find((x) => x.status === "approved");
   if (aprovado) return aplicaPagamento(env, aprovado, base);

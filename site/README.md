@@ -119,3 +119,24 @@ ficha de patrocínio, separados por vírgula.
 
 - Datas da retirada das camisas (aparecem marcadas em rosa) e o lembrete automático por e-mail antes da retirada.
 - Publicação: o painel da Cloudflare recebe o `entrega/site-ame.zip` gerado por `site/empacotar.sh`.
+
+## Dinheiro (painel, parte "Dinheiro")
+
+- Mostra quanto pode ser retirado do Mercado Pago: valor líquido das vendas, menos a reserva
+  (`RESERVA_PCT`, padrão 10%, fica sempre no Mercado Pago para devoluções), menos o que ainda não
+  liberou (cartão) e menos o que já foi retirado.
+- Registra retiradas, gastos (com foto ou PDF da nota fiscal) e outras entradas. Cada registro manda
+  um e-mail para `NOTIFICAR`, com a nota em anexo. Planilha em `/painel?tipo=dinheiro`.
+- Tabela `movimentos` (migracao-6.sql).
+
+## Trocar a conta do Mercado Pago (ex.: para a conta da Sara)
+
+1. Na conta nova: chave Pix cadastrada e credenciais de produção da aplicação (Checkout Pro).
+2. Secrets no Cloudflare Pages:
+   - `MP_ACCESS_TOKEN_ANTIGO` = a chave da conta atual (para conferir devoluções das vendas antigas)
+   - `MP_CONTA_ANTIGA_NOME` = `Lucas`
+   - `MP_ACCESS_TOKEN` = a chave da conta nova
+   - `MP_CONTA_NOME` = `Sara`
+3. Subir o zip de novo para valer. As vendas novas caem na conta nova; cada pedido guarda a conta
+   (coluna `conta`) e o painel separa o dinheiro por conta.
+

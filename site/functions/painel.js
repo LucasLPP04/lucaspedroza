@@ -3,7 +3,10 @@
 //   GET  /painel?tipo=pedidos     planilha: um pedido por linha, com taxa e valor líquido
 //   GET  /painel?tipo=ingressos   planilha: uma pessoa por linha
 //   GET  /painel?tipo=camisas     planilha: uma camisa por linha
+//   GET  /painel?tipo=dinheiro    planilha: gastos, retiradas e entradas, com o resumo
+//   GET  /painel?nota=ID          a nota fiscal de um gasto
 //   POST /painel  acao=entrar | sair | teste (envia um ingresso de teste) | reenviar (id do pedido)
+//                 mov (registra gasto, retirada ou entrada) | apagar-mov (id)
 import { lePedido, entrega, logoClaro, confereDevolucoes } from "./api/_lib/pedidos.js";
 import { pacotes } from "./api/_lib/regras.js";
 import { brl, novoId, conteudoQR } from "./api/_lib/util.js";
@@ -11,6 +14,7 @@ import { pdfIngressos } from "./api/_lib/ingresso-pdf.js";
 import { emailsDoPedido, envia, moldura, organizacao } from "./api/_lib/email.js";
 import { LEMBRETES } from "./api/lembretes.js";
 import { COTAS } from "./api/patrocinio.js";
+import { movimentos, secaoHtml, registra, apaga, nota, planilha, ESTILO_DINHEIRO, SCRIPT_DINHEIRO } from "./api/_lib/dinheiro.js";
 import { logado, senhaCerta, entra, sai, telaSenha, lerFormulario, esc, ESTILO } from "./api/_lib/sessao.js";
 
 const cel = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
@@ -29,6 +33,7 @@ function baixa(nome, linhas) {
 export async function onRequestGet({ request, env }) {
   if (!(await logado(request, env, "adm"))) return telaSenha({ titulo: "Painel de vendas", acao: "/painel" });
   const url = new URL(request.url);
+  if (url.searchParams.get("nota")) return nota(env, url.searchParams.get("nota"));
   return painel(env, url.searchParams.get("tipo"), url.searchParams.get("msg"));
 }
 
@@ -72,6 +77,15 @@ export async function onRequestPost({ request, env }) {
     const r = await confereDevolucoes(env, request.url);
     return volta(`${r.conferidos} venda(s) conferida(s) no Mercado Pago. ${r.devolvidos ? r.devolvidos + " devolvida(s) ou cancelada(s) foram atualizadas." : "Nenhuma devolução nova."}`);
   }
+  if (acao === "mov") {
+    try {
+      const { results: pagos } = await env.DB.prepare("SELECT * FROM pedidos WHERE status = 'pago'").all();
+      return volta(await registra(env, f, pagos), "dinheiro");
+    } catch (e) {
+      return volta("Não deu para registrar: " + String(e.message || e).slice(0, 200), "dinheiro");
+    }
+  }
+  if (acao === "apagar-mov") return volta(await apaga(env, f.get("id")), "dinheiro");
   if (acao === "reenviar") {
     const p = await lePedido(env, String(f.get("id") || "").trim().toUpperCase());
     if (!p || p.status !== "pago") return volta("Pedido não encontrado ou não pago.");
@@ -81,8 +95,8 @@ export async function onRequestPost({ request, env }) {
   return volta("");
 }
 
-function volta(msg) {
-  return new Response(null, { status: 303, headers: { Location: "/painel" + (msg ? "?msg=" + encodeURIComponent(msg) : ""), "Cache-Control": "no-store" } });
+function volta(msg, ancora) {
+  return new Response(null, { status: 303, headers: { Location: "/painel" + (msg ? "?msg=" + encodeURIComponent(msg) : "") + (ancora ? "#" + ancora : ""), "Cache-Control": "no-store" } });
 }
 
 async function painel(env, tipo, msg) {
@@ -91,6 +105,8 @@ async function painel(env, tipo, msg) {
   const { results: ings } = await env.DB.prepare("SELECT i.* FROM ingressos i JOIN pedidos p ON p.id = i.pedido_id WHERE p.status = 'pago' ORDER BY i.nome COLLATE NOCASE").all();
   const porPedido = Object.fromEntries(pagos.map((p) => [p.id, p]));
 
+  const movs = await movimentos(env);
+  if (tipo === "dinheiro") return baixa("ame27-dinheiro.csv", planilha(env, pagos, movs));
   if (tipo === "patrocinios") {
     const { results } = await env.DB.prepare("SELECT * FROM patrocinios ORDER BY criado_em").all();
     const linhas = [["Ficha", "Enviada em", "Empresa", "Responsável", "WhatsApp", "Instagram", "E-mail", "Cidade", "Ramo", "O que vende", "Participação", "Permuta", "Falar por", "Horário", "Mensagem"]];
@@ -186,7 +202,7 @@ th{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
 .wrap{overflow-x:auto}.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .aviso{background:var(--pink);padding:12px 14px;margin:0 0 18px;font-size:14px}.ok{background:#E3EFDF}
 .lin{display:flex;gap:8px;margin-top:8px}.lin input{flex:1}.lin button{flex:none}
-.scroll{max-height:520px;overflow:auto}
+.scroll{max-height:520px;overflow:auto}${ESTILO_DINHEIRO}
 </style></head><body><main>
 <div class="top"><div><span class="k">AME 27 · painel da organização</span><h1>Vendas</h1></div><form method="post"><input type="hidden" name="acao" value="sair"><button>Sair</button></form></div>
 <div class="sub">Atualizado em ${esc(quando(new Date().toISOString()))}. Recarregue a página para ver as vendas novas.</div>
@@ -203,6 +219,7 @@ ${erros.length ? `<p class="aviso">${erros.length} pedido(s) pago(s) com falha n
 <div class="c"><small>Aguardando pagamento (ex.: boleto)</small><b>${pend.length}</b><small>${brl(soma(pend, (p) => p.total))}</small></div>
 <div class="c"><small>Devolvidos ou cancelados</small><b>${reemb.length}</b><small>${brl(soma(reemb, (p) => p.total))}</small></div>
 </div>
+${secaoHtml(env, pagos, movs)}
 <h2>Funil de vendas</h2><p class="sub" style="margin:0 0 8px">Visitas e aberturas do pedido são contadas sem identificar ninguém.</p>
 <div class="wrap"><table><tr><th>Etapa</th><th class="r">Pessoas</th><th class="r">Passaram</th></tr>${funil}</table></div>
 <h2>Não concluíram a compra (${naoConcluiram.length})</h2><p class="sub" style="margin:0 0 8px">Foram até o Mercado Pago e não pagaram (há mais de 30 minutos), ou tiveram o pagamento recusado.</p>
@@ -232,6 +249,7 @@ ${Object.entries(porForma).map(([fm, x]) => `<tr><td>${esc(fm)}</td><td class="r
 <script>
 var b=document.getElementById("busca"),rs=[].slice.call(document.querySelectorAll("#tIng tr[data-b]"));
 b.addEventListener("input",function(){var q=b.value.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim();rs.forEach(function(r){r.style.display=!q||r.getAttribute("data-b").indexOf(q)>=0?"":"none";});});
+${SCRIPT_DINHEIRO}
 </script></body></html>`;
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }
