@@ -94,6 +94,39 @@ a { color: inherit; }
 .wcard p { margin: 8px 0 0; font-weight: 300; font-size: 15px; opacity: .85; }
 .wcard::after { content: ""; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, rgba(243, 201, 213, .55), transparent 70%); }
 
+/* cartão principal: Instagram, com um story de exemplo */
+.wcard.big { display: grid; gap: 26px; background: linear-gradient(150deg, #fff 0%, var(--paper) 50%, #f8e3ea 100%); }
+.wcard.big b { font-size: 32px; }
+.wcard.big p { font-size: 16px; max-width: 46ch; }
+.ig2 { display: inline-flex; gap: 8px; margin-top: 16px; font: 500 12px/1 var(--ft); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 6px; }
+.ig2 .ar { transition: transform .4s var(--ease); } .ig2:hover .ar { transform: translateX(4px); }
+.story { position: relative; justify-self: center; width: 220px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; color: var(--beach); display: flex; flex-direction: column;
+  background: radial-gradient(90% 60% at 30% 25%, #b8607a 0%, transparent 70%), radial-gradient(80% 60% at 80% 85%, var(--gold) 0%, transparent 70%), var(--choc);
+  box-shadow: 0 30px 50px -26px rgba(30, 14, 8, .7), 0 0 0 6px #fff, 0 0 0 7px rgba(72, 40, 28, .12); transform: rotate(3deg); animation: flutua 6s ease-in-out infinite alternate; }
+@keyframes flutua { to { transform: rotate(-2deg) translateY(-8px); } }
+.sbar { display: flex; gap: 4px; padding: 10px 10px 0; }
+.sbar i { flex: 1; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .35); overflow: hidden; position: relative; }
+.sbar i::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; animation: barra 9s linear infinite; }
+.sbar i:nth-child(1)::after { animation-name: b1; } .sbar i:nth-child(2)::after { animation-name: b2; } .sbar i:nth-child(3)::after { animation-name: b3; }
+@keyframes b1 { 0% { transform: scaleX(0); } 33%, 100% { transform: scaleX(1); } }
+@keyframes b2 { 0%, 33% { transform: scaleX(0); } 66%, 100% { transform: scaleX(1); } }
+@keyframes b3 { 0%, 66% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+.shead { display: grid; grid-template-columns: 26px 1fr; column-gap: 8px; align-items: center; padding: 10px 12px; font-size: 11px; line-height: 1.2; }
+.sav { grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; background: var(--beach); display: grid; place-items: center; box-shadow: 0 0 0 2px var(--pink); }
+.sav img { width: 18px; height: 18px; }
+.wcard.big .shead b { font: 500 11px/1.2 var(--ft); -webkit-text-stroke: 0; display: block; }
+.shead small { font-size: 9.5px; opacity: .75; }
+.sbody { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; position: relative; padding: 0 14px; }
+.sbody .lbl { font-size: 8.5px; color: var(--pink); }
+.sbody strong { font-size: 34px; line-height: .95; font-weight: 400; animation: pulsaMarca 3s ease-in-out infinite; }
+@keyframes pulsaMarca { 50% { transform: scale(1.06); } }
+.sbody em { font-style: normal; font-size: 10px; letter-spacing: .2em; opacity: .8; }
+.sbody .star { position: absolute; color: var(--pink); animation: twinkle 4s ease-in-out infinite; }
+.sbody .s1 { width: 22px; height: 30px; left: 16px; top: 18%; } .sbody .s2 { width: 14px; height: 19px; right: 20px; bottom: 26%; animation-delay: -2s; color: var(--gold2); }
+.sfoot { display: flex; align-items: center; gap: 10px; padding: 0 12px 14px; }
+.sfoot span { flex: 1; height: 30px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 99px; font-size: 10px; display: flex; align-items: center; padding: 0 12px; opacity: .85; }
+.sfoot svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.6; }
+
 /* ===== cotas */
 .cotasSec { position: relative; margin-top: 70px; padding: 84px 0 90px; background: radial-gradient(90% 60% at 10% 0%, #5a3122, var(--choc) 50%, var(--choc2)); color: var(--beach); overflow: hidden; isolation: isolate; }
 .cotasSec .k { color: var(--pink); }
@@ -222,6 +255,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .hero { padding: 34px 0 120px; }
   .hero .k { margin-top: 90px; }
   .why { grid-template-columns: repeat(3, 1fr); }
+  .wcard.big { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; padding: 34px 40px; }
+  .story { width: 230px; }
   .tiers { grid-template-columns: 1fr 1fr; }
   .tier.top { grid-column: 1 / -1; }
   .perso { grid-template-columns: 1fr auto; padding: 30px 34px; }
@@ -281,12 +316,27 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <section class="sec">
   <div class="wrap">
-    <span class="lbl k rv">Por que patrocinar</span>
-    <h2 class="disp rv">Onde sua marca encontra quem ela quer alcançar.</h2>
+    <span class="lbl k rv">Visibilidade</span>
+    <h2 class="disp rv">Sua marca vista por quem acompanha o AME.</h2>
+    <p class="sub rv">O AME 27 não acontece só no dia 20 de março. São meses de divulgação nas redes, e cada participante leva o evento para o próprio perfil.</p>
     <div class="why">
-      <div class="wcard rv"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.6-.3 4.4 1.2 5 4.3"/></svg></span><b>Mulheres, a tarde toda</b><p>Cinco horas de evento, com atenção de verdade. Não é um anúncio que passa: é presença.</p></div>
-      <div class="wcard rv" style="--d:.1s"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4z"/><path d="M2.5 6h19v3h-19zM12 6v14"/><path d="M12 6c-1.5-3-5-3.4-5-1.3C7 6 10 6 12 6c2 0 5 0 5-1.3C17 2.6 13.5 3 12 6z"/></svg></span><b>Na mão de cada uma</b><p>O kit das congressistas leva o cupom, o cartão ou o brinde da sua marca para casa.</p></div>
-      <div class="wcard rv" style="--d:.2s"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="#48281C"/></svg></span><b>Antes, durante e depois</b><p>Instagram e site do AME antes do evento, telão e palco no dia, e um relatório com fotos depois.</p></div>
+      <div class="wcard big rv">
+        <div class="wtx">
+          <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="#48281C"/></svg></span>
+          <b>No Instagram do AME</b>
+          <p>Até o dia do evento, o @amexcelente publica divulgação, contagem regressiva e apresentações das palestrantes. Sua marca entra nesse conteúdo, para quem segue o evento e para quem recebe os compartilhamentos.</p>
+          <a class="ig2" href="https://instagram.com/amexcelente" target="_blank" rel="noopener">Ver o @amexcelente <span class="ar">→</span></a>
+        </div>
+        <div class="story" aria-hidden="true">
+          <div class="sbar"><i></i><i></i><i></i></div>
+          <div class="shead"><span class="sav"><img src="/icon.svg" alt=""></span><b>amexcelente</b><small>Patrocinado</small></div>
+          <div class="sbody"><svg class="star s1"><use href="#star2"/></svg><svg class="star s2"><use href="#star2"/></svg><span class="lbl">Apresentando</span><strong class="disp">Sua marca<br>aqui</strong><em>AME 27 · 20.03</em></div>
+          <div class="sfoot"><span>Enviar mensagem</span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+        </div>
+      </div>
+      <div class="wcard rv" style="--d:.08s"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></span><b>Compartilhada pelas participantes</b><p>Participantes, palestrantes e convidadas postam o AME nas próprias redes. O telão, o palco e as mesas aparecem nas fotos e nos stories delas, e a sua marca vai junto.</p></div>
+      <div class="wcard rv" style="--d:.16s"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></span><b>No site oficial</b><p>Todo ingresso e camisa é vendido em amaisexcelente.com.br. Quem compra passa pela seção de patrocinadoras, com a sua logo e o link para a sua loja.</p></div>
+      <div class="wcard rv" style="--d:.24s"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4z"/><path d="M2.5 6h19v3h-19zM12 6v14"/><path d="M12 6c-1.5-3-5-3.4-5-1.3C7 6 10 6 12 6c2 0 5 0 5-1.3C17 2.6 13.5 3 12 6z"/></svg></span><b>E no dia, de perto</b><p>Uma tarde inteira com mulheres de Camaçari e região, com o cupom, o cartão ou o brinde da sua marca no kit de cada uma.</p></div>
     </div>
   </div>
 </section>
