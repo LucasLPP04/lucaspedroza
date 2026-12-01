@@ -6,7 +6,15 @@ import { avisaOrganizacao, envia, moldura, p, esc } from "./_lib/email.js";
 import { registraFalha } from "./_lib/pedidos.js";
 
 export const RAMOS = ["Moda / roupas", "Beleza / salão / estética", "Maquiagem", "Livraria / artigos cristãos", "Confeitaria / café / alimentação", "Flores / decoração", "Saúde (ótica, farmácia, clínica)", "Outro"];
-export const COTAS = { bronze: "Bronze: logo no telão e no Instagram do AME", prata: "Prata: tudo do Bronze + brinde no kit da congressista", ouro: "Ouro: tudo do Prata + estande no evento e menção no palco", permuta: "Permuta: produtos ou serviços em vez de dinheiro", conversar: "Ainda não sei: quero conversar primeiro" };
+export const COTAS = {
+  bronze: "Bronze · R$ 199: logo no telão, logo no site e agradecimento nos stories",
+  prata: "Prata · R$ 399: tudo do Bronze + story da marca, kit das congressistas, sorteio no palco e destaque no site",
+  excelente: "A Mais Excelente · R$ 799: tudo do Prata + mesa ou estande, momento no palco, post colaborativo e exclusividade do ramo",
+  personalizado: "Personalizada: proposta própria (produtos, serviços ou valor acima de R$ 800)",
+  conversar: "Ainda não sei: quero conversar primeiro",
+  // nomes antigos, para fichas enviadas antes da mudança
+  ouro: "Ouro (cota antiga)", permuta: "Permuta (cota antiga)",
+};
 const CONTATOS = ["WhatsApp", "Instagram", "E-mail", "Ligação"];
 const HORARIOS = ["Manhã", "Tarde", "Noite"];
 
@@ -72,7 +80,7 @@ export function resumoHtml(env, f, id) {
     linha("Instagram", f.instagram ? `<a href="https://instagram.com/${encodeURIComponent(f.instagram)}" style="color:#48281C">@${esc(f.instagram)}</a>` : "") +
     linha("E-mail", esc(f.email)) + linha("Cidade", esc(f.cidade)) +
     linha("Ramo", esc([...f.ramos.filter((r) => r !== "Outro"), f.ramos.includes("Outro") ? "Outro: " + (f.ramoOutro || "—") : ""].filter(Boolean).join(", "))) +
-    linha("O que vende", esc(f.vende)) + linha("Participação", `<b>${esc(COTAS[f.cota])}</b>`) + linha("Permuta", esc(f.permuta)) +
+    linha("O que vende", esc(f.vende)) + linha("Participação", `<b>${esc(COTAS[f.cota])}</b>`) + linha("Proposta", esc(f.permuta)) +
     linha("Falar por", esc(f.contatos.join(", "))) + linha("Horário", esc(f.horarios.join(", "))) + linha("Mensagem", esc(f.mensagem)) +
     `</table>` + p(`Responda este e-mail para falar direto com ${esc(f.responsavel.split(" ")[0])}. Ficha ${esc(id)} · <a href="${site}/painel" style="color:#48281C">abrir o painel</a>`);
 }

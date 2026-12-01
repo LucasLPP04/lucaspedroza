@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Patrocine o AME 27</title>
-<meta name="description" content="Ficha de interesse de patrocínio do AME 27, A Mais Excelente: 20 de março de 2027, em Vila de Abrantes, Camaçari-BA.">
+<meta name="description" content="Coloque sua marca no AME 27, A Mais Excelente: 20 de março de 2027, em Vila de Abrantes, Camaçari-BA. Cotas a partir de R$ 199.">
 <meta name="theme-color" content="#48281C">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="AME · A Mais Excelente">
 <meta property="og:title" content="Patrocine o AME 27">
-<meta property="og:description" content="Coloque sua marca no AME 27: 20 de março de 2027, em Vila de Abrantes, Camaçari-BA. Preencha a ficha de interesse.">
+<meta property="og:description" content="Sua marca no telão, no palco, no kit e no Instagram do AME 27. Cotas a partir de R$ 199.">
 <meta property="og:url" content="https://amaisexcelente.com.br/patrocinio">
 <meta property="og:image" content="https://amaisexcelente.com.br/og-ame3.jpg">
 <meta property="og:image:secure_url" content="https://amaisexcelente.com.br/og-ame3.jpg">
@@ -25,179 +25,463 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&display=swap">
 <style>
-:root { --choc: #48281C; --beach: #F5F1E6; --paper: #FBF8F2; --pink: #F3C9D5; --gold: #C49A45; --line: rgba(72, 40, 28, .18);
-  --fd: "Italiana", "Didot", Georgia, serif; --ft: "Jost", "Futura", Arial, sans-serif; --ease: cubic-bezier(.2, .7, .1, 1); }
+:root { --choc: #48281C; --choc2: #2E1810; --beach: #F5F1E6; --paper: #FBF8F2; --pink: #F3C9D5; --gold: #C49A45; --gold2: #E6C98A; --line: rgba(72, 40, 28, .16);
+  --fd: "Italiana", "Didot", Georgia, serif; --ft: "Jost", "Futura", Arial, sans-serif; --ease: cubic-bezier(.2, .7, .1, 1); --w: 1120px; }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 html, body { margin: 0; overflow-x: clip; }
 body { background: var(--beach); color: var(--choc); font: 400 16px/1.6 var(--ft); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
+[hidden] { display: none !important; }
 .disp { font-family: var(--fd); font-weight: 400; -webkit-text-stroke: .022em currentColor; }
 .lbl { font: 500 11px/1.3 var(--ft); letter-spacing: .26em; text-transform: uppercase; }
+.wrap { max-width: var(--w); margin: 0 auto; padding: 0 22px; }
+.star { fill: currentColor; }
 
-/* topo */
-.top { position: relative; background: var(--choc); color: var(--beach); padding: 34px 22px 64px; overflow: hidden; }
-.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--pink); }
-.top .in { max-width: 720px; margin: 0 auto; position: relative; z-index: 1; }
-.top a.logo img { width: 112px; height: auto; display: block; }
-.top .k { color: var(--pink); margin: 40px 0 14px; display: block; }
-.top h1 { margin: 0; font-size: clamp(44px, 11vw, 84px); line-height: .98; max-width: 11ch; }
-.top p { margin: 22px 0 0; max-width: 44ch; font-weight: 300; font-size: 17px; opacity: .92; }
-.top svg { position: absolute; fill: var(--pink); opacity: .35; animation: tw 7s ease-in-out infinite; }
-@keyframes tw { 50% { transform: scale(.8) rotate(10deg); opacity: .2; } }
+/* vidro */
+.glass { background: linear-gradient(135deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .05)); -webkit-backdrop-filter: blur(12px) saturate(170%); backdrop-filter: blur(12px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .28); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 18px 40px -24px rgba(20, 8, 4, .7); }
 
-/* formulário */
-main { max-width: 720px; margin: 0 auto; padding: 8px 22px 80px; }
+/* revelar ao rolar */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
+.rv.in { opacity: 1; transform: none; }
+
+/* ===== topo */
+.hero { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 80% 0%, #5c3424 0%, var(--choc) 45%, var(--choc2) 100%); color: var(--beach); padding: 26px 0 90px; isolation: isolate; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--pink), var(--gold2), var(--pink)); background-size: 200% 100%; animation: faixa 8s linear infinite; }
+@keyframes faixa { to { background-position: 200% 0; } }
+.blob { position: absolute; border-radius: 50%; filter: blur(60px); z-index: -1; opacity: .55; }
+.blob.b1 { width: 420px; height: 420px; background: #e79ab0; left: -120px; top: 120px; animation: d1 16s ease-in-out infinite alternate; }
+.blob.b2 { width: 360px; height: 360px; background: var(--gold); right: -100px; top: -80px; opacity: .35; animation: d2 19s ease-in-out infinite alternate; }
+.blob.b3 { width: 300px; height: 300px; background: var(--pink); right: 20%; bottom: -160px; opacity: .3; animation: d3 22s ease-in-out infinite alternate; }
+@keyframes d1 { to { transform: translate(18%, -10%) scale(1.15); } }
+@keyframes d2 { to { transform: translate(-20%, 16%) scale(.9); } }
+@keyframes d3 { to { transform: translate(-14%, -12%) scale(1.2); } }
+.tw { position: absolute; color: var(--pink); animation: twinkle 6s ease-in-out infinite; z-index: -1; }
+@keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: .9; } 50% { transform: scale(.75) rotate(12deg); opacity: .45; } }
+.hero .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.hero .logo img { width: 104px; height: auto; display: block; }
+.hero .bar a.ig { font-size: 13px; text-decoration: none; padding: 9px 14px; border-radius: 99px; }
+.hero .k { color: var(--pink); display: block; margin: 64px 0 18px; }
+.hero h1 { margin: 0; font-size: clamp(52px, 12.5vw, 118px); line-height: .92; max-width: 12ch; }
+.hero h1 em { font-style: normal; white-space: nowrap; background: linear-gradient(100deg, var(--pink) 0%, #fff4e3 40%, var(--gold2) 60%, var(--pink) 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 0; animation: brilho 6s ease-in-out infinite; }
+@keyframes brilho { 50% { background-position: 100% 0; } }
+.hero p.lead { margin: 26px 0 0; max-width: 46ch; font-weight: 300; font-size: 18px; opacity: .92; }
+.chipsH { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.chipsH span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 99px; font-size: 13.5px; }
+.chipsH svg { width: 10px; height: 13px; color: var(--pink); }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+.bt { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 24px; border: 0; border-radius: 99px; font: 500 12.5px/1 var(--ft); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform .4s var(--ease), box-shadow .4s, background .3s, color .3s; }
+.bt.pk { background: var(--pink); color: var(--choc); box-shadow: 0 14px 30px -14px rgba(243, 201, 213, .8); }
+.bt.pk:hover { transform: translateY(-2px); box-shadow: 0 20px 36px -14px rgba(243, 201, 213, .9); }
+.bt.gl { color: var(--beach); }
+.bt.gl:hover { transform: translateY(-2px); }
+.bt .ar { transition: transform .4s var(--ease); } .bt:hover .ar { transform: translateX(4px); }
+.desce { position: absolute; left: 50%; bottom: 26px; width: 22px; height: 36px; border: 1px solid rgba(245, 241, 230, .45); border-radius: 12px; transform: translateX(-50%); }
+.desce::after { content: ""; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; border-radius: 2px; background: var(--beach); transform: translateX(-50%); animation: rola 1.8s ease-in-out infinite; }
+@keyframes rola { 60% { transform: translate(-50%, 10px); opacity: 0; } 100% { opacity: 0; } }
+
+/* ===== por que */
+.sec { padding: 84px 0 10px; }
+.sec .k { color: var(--gold); }
+.sec h2, .cotasSec h2 { margin: 12px 0 0; font-size: clamp(40px, 8vw, 64px); line-height: 1; max-width: 16ch; }
+.sec .sub, .cotasSec .sub { margin: 16px 0 0; max-width: 52ch; font-weight: 300; font-size: 17px; }
+.why { display: grid; gap: 12px; margin-top: 36px; }
+.wcard { position: relative; overflow: hidden; background: var(--paper); padding: 26px 24px 24px; border-radius: 22px; box-shadow: 0 20px 40px -32px rgba(30, 14, 8, .5); }
+.wcard .ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--pink); margin-bottom: 18px; }
+.wcard .ico svg { width: 22px; height: 22px; fill: none; stroke: var(--choc); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wcard b { display: block; font: 400 26px/1.1 var(--fd); -webkit-text-stroke: .02em currentColor; }
+.wcard p { margin: 8px 0 0; font-weight: 300; font-size: 15px; opacity: .85; }
+.wcard::after { content: ""; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, rgba(243, 201, 213, .55), transparent 70%); }
+
+/* ===== cotas */
+.cotasSec { position: relative; margin-top: 70px; padding: 84px 0 90px; background: radial-gradient(90% 60% at 10% 0%, #5a3122, var(--choc) 50%, var(--choc2)); color: var(--beach); overflow: hidden; isolation: isolate; }
+.cotasSec .k { color: var(--pink); }
+.cotasSec .sub { opacity: .85; }
+.cotasSec h2 { color: var(--beach); }
+.tiers { display: grid; gap: 16px; margin-top: 40px; perspective: 1400px; }
+.tier { position: relative; overflow: hidden; border-radius: 26px; padding: 30px 24px 24px; display: flex; flex-direction: column; transform-style: preserve-3d; transition: transform .6s var(--ease), box-shadow .6s; will-change: transform; }
+.tier.glass { border-color: rgba(255, 255, 255, .2); }
+.tier .nm { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tier .nm .lbl { opacity: .85; }
+.medal { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 500 13px/1 var(--ft); color: var(--choc); box-shadow: inset 0 -3px 6px rgba(0, 0, 0, .15), inset 0 2px 4px rgba(255, 255, 255, .6); }
+.m-br { background: radial-gradient(circle at 35% 30%, #f0c49c, #b27445 60%, #7d4a26); }
+.m-pr { background: radial-gradient(circle at 35% 30%, #ffffff, #c8c8cc 55%, #8d8d94); }
+.m-ex { background: radial-gradient(circle at 35% 30%, #fff1c9, var(--gold) 55%, #8b6420); }
+.tier h3 { margin: 14px 0 0; font-size: 40px; line-height: 1; }
+.preco { display: flex; align-items: baseline; gap: 6px; margin: 18px 0 4px; }
+.preco small { font-size: 15px; opacity: .8; }
+.preco b { font: 400 58px/1 var(--fd); -webkit-text-stroke: .02em currentColor; letter-spacing: -.01em; }
+.preco i { font-style: normal; font-size: 15px; opacity: .7; }
+.tier .base { display: inline-flex; align-self: flex-start; margin: 14px 0 2px; padding: 7px 12px; border-radius: 99px; font-size: 12.5px; background: rgba(243, 201, 213, .16); color: var(--pink); }
+.tier ul { list-style: none; margin: 16px 0 24px; padding: 0; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.tier li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 15px; line-height: 1.45; font-weight: 300; }
+.tier li svg { width: 22px; height: 22px; margin-top: 1px; }
+.tier li small { display: block; font-size: 12.5px; opacity: .7; margin-top: 2px; }
+.tier .bt { width: 100%; }
+.tier .bt.ln { background: transparent; color: var(--beach); border: 1px solid rgba(245, 241, 230, .4); }
+.tier .bt.ln:hover { background: var(--beach); color: var(--choc); }
+/* a cota principal */
+.tier.top { background: linear-gradient(160deg, #fbf4e6 0%, #f3dcc0 55%, #e9c99d 100%); color: var(--choc); box-shadow: 0 30px 60px -30px rgba(230, 201, 138, .65), inset 0 1px 0 rgba(255, 255, 255, .8); }
+.tier.top .base { background: rgba(72, 40, 28, .08); color: var(--choc); }
+.tier.top .bt { background: var(--choc); color: var(--beach); }
+.tier.top::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .75) 48%, transparent 62%); transform: translateX(-120%); animation: glint 5.5s ease-in-out infinite; pointer-events: none; }
+@keyframes glint { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.vagas { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 99px; background: var(--choc); color: var(--gold2); font: 500 10px/1 var(--ft); letter-spacing: .18em; text-transform: uppercase; }
+.vagas::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold2); animation: pisca 1.6s ease-in-out infinite; }
+@keyframes pisca { 50% { opacity: .2; } }
+.ck-ic { stroke: var(--pink); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tier.top .ck-ic { stroke: var(--choc); }
+.perso { margin-top: 16px; border-radius: 26px; padding: 26px 24px; display: grid; gap: 16px; align-items: center; }
+.perso h3 { margin: 0; font-size: 34px; line-height: 1.05; }
+.perso p { margin: 8px 0 0; font-weight: 300; opacity: .88; }
+.bonus { margin-top: 18px; display: flex; align-items: center; gap: 12px; font-size: 14px; opacity: .85; }
+.bonus svg { width: 18px; height: 24px; color: var(--gold2); flex: none; }
+
+/* ===== como funciona */
+.steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 0; counter-reset: s; position: relative; }
+.steps li { position: relative; display: grid; grid-template-columns: 54px 1fr; gap: 16px; padding-bottom: 30px; }
+.steps li::before { counter-increment: s; content: counter(s, decimal-leading-zero); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--choc); color: var(--beach); font: 500 13px/1 var(--ft); letter-spacing: .1em; position: relative; z-index: 1; }
+.steps li::after { content: ""; position: absolute; left: 26px; top: 54px; bottom: 0; width: 2px; background: linear-gradient(var(--pink), rgba(243, 201, 213, .2)); }
+.steps li:last-child::after { display: none; }
+.steps b { display: block; font: 400 26px/1.15 var(--fd); -webkit-text-stroke: .02em currentColor; padding-top: 8px; }
+.steps p { margin: 4px 0 0; font-weight: 300; font-size: 15px; opacity: .85; }
+.regras { margin-top: 18px; background: var(--paper); border-radius: 22px; padding: 24px; display: grid; gap: 14px; box-shadow: 0 20px 40px -32px rgba(30, 14, 8, .5); }
+.regras h3 { margin: 0 0 4px; font: 400 26px/1.1 var(--fd); -webkit-text-stroke: .02em currentColor; }
+.regra { display: grid; grid-template-columns: 34px 1fr; gap: 12px; font-size: 15px; font-weight: 300; }
+.regra span { width: 34px; height: 34px; border-radius: 10px; background: var(--pink); display: grid; place-items: center; font-size: 15px; }
+.regra b { font-weight: 500; }
+.regra.forte span { background: var(--choc); color: var(--pink); }
+
+/* ===== formulário */
+.formSec { padding: 84px 0 90px; }
+.fbox { margin-top: 36px; background: var(--paper); border-radius: 28px; padding: 8px 22px 30px; box-shadow: 0 30px 60px -40px rgba(30, 14, 8, .55); }
 form { display: flex; flex-direction: column; }
-section { padding: 40px 0 6px; border-bottom: 1px solid var(--line); }
-section:last-of-type { border-bottom: 0; }
-h2 { display: flex; align-items: baseline; gap: 14px; margin: 0 0 22px; font-size: clamp(30px, 6vw, 40px); line-height: 1.05; }
-h2 .n { font: 500 12px/1 var(--ft); letter-spacing: .2em; color: var(--choc); opacity: .55; }
+fieldset { border: 0; margin: 0; padding: 30px 0 8px; border-bottom: 1px solid var(--line); min-width: 0; }
+fieldset:last-of-type { border-bottom: 0; }
+.lg { display: flex; margin-top: 0; align-items: center; gap: 14px; padding: 0; margin-bottom: 20px; font: 400 clamp(28px, 5.6vw, 36px)/1.05 var(--fd); -webkit-text-stroke: .02em currentColor; }
+.lg .n { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--pink); font: 500 12px/1 var(--ft); letter-spacing: .08em; -webkit-text-stroke: 0; flex: none; }
 .fd { display: block; margin-bottom: 16px; }
 .fd > span { display: block; margin-bottom: 7px; font-size: 13px; opacity: .8; }
 .fd > span i { font-style: normal; opacity: .6; }
-input[type=text], input[type=email], input[type=tel], textarea { width: 100%; padding: 0 14px; height: 50px; border: 1px solid rgba(72, 40, 28, .3); border-radius: 0; background: var(--paper); color: var(--choc); font: 400 16px/1.4 var(--ft); -webkit-appearance: none; appearance: none; }
-textarea { height: auto; min-height: 104px; padding: 12px 14px; resize: vertical; }
-input:focus, textarea:focus { outline: none; border-color: var(--choc); box-shadow: inset 0 0 0 1px var(--choc); }
+input[type=text], input[type=email], input[type=tel], textarea { width: 100%; padding: 0 16px; height: 52px; border: 1px solid rgba(72, 40, 28, .22); border-radius: 14px; background: var(--beach); color: var(--choc); font: 400 16px/1.4 var(--ft); -webkit-appearance: none; appearance: none; transition: border-color .3s, box-shadow .3s, background .3s; }
+textarea { height: auto; min-height: 104px; padding: 13px 16px; resize: vertical; }
+input:focus, textarea:focus { outline: none; border-color: var(--choc); background: #fff; box-shadow: 0 0 0 4px rgba(243, 201, 213, .6); }
 .two { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
-.pre { position: relative; } .pre b { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-weight: 400; opacity: .55; pointer-events: none; } .pre input { padding-left: 30px; }
-
-/* opções */
+.pre { position: relative; display: block; } .pre b { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-weight: 400; opacity: .55; pointer-events: none; } .pre input { padding-left: 32px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .chip { position: relative; }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.chip span { display: inline-flex; align-items: center; gap: 8px; padding: 11px 14px; border: 1px solid rgba(72, 40, 28, .3); background: var(--paper); font-size: 14px; line-height: 1.2; transition: background .3s var(--ease), color .3s, border-color .3s; }
-.chip span::before { content: ""; width: 12px; height: 12px; border: 1px solid currentColor; flex: none; transition: background .3s; }
-.chip input:checked + span { background: var(--choc); color: var(--beach); border-color: var(--choc); }
-.chip input:checked + span::before { background: var(--pink); border-color: var(--pink); }
+.chip span { display: inline-flex; align-items: center; gap: 8px; padding: 11px 15px; border-radius: 99px; border: 1px solid rgba(72, 40, 28, .22); background: var(--beach); font-size: 14px; line-height: 1.2; transition: background .3s var(--ease), color .3s, border-color .3s, transform .3s var(--ease); }
+.chip input:checked + span { background: var(--choc); color: var(--beach); border-color: var(--choc); transform: scale(1.03); }
 .chip input:focus-visible + span { outline: 2px solid var(--choc); outline-offset: 2px; }
-
-.cotas { display: grid; gap: 10px; margin-bottom: 18px; }
-.cota { position: relative; }
-.cota input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; z-index: 1; }
-.cota div { padding: 18px 18px 16px 56px; background: var(--paper); border: 1px solid rgba(72, 40, 28, .18); position: relative; transition: background .35s var(--ease), color .35s, transform .35s var(--ease), box-shadow .35s; }
-.cota div::before { content: ""; position: absolute; left: 18px; top: 20px; width: 20px; height: 20px; border: 1px solid currentColor; }
-.cota b { display: block; font: 400 26px/1.1 var(--fd); -webkit-text-stroke: .02em currentColor; }
-.cota small { display: block; margin-top: 4px; font-size: 14px; font-weight: 300; opacity: .85; }
-.cota .tag { position: absolute; right: 14px; top: 16px; font: 500 10px/1 var(--ft); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
-.cota input:checked + div { background: var(--choc); color: var(--beach); box-shadow: 0 18px 30px -18px rgba(30, 14, 8, .6); transform: translateY(-2px); }
-.cota input:checked + div::before { background: var(--pink); border-color: var(--pink); box-shadow: inset 0 0 0 4px var(--choc); }
-.cota input:focus-visible + div { outline: 2px solid var(--choc); outline-offset: 2px; }
-.so-permuta[hidden], .so-outro[hidden] { display: none; }
-
-.ck { display: flex; gap: 12px; align-items: flex-start; margin: 26px 0 6px; font-size: 14px; line-height: 1.5; cursor: pointer; }
+.opc { display: grid; gap: 10px; margin-bottom: 18px; }
+.op { position: relative; }
+.op input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; z-index: 1; }
+.op div { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 16px; background: var(--beach); border: 1px solid rgba(72, 40, 28, .16); transition: background .35s var(--ease), color .35s, transform .35s var(--ease), box-shadow .35s; }
+.op div::before { content: ""; width: 20px; height: 20px; border-radius: 50%; border: 1px solid currentColor; transition: box-shadow .3s, background .3s; }
+.op b { font: 400 22px/1.1 var(--fd); -webkit-text-stroke: .02em currentColor; }
+.op small { display: block; font-size: 13px; font-weight: 300; opacity: .8; }
+.op em { font-style: normal; font: 500 13px/1 var(--ft); white-space: nowrap; }
+.op input:checked + div { background: var(--choc); color: var(--beach); transform: translateY(-2px); box-shadow: 0 18px 30px -18px rgba(30, 14, 8, .6); }
+.op input:checked + div::before { background: var(--pink); border-color: var(--pink); box-shadow: inset 0 0 0 4px var(--choc); }
+.op input:focus-visible + div { outline: 2px solid var(--choc); outline-offset: 2px; }
+.op.pulsa div { animation: pulsa 1s var(--ease); }
+@keyframes pulsa { 30% { box-shadow: 0 0 0 6px rgba(243, 201, 213, .9); } }
+.ck { display: flex; gap: 12px; align-items: flex-start; margin: 22px 0 6px; font-size: 14px; line-height: 1.5; cursor: pointer; }
 .ck input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--choc); }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.erro { display: none; margin: 14px 0 0; padding: 12px 14px; background: var(--pink); font-size: 14px; }
+.erro { display: none; margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--pink); font-size: 14px; }
 .erro.on { display: block; }
-button[type=submit] { margin-top: 22px; height: 58px; border: 0; background: var(--choc); color: var(--beach); font: 500 12.5px/1 var(--ft); letter-spacing: .18em; text-transform: uppercase; cursor: pointer; transition: opacity .3s; }
-button[type=submit]:hover { opacity: .9; }
-button[disabled] { opacity: .6; cursor: default; }
-.nota { margin-top: 12px; font-size: 12.5px; opacity: .7; text-align: center; }
+button[type=submit] { margin-top: 22px; width: 100%; background: var(--choc); color: var(--beach); }
+button[type=submit]:hover { transform: translateY(-2px); box-shadow: 0 18px 30px -16px rgba(30, 14, 8, .6); }
+button[disabled] { opacity: .6; cursor: default; transform: none !important; }
+.nota { margin-top: 14px; font-size: 13px; opacity: .72; text-align: center; }
 
 /* enviado */
-.ok { display: none; text-align: center; padding: 70px 0 30px; }
+.ok { display: none; text-align: center; padding: 50px 10px 30px; }
 .ok.on { display: block; animation: sobe .8s var(--ease); }
-.ok svg { width: 46px; height: 62px; fill: var(--choc); }
-.ok h2 { justify-content: center; margin: 18px 0 12px; }
+.ok .st { position: relative; width: 70px; height: 90px; margin: 0 auto; color: var(--choc); }
+.ok .st svg { width: 100%; height: 100%; animation: twinkle 3s ease-in-out infinite; }
+.ok h3 { margin: 18px 0 12px; font: 400 40px/1.05 var(--fd); -webkit-text-stroke: .02em currentColor; }
 .ok p { max-width: 40ch; margin: 0 auto 10px; font-weight: 300; }
-.ok a.bt { display: inline-block; margin-top: 18px; background: var(--choc); color: var(--beach); text-decoration: none; padding: 15px 18px; font: 500 12px/1 var(--ft); letter-spacing: .16em; text-transform: uppercase; }
+.ok .bt { margin-top: 18px; background: var(--choc); color: var(--beach); }
 @keyframes sobe { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-footer { background: var(--choc); color: var(--beach); padding: 30px 22px 40px; font-size: 13px; }
-footer .in { max-width: 720px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; opacity: .85; }
+/* botão flutuante (celular) */
+.dock { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 40; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 99px; transition: opacity .4s, transform .5s var(--ease); }
+.dock a { height: 46px; padding: 0 18px; font-size: 11px; letter-spacing: .12em; white-space: nowrap; }
+.dock.fora { opacity: 0; transform: translate(-50%, 30px); pointer-events: none; }
+.dock .bt.gl { color: var(--choc); }
+.dock.glass { background: rgba(245, 241, 230, .72); border-color: rgba(72, 40, 28, .14); }
 
-@media (min-width: 700px) {
-  .top { padding: 46px 40px 84px; }
-  main { padding-inline: 40px; }
+footer { background: var(--choc); color: var(--beach); padding: 34px 0 90px; font-size: 13px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; opacity: .85; }
+
+@media (min-width: 760px) {
+  .wrap { padding: 0 40px; }
+  .hero { padding: 34px 0 120px; }
+  .hero .k { margin-top: 90px; }
+  .why { grid-template-columns: repeat(3, 1fr); }
+  .tiers { grid-template-columns: 1fr 1fr; }
+  .tier.top { grid-column: 1 / -1; }
+  .perso { grid-template-columns: 1fr auto; padding: 30px 34px; }
   .two { grid-template-columns: 1fr 1fr; }
-  .cotas { grid-template-columns: 1fr 1fr; }
-  .cotas .cota:nth-child(5) { grid-column: 1 / -1; }
+  .opc { grid-template-columns: 1fr 1fr; }
+  .opc .op:nth-child(3) { grid-column: 1 / -1; }
+  .fbox { padding: 10px 44px 40px; }
+  .regras { grid-template-columns: 1fr 1fr; padding: 30px 34px; }
+  .regras h3 { grid-column: 1 / -1; }
+  .dock { display: none; }
+  footer { padding-bottom: 40px; }
 }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (min-width: 1080px) {
+  .tiers { grid-template-columns: 1fr 1.12fr 1fr; align-items: stretch; }
+  .tier.top { grid-column: auto; order: 0; transform: translateY(-14px); }
+  .tier.t-pr { order: -1; } .tier.t-br { order: -2; }
+  .comoGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+  .comoGrid .regras { margin-top: 40px; grid-template-columns: 1fr; }
+  .formGrid { display: grid; grid-template-columns: 380px 1fr; gap: 60px; align-items: start; }
+  .formGrid .side { position: sticky; top: 40px; }
+  .fbox { margin-top: 0; }
+}
+@media (hover: hover) {
+  .tier:hover { box-shadow: 0 40px 70px -36px rgba(0, 0, 0, .7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv { opacity: 1; transform: none; }
+}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star2" viewBox="0 0 24 32"><path d="M12 0C12.8 11 14 14.6 22 16C14 17.4 12.8 21 12 32C11.2 21 10 17.4 2 16C10 14.6 11.2 11 12 0Z"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="star2" viewBox="0 0 24 32"><path d="M12 0C12.8 11 14 14.6 22 16C14 17.4 12.8 21 12 32C11.2 21 10 17.4 2 16C10 14.6 11.2 11 12 0Z"/></symbol>
+  <symbol id="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" opacity=".35"/><path d="M7.5 12.5l3 3 6-6.5"/></symbol>
+</defs></svg>
 
-<header class="top">
-  <svg style="width:54px;height:72px;right:8%;top:34px" aria-hidden="true"><use href="#star2"/></svg>
-  <svg style="width:22px;height:30px;right:22%;top:150px;animation-delay:-3s" aria-hidden="true"><use href="#star2"/></svg>
-  <div class="in">
-    <a class="logo" href="/"><img src="/img/logo-creme.png" alt="AME, A Mais Excelente" width="1400" height="441"></a>
-    <span class="lbl k">Ficha de interesse de patrocínio · 20 de março de 2027</span>
-    <h1 class="disp">Patrocine o AME 27</h1>
-    <p>Que alegria ter você com a gente! Preencha os campos abaixo e nós entraremos em contato para conversar sobre a parceria.</p>
+<header class="hero">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <svg class="tw star" style="width:56px;height:75px;right:9%;top:110px" aria-hidden="true"><use href="#star2"/></svg>
+  <svg class="tw star" style="width:22px;height:30px;right:24%;top:230px;animation-delay:-2s" aria-hidden="true"><use href="#star2"/></svg>
+  <svg class="tw star" style="width:30px;height:40px;left:62%;bottom:90px;animation-delay:-4s;color:var(--gold2)" aria-hidden="true"><use href="#star2"/></svg>
+  <div class="wrap">
+    <div class="bar"><a class="logo" href="/"><img src="/img/logo-creme.png" alt="AME, A Mais Excelente" width="1400" height="441"></a><a class="ig glass" href="https://instagram.com/amexcelente" target="_blank" rel="noopener">@amexcelente</a></div>
+    <span class="lbl k rv">Patrocínio · AME 27 · 2ª edição</span>
+    <h1 class="disp rv" style="--d:.08s">Coloque sua marca no <em>AME 27</em></h1>
+    <p class="lead rv" style="--d:.16s">Uma tarde inteira com mulheres de Camaçari e região: palavra, louvor e conversas reais. Sua marca no telão, no palco, no kit e no Instagram do evento.</p>
+    <div class="chipsH rv" style="--d:.24s">
+      <span class="glass"><svg class="star"><use href="#star2"/></svg>20 de março de 2027</span>
+      <span class="glass"><svg class="star"><use href="#star2"/></svg>13h30 às 18h15</span>
+      <span class="glass"><svg class="star"><use href="#star2"/></svg>Vila de Abrantes, Camaçari-BA</span>
+    </div>
+    <div class="ctas rv" style="--d:.32s"><a class="bt pk" href="#cotas">Ver as cotas <span class="ar">→</span></a><a class="bt gl glass" href="#ficha">Preencher a ficha</a></div>
   </div>
+  <span class="desce" aria-hidden="true"></span>
 </header>
 
-<main>
-  <form id="f" novalidate>
-    <section>
-      <h2 class="disp"><span class="n">01</span>Sobre a empresa</h2>
-      <label class="fd"><span>Nome da empresa</span><input type="text" name="empresa" autocomplete="organization" required></label>
-      <div class="two">
-        <label class="fd"><span>Nome de quem é responsável</span><input type="text" name="responsavel" autocomplete="name" required></label>
-        <label class="fd"><span>WhatsApp</span><input type="tel" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></label>
-        <label class="fd"><span>Instagram <i>(opcional)</i></span><span class="pre"><b>@</b><input type="text" name="instagram" autocapitalize="off" autocomplete="off"></span></label>
-        <label class="fd"><span>E-mail</span><input type="email" name="email" autocomplete="email" required></label>
-      </div>
-      <label class="fd"><span>Cidade</span><input type="text" name="cidade" autocomplete="address-level2" required></label>
-    </section>
-
-    <section>
-      <h2 class="disp"><span class="n">02</span>O que você vende</h2>
-      <div class="fd"><span>Ramo do negócio <i>(pode marcar mais de um)</i></span></div>
-      <div class="chips" id="ramos"></div>
-      <label class="fd so-outro" hidden><span>Qual ramo?</span><input type="text" name="ramoOutro"></label>
-      <label class="fd"><span>Conte o que você vende ou faz</span><textarea name="vende" rows="3"></textarea></label>
-    </section>
-
-    <section>
-      <h2 class="disp"><span class="n">03</span>Como quer participar</h2>
-      <div class="cotas" id="cotas">
-        <label class="cota"><input type="radio" name="cota" value="bronze"><div><b>Bronze</b><small>Logo no telão e no Instagram do AME</small></div></label>
-        <label class="cota"><input type="radio" name="cota" value="prata"><div><b>Prata</b><small>Tudo do Bronze + brinde no kit da congressista</small></div></label>
-        <label class="cota"><input type="radio" name="cota" value="ouro"><div><span class="tag">Mais completa</span><b>Ouro</b><small>Tudo do Prata + estande no evento e menção no palco</small></div></label>
-        <label class="cota"><input type="radio" name="cota" value="permuta"><div><b>Permuta</b><small>Em vez de dinheiro, ofereço produtos ou serviços</small></div></label>
-        <label class="cota"><input type="radio" name="cota" value="conversar"><div><b>Ainda não sei</b><small>Quero conversar primeiro</small></div></label>
-      </div>
-      <label class="fd so-permuta" hidden><span>O que você pode oferecer? <i>(ex.: brindes, café, flores, quantidade)</i></span><textarea name="permuta" rows="3"></textarea></label>
-    </section>
-
-    <section>
-      <h2 class="disp"><span class="n">04</span>Contato</h2>
-      <div class="fd"><span>Melhor forma de falar com você</span></div>
-      <div class="chips" id="contatos"></div>
-      <div class="fd"><span>Melhor horário</span></div>
-      <div class="chips" id="horarios"></div>
-      <label class="fd"><span>Mensagem ou dúvida <i>(opcional)</i></span><textarea name="mensagem" rows="3"></textarea></label>
-      <label class="ck"><input type="checkbox" name="aceite"><span>Autorizo o AME a entrar em contato comigo sobre a parceria. Os dados são usados só para isso, como explica a <a href="/#privacidade">política de privacidade</a> do site.</span></label>
-      <p class="erro" id="erro" role="alert"></p>
-      <button type="submit" id="bt">Enviar ficha</button>
-      <p class="nota">Também dá para falar com a gente pelo WhatsApp <a href="https://wa.me/5571986384948" target="_blank" rel="noopener">(71) 98638-4948</a> ou pelo Instagram <a href="https://instagram.com/amexcelente" target="_blank" rel="noopener">@amexcelente</a>.</p>
-    </section>
-  </form>
-
-  <div class="ok" id="ok" role="status">
-    <svg aria-hidden="true"><use href="#star2"/></svg>
-    <h2 class="disp">Ficha recebida!</h2>
-    <p>Agradecemos por acreditar no AME! Vamos entrar em contato para conversar sobre a parceria.</p>
-    <p>Juntos, vamos levantar outras mulheres. 💗</p>
-    <a class="bt" href="/">Conhecer o AME 27</a>
+<section class="sec">
+  <div class="wrap">
+    <span class="lbl k rv">Por que patrocinar</span>
+    <h2 class="disp rv">Onde sua marca encontra quem ela quer alcançar.</h2>
+    <div class="why">
+      <div class="wcard rv"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.6-.3 4.4 1.2 5 4.3"/></svg></span><b>Mulheres, a tarde toda</b><p>Cinco horas de evento, com atenção de verdade. Não é um anúncio que passa: é presença.</p></div>
+      <div class="wcard rv" style="--d:.1s"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4z"/><path d="M2.5 6h19v3h-19zM12 6v14"/><path d="M12 6c-1.5-3-5-3.4-5-1.3C7 6 10 6 12 6c2 0 5 0 5-1.3C17 2.6 13.5 3 12 6z"/></svg></span><b>Na mão de cada uma</b><p>O kit das congressistas leva o cupom, o cartão ou o brinde da sua marca para casa.</p></div>
+      <div class="wcard rv" style="--d:.2s"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="#48281C"/></svg></span><b>Antes, durante e depois</b><p>Instagram e site do AME antes do evento, telão e palco no dia, e um relatório com fotos depois.</p></div>
+    </div>
   </div>
-</main>
+</section>
 
-<footer><div class="in"><span>AME 27 · A Mais Excelente · 20 de março de 2027 · Vila de Abrantes, Camaçari-BA</span><a href="https://instagram.com/amexcelente" target="_blank" rel="noopener">@amexcelente</a></div></footer>
+<section class="cotasSec" id="cotas">
+  <span class="blob b1" style="left:auto;right:-160px;top:40%"></span><span class="blob b2" style="left:-120px;right:auto;top:auto;bottom:-120px"></span>
+  <div class="wrap">
+    <span class="lbl k rv">Cotas de patrocínio</span>
+    <h2 class="disp rv">Escolha como quer brilhar.</h2>
+    <p class="sub rv">Cada cota soma tudo o que vem na anterior.</p>
+    <div class="tiers">
+      <article class="tier glass t-br rv" data-tilt>
+        <div class="nm"><span class="lbl">Cota</span><span class="medal m-br" aria-hidden="true">B</span></div>
+        <h3 class="disp">Bronze</h3>
+        <div class="preco"><small>R$</small><b data-n="199">199</b></div>
+        <ul>
+          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Logo no telão do evento</span></li>
+          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Logo no site, na seção de patrocinadoras</span></li>
+          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Agradecimento nos stories do Instagram @amexcelente</span></li>
+        </ul>
+        <a class="bt ln" href="#ficha" data-cota="bronze">Quero a Bronze</a>
+      </article>
+      <article class="tier glass t-pr rv" style="--d:.1s" data-tilt>
+        <div class="nm"><span class="lbl">Cota</span><span class="medal m-pr" aria-hidden="true">P</span></div>
+        <h3 class="disp">Prata</h3>
+        <div class="preco"><small>R$</small><b data-n="399">399</b></div>
+        <span class="base">Tudo da Bronze +</span>
+        <ul>
+          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Story individual apresentando a marca<small>Os produtos para o vídeo são fornecidos pela marca</small></span></li>
+          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Participação no kit das congressistas<small>Cupons, cartões ou brindes, fornecidos pela marca</small></span></li>
+          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Sorteio de um produto no palco, com o nome da marca</span></li>
+          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Destaque no site, na seção de patrocinadoras</span></li>
+        </ul>
+        <a class="bt ln" href="#ficha" data-cota="prata">Quero a Prata</a>
+      </article>
+      <article class="tier top rv" style="--d:.2s" data-tilt>
+        <div class="nm"><span class="lbl">Cota</span><span class="vagas">Vagas limitadas</span><span class="medal m-ex" aria-hidden="true">★</span></div>
+        <h3 class="disp">A Mais Excelente</h3>
+        <div class="preco"><small>R$</small><b data-n="799">799</b></div>
+        <span class="base">Tudo da Prata +</span>
+        <ul>
+          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Mesa ou estande no espaço do evento<small>Vagas limitadas</small></span></li>
+          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Momento no palco dedicado à marca<small>Até 2 minutos, dentro da programação</small></span></li>
+          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Post colaborativo no feed do @amexcelente</span></li>
+          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Única marca do seu ramo nesta cota</span></li>
+        </ul>
+        <a class="bt" href="#ficha" data-cota="excelente">Quero esta cota <span class="ar">→</span></a>
+      </article>
+    </div>
+    <div class="perso glass rv">
+      <div><span class="lbl" style="color:var(--pink)">Cota personalizada</span><h3 class="disp" style="margin-top:10px">Traga sua proposta.</h3><p>Produtos e serviços (permuta) ou valores acima de R$&nbsp;800. A gente combina os benefícios com você.</p></div>
+      <a class="bt pk" href="#ficha" data-cota="personalizado">Fazer uma proposta <span class="ar">→</span></a>
+    </div>
+    <p class="bonus rv"><svg class="star"><use href="#star2"/></svg><span>Em todas as cotas: um relatório com fotos de tudo o que foi entregue, enviado em até 15 dias depois do evento.</span></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap comoGrid">
+    <div>
+      <span class="lbl k rv">Como funciona</span>
+      <h2 class="disp rv">Do primeiro oi até o palco.</h2>
+      <ol class="steps">
+        <li class="rv"><div><b>Você preenche a ficha</b><p>Leva dois minutos, aqui embaixo.</p></div></li>
+        <li class="rv"><div><b>A gente conversa</b><p>Entramos em contato pelo WhatsApp para tirar dúvidas e alinhar os detalhes.</p></div></li>
+        <li class="rv"><div><b>Assinatura e pagamento</b><p>Você assina o termo de patrocínio e paga em até 3 dias. Produtos e serviços são entregues em até 10 dias.</p></div></li>
+        <li class="rv"><div><b>Sua marca no AME</b><p>Antes, durante e depois do evento, com o relatório de tudo o que foi feito.</p></div></li>
+      </ol>
+    </div>
+    <div class="regras rv">
+      <h3>Bom saber</h3>
+      <div class="regra"><span>⏱</span><div><b>Pagamento:</b> no dia do fechamento ou em até 3 dias.</div></div>
+      <div class="regra"><span>📦</span><div><b>Produtos e serviços:</b> entrega em até 10 dias depois do fechamento.</div></div>
+      <div class="regra forte"><span>!</span><div><b>Sem devolução:</b> o patrocínio é usado na preparação do evento. Por isso, em caso de desistência, o valor pago não é devolvido.</div></div>
+      <div class="regra"><span>✦</span><div><b>Valores do evento:</b> o AME é um evento cristão para mulheres. Materiais e brindes passam pela aprovação da organização.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="formSec" id="ficha">
+  <div class="wrap formGrid">
+    <div class="side">
+      <span class="lbl k rv" style="color:var(--gold)">Ficha de interesse</span>
+      <h2 class="disp rv" style="margin:12px 0 0;font-size:clamp(40px,8vw,64px);line-height:1">Vamos conversar?</h2>
+      <p class="sub rv" style="margin-top:16px;font-weight:300;font-size:17px;max-width:40ch">Preencha a ficha e a organização entra em contato para fechar a parceria. Preencher não obriga a nada.</p>
+    </div>
+    <div class="fbox rv">
+      <form id="f" novalidate>
+        <fieldset>
+          <h3 class="lg"><span class="n">01</span>Sobre a empresa</h3>
+          <label class="fd"><span>Nome da empresa</span><input type="text" name="empresa" autocomplete="organization" required></label>
+          <div class="two">
+            <label class="fd"><span>Nome de quem é responsável</span><input type="text" name="responsavel" autocomplete="name" required></label>
+            <label class="fd"><span>WhatsApp</span><input type="tel" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></label>
+            <label class="fd"><span>Instagram <i>(opcional)</i></span><span class="pre"><b>@</b><input type="text" name="instagram" autocapitalize="off" autocomplete="off"></span></label>
+            <label class="fd"><span>E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+          </div>
+          <label class="fd"><span>Cidade</span><input type="text" name="cidade" autocomplete="address-level2" required></label>
+        </fieldset>
+        <fieldset>
+          <h3 class="lg"><span class="n">02</span>O que você vende</h3>
+          <div class="fd"><span>Ramo do negócio <i>(pode marcar mais de um)</i></span></div>
+          <div class="chips" id="ramos"></div>
+          <label class="fd so-outro" hidden><span>Qual ramo?</span><input type="text" name="ramoOutro"></label>
+          <label class="fd"><span>Conte o que você vende ou faz</span><textarea name="vende" rows="3"></textarea></label>
+        </fieldset>
+        <fieldset>
+          <h3 class="lg"><span class="n">03</span>Como quer participar</h3>
+          <div class="opc" id="opc">
+            <label class="op"><input type="radio" name="cota" value="bronze"><div><span><b>Bronze</b><small>Telão, site e stories</small></span><em>R$ 199</em></div></label>
+            <label class="op"><input type="radio" name="cota" value="prata"><div><span><b>Prata</b><small>+ story, kit, sorteio e destaque</small></span><em>R$ 399</em></div></label>
+            <label class="op"><input type="radio" name="cota" value="excelente"><div><span><b>A Mais Excelente</b><small>+ mesa ou estande, palco, post e exclusividade</small></span><em>R$ 799</em></div></label>
+            <label class="op"><input type="radio" name="cota" value="personalizado"><div><span><b>Personalizada</b><small>Permuta ou valor acima de R$&nbsp;800</small></span><em>proposta</em></div></label>
+            <label class="op"><input type="radio" name="cota" value="conversar"><div><span><b>Ainda não sei</b><small>Quero conversar primeiro</small></span><em></em></div></label>
+          </div>
+          <label class="fd so-perso" hidden><span>Sua proposta <i>(produtos, serviços, quantidade ou valor)</i></span><textarea name="permuta" rows="3"></textarea></label>
+        </fieldset>
+        <fieldset>
+          <h3 class="lg"><span class="n">04</span>Contato</h3>
+          <div class="fd"><span>Melhor forma de falar com você</span></div>
+          <div class="chips" id="contatos"></div>
+          <div class="fd"><span>Melhor horário</span></div>
+          <div class="chips" id="horarios"></div>
+          <label class="fd"><span>Mensagem ou dúvida <i>(opcional)</i></span><textarea name="mensagem" rows="3"></textarea></label>
+          <label class="ck"><input type="checkbox" name="aceite"><span>Autorizo o AME a entrar em contato comigo sobre a parceria. Os dados são usados só para isso, como explica a <a href="/#privacidade">política de privacidade</a> do site.</span></label>
+          <p class="erro" id="erro" role="alert"></p>
+          <button class="bt" type="submit" id="bt">Enviar ficha <span class="ar">→</span></button>
+          <p class="nota">Prefere falar direto? WhatsApp <a href="https://wa.me/5571986384948" target="_blank" rel="noopener">(71) 98638-4948</a> ou Instagram <a href="https://instagram.com/amexcelente" target="_blank" rel="noopener">@amexcelente</a>.</p>
+        </fieldset>
+      </form>
+      <div class="ok" id="ok" role="status">
+        <div class="st"><svg class="star"><use href="#star2"/></svg></div>
+        <h3>Ficha recebida!</h3>
+        <p>Obrigado por acreditar no AME! Vamos entrar em contato pelo WhatsApp para conversar sobre a parceria.</p>
+        <a class="bt" href="/">Conhecer o AME 27</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dock glass" id="dock"><a class="bt gl" href="#cotas">Cotas</a><a class="bt pk" href="#ficha">Quero patrocinar</a></div>
+
+<footer><div class="wrap"><span>AME 27 · A Mais Excelente · 20 de março de 2027 · Vila de Abrantes, Camaçari-BA</span><a href="https://instagram.com/amexcelente" target="_blank" rel="noopener">@amexcelente</a></div></footer>
 
 <script>
 (function () {
+  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // revelar ao rolar
+  var rv = [].slice.call(document.querySelectorAll(".rv"));
+  if ("IntersectionObserver" in window && !reduz) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+    rv.forEach(function (el) { io.observe(el); });
+  } else rv.forEach(function (el) { el.classList.add("in"); });
+
+  // preço sobe contando quando aparece
+  if (!reduz && "IntersectionObserver" in window) {
+    var ns = [].slice.call(document.querySelectorAll("[data-n]"));
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (!e.isIntersecting) return; io2.unobserve(e.target);
+      var el = e.target, fim = +el.getAttribute("data-n"), ini = Math.round(fim * .6), t0 = null;
+      function passo(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(ini + (fim - ini) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(passo); else el.textContent = fim; }
+      requestAnimationFrame(passo);
+      setTimeout(function () { el.textContent = fim; }, 1500); // garante o preço certo
+    }); }, { threshold: .2 });
+    ns.forEach(function (el) { io2.observe(el); });
+  }
+
+  // cartões das cotas inclinam com o dedo ou o mouse
+  if (!reduz) [].forEach.call(document.querySelectorAll("[data-tilt]"), function (c) {
+    var base = getComputedStyle(c).transform;
+    c.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = "perspective(1200px) rotateY(" + (x * 8).toFixed(2) + "deg) rotateX(" + (-y * 8).toFixed(2) + "deg) translateY(" + (c.classList.contains("top") && innerWidth >= 1080 ? -18 : -4) + "px)";
+    });
+    c.addEventListener("pointerleave", function () { c.style.transform = ""; });
+  });
+
+  // ficha
   var RAMOS = ["Moda / roupas", "Beleza / salão / estética", "Maquiagem", "Livraria / artigos cristãos", "Confeitaria / café / alimentação", "Flores / decoração", "Saúde (ótica, farmácia, clínica)", "Outro"];
   function chips(id, nome, lista) { document.getElementById(id).innerHTML = lista.map(function (v) { return '<label class="chip"><input type="checkbox" name="' + nome + '" value="' + v + '"><span>' + v + "</span></label>"; }).join(""); }
   chips("ramos", "ramos", RAMOS); chips("contatos", "contatos", ["WhatsApp", "Instagram", "E-mail", "Ligação"]); chips("horarios", "horarios", ["Manhã", "Tarde", "Noite"]);
   var f = document.getElementById("f"), erro = document.getElementById("erro"), bt = document.getElementById("bt");
+  function cotaMuda() { var c = f.querySelector('input[name="cota"]:checked'); f.querySelector(".so-perso").hidden = !c || c.value !== "personalizado"; }
   f.addEventListener("change", function (e) {
-    if (e.target.name === "cota") f.querySelector(".so-permuta").hidden = e.target.value !== "permuta";
+    if (e.target.name === "cota") cotaMuda();
     if (e.target.name === "ramos" && e.target.value === "Outro") f.querySelector(".so-outro").hidden = !e.target.checked;
+  });
+  // "Quero a Prata" já marca a cota na ficha
+  [].forEach.call(document.querySelectorAll("[data-cota]"), function (a) {
+    a.addEventListener("click", function () {
+      var i = f.querySelector('input[name="cota"][value="' + a.getAttribute("data-cota") + '"]');
+      if (!i) return; i.checked = true; cotaMuda();
+      var op = i.closest(".op"); op.classList.remove("pulsa"); void op.offsetWidth; setTimeout(function () { op.classList.add("pulsa"); }, 700);
+    });
   });
   f.whatsapp.addEventListener("input", function (e) {
     if (e.inputType && e.inputType.indexOf("delete") === 0) return;
@@ -206,7 +490,8 @@ footer .in { max-width: 720px; margin: 0 auto; display: flex; flex-wrap: wrap; j
     f.whatsapp.value = o;
   });
   function marcados(nome) { return [].slice.call(f.querySelectorAll('input[name="' + nome + '"]:checked')).map(function (x) { return x.value; }); }
-  function mostra(t, campo) { erro.textContent = t; erro.classList.add("on"); if (campo) { campo.focus(); campo.scrollIntoView({ block: "center", behavior: "smooth" }); } }
+  function mostra(t, campo) { erro.textContent = t; erro.classList.add("on"); if (campo) { if (campo.focus) campo.focus({ preventScroll: true }); campo.scrollIntoView({ block: "center", behavior: "smooth" }); } }
+  var TXT = bt.innerHTML;
   f.addEventListener("submit", function (e) {
     e.preventDefault(); erro.classList.remove("on");
     var v = function (n) { return (f.elements[n].value || "").trim(); }, cota = f.querySelector('input[name="cota"]:checked');
@@ -215,7 +500,7 @@ footer .in { max-width: 720px; margin: 0 auto; display: flex; flex-wrap: wrap; j
     if (v("whatsapp").replace(/\D/g, "").length < 10) return mostra("Informe o WhatsApp com DDD.", f.whatsapp);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) return mostra("Confira o e-mail.", f.email);
     if (v("cidade").length < 2) return mostra("Informe a cidade.", f.cidade);
-    if (!cota) return mostra("Escolha como quer participar.", document.getElementById("cotas"));
+    if (!cota) return mostra("Escolha como quer participar.", document.getElementById("opc"));
     if (!f.aceite.checked) return mostra("Para enviar, marque a autorização de contato.", f.aceite);
     var corpo = { empresa: v("empresa"), responsavel: v("responsavel"), whatsapp: v("whatsapp"), instagram: v("instagram"), email: v("email"), cidade: v("cidade"),
       ramos: marcados("ramos"), ramoOutro: v("ramoOutro"), vende: v("vende"), cota: cota.value, permuta: v("permuta"),
@@ -224,11 +509,16 @@ footer .in { max-width: 720px; margin: 0 auto; display: flex; flex-wrap: wrap; j
     fetch("/api/patrocinio", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (j) {
-        if (j.ok) { f.style.display = "none"; document.getElementById("ok").classList.add("on"); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-        bt.disabled = false; bt.textContent = "Enviar ficha"; mostra(j.erro || "Não deu para enviar agora. Tente de novo em instantes.");
+        if (j.ok) { f.style.display = "none"; document.getElementById("ok").classList.add("on"); document.getElementById("ficha").scrollIntoView({ behavior: "smooth" }); return; }
+        bt.disabled = false; bt.innerHTML = TXT; mostra(j.erro || "Não deu para enviar agora. Tente de novo em instantes.");
       })
-      .catch(function () { bt.disabled = false; bt.textContent = "Enviar ficha"; mostra("Sem conexão. Confira a internet e tente de novo."); });
+      .catch(function () { bt.disabled = false; bt.innerHTML = TXT; mostra("Sem conexão. Confira a internet e tente de novo."); });
   });
+
+  // botão flutuante some no topo e na ficha
+  var dock = document.getElementById("dock"), hero = document.querySelector(".hero"), ficha = document.getElementById("ficha");
+  function dk() { var y = scrollY, h = hero.offsetHeight, fT = ficha.getBoundingClientRect().top; dock.classList.toggle("fora", y < h * .6 || fT < innerHeight * .9); }
+  addEventListener("scroll", dk, { passive: true }); dk();
 })();
 </script>
 </body>

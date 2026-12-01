@@ -113,7 +113,7 @@ async function painel(env, tipo, msg) {
   if (tipo === "dinheiro") return baixa("ame27-dinheiro.csv", planilha(env, pagos, movs));
   if (tipo === "patrocinios") {
     const { results } = await env.DB.prepare("SELECT * FROM patrocinios ORDER BY criado_em").all();
-    const linhas = [["Ficha", "Enviada em", "Empresa", "Responsável", "WhatsApp", "Instagram", "E-mail", "Cidade", "Ramo", "O que vende", "Participação", "Permuta", "Falar por", "Horário", "Mensagem"]];
+    const linhas = [["Ficha", "Enviada em", "Empresa", "Responsável", "WhatsApp", "Instagram", "E-mail", "Cidade", "Ramo", "O que vende", "Participação", "Proposta", "Falar por", "Horário", "Mensagem"]];
     for (const r of results) {
       const d = JSON.parse(r.dados);
       linhas.push([r.id, quando(r.criado_em), d.empresa, d.responsavel, d.whatsapp, d.instagram ? "@" + d.instagram : "", d.email, d.cidade, d.ramos.join(", ") + (d.ramoOutro ? " (" + d.ramoOutro + ")" : ""), d.vende, COTAS[d.cota] || d.cota, d.permuta, d.contatos.join(", "), d.horarios.join(", "), d.mensagem]);
@@ -165,7 +165,7 @@ async function painel(env, tipo, msg) {
   const erros = pagos.filter((p) => p.erro_email);
   const entraram = ings.filter((i) => i.usado_em).length;
   const { results: fichas } = await env.DB.prepare("SELECT * FROM patrocinios ORDER BY criado_em DESC").all();
-  const COTA_CURTA = { bronze: "Bronze", prata: "Prata", ouro: "Ouro", permuta: "Permuta", conversar: "Quer conversar" };
+  const COTA_CURTA = { bronze: "Bronze · R$ 199", prata: "Prata · R$ 399", excelente: "A Mais Excelente · R$ 799", personalizado: "Personalizada", conversar: "Quer conversar", ouro: "Ouro", permuta: "Permuta" };
   const listaFichas = fichas.map((r) => { const d = JSON.parse(r.dados); return `<tr><td>${esc(quando(r.criado_em))}</td><td><b>${esc(d.empresa)}</b><br><small>${esc(d.cidade)}</small></td><td>${esc(d.responsavel)}<br><small><a href="https://wa.me/55${esc(d.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>${d.instagram ? ` · <a href="https://instagram.com/${encodeURIComponent(d.instagram)}" target="_blank" rel="noopener">@${esc(d.instagram)}</a>` : ""}</small></td><td>${esc(COTA_CURTA[d.cota] || d.cota)}</td></tr>`; }).join("");
   let falhas = [];
   try { falhas = (await env.DB.prepare("SELECT quando, onde, msg FROM falhas ORDER BY quando DESC LIMIT 15").all()).results; } catch { /* tabela ainda não criada */ }
