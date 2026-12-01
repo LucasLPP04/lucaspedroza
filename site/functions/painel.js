@@ -14,6 +14,7 @@ import { pdfIngressos } from "./api/_lib/ingresso-pdf.js";
 import { emailsDoPedido, envia, moldura, organizacao } from "./api/_lib/email.js";
 import { LEMBRETES } from "./api/lembretes.js";
 import { COTAS } from "./api/patrocinio.js";
+import { planilhaCompleta } from "./api/_lib/planilha.js";
 import { movimentos, secaoHtml, registra, apaga, nota, planilha, ESTILO_DINHEIRO, SCRIPT_DINHEIRO } from "./api/_lib/dinheiro.js";
 import { logado, senhaCerta, entra, sai, telaSenha, lerFormulario, esc, ESTILO } from "./api/_lib/sessao.js";
 
@@ -84,6 +85,9 @@ export async function onRequestPost({ request, env }) {
     } catch (e) {
       return volta("Não deu para registrar: " + String(e.message || e).slice(0, 200), "dinheiro");
     }
+  }
+  if (acao === "planilha") {
+    try { return volta(await planilhaCompleta(env), "dinheiro"); } catch (e) { return volta("A planilha não respondeu: " + String(e.message || e).slice(0, 200), "dinheiro"); }
   }
   if (acao === "apagar-mov") return volta(await apaga(env, f.get("id")), "dinheiro");
   if (acao === "reenviar") {

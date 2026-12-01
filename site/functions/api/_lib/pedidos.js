@@ -3,6 +3,7 @@ import { buscaPagamento, pagamentosDoPedido, nomeContaAtual } from "./mercadopag
 import { pdfIngressos } from "./ingresso-pdf.js";
 import { emailsDoPedido, avisaVenda } from "./email.js";
 import { conteudoQR, agoraISO } from "./util.js";
+import { atualizaPlanilha } from "./planilha.js";
 
 // Guarda os erros para a organização (e eu) conseguirmos ver o que aconteceu.
 export async function registraFalha(env, onde, e) {
@@ -83,6 +84,7 @@ export async function aplicaPagamento(env, pagamento, base) {
         const { results } = await env.DB.prepare("SELECT nome FROM ingressos WHERE pedido_id = ? ORDER BY rowid").bind(pedido.id).all();
         await avisaVenda(env, { ...pedido, status: "pago" }, results);
       } catch (e) { await registraFalha(env, "aviso de venda " + pedido.id, e); }
+      await atualizaPlanilha(env, ["V-" + pedido.id]); // planilha do Google (nunca atrapalha)
     }
     return "pago";
   }
@@ -90,6 +92,8 @@ export async function aplicaPagamento(env, pagamento, base) {
   // pago e depois estornado: o ingresso deixa de valer
   if (pedido.status === "pago" && (nova === "reembolsado" || nova === "cancelado")) {
     await env.DB.prepare("UPDATE pedidos SET status = ?, mp_status = ? WHERE id = ?").bind(nova, pagamento.status, id).run();
+    try { await env.DB.prepare("UPDATE pedidos SET devolvido_em = ? WHERE id = ?").bind(agoraISO(), id).run(); } catch { /* coluna nova */ }
+    await atualizaPlanilha(env, ["D-" + id]);
     return nova;
   }
   if (pedido.status !== "pago") {

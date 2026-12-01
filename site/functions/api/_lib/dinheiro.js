@@ -4,6 +4,7 @@ import { brl, novoId, agoraISO } from "./util.js";
 import { esc } from "./sessao.js";
 import { contas } from "./mercadopago.js";
 import { envia, moldura, p, organizacao } from "./email.js";
+import { atualizaPlanilha } from "./planilha.js";
 
 export const TIPOS = { gasto: "Gasto", retirada: "Retirada do Mercado Pago", entrada: "Outra entrada" };
 const FEITO = { gasto: "Gasto registrado", retirada: "Retirada registrada", entrada: "Entrada registrada" };
@@ -99,7 +100,8 @@ export function secaoHtml(env, pagos, movs) {
 <h2 style="font-size:18px">Movimentos (${movs.length})</h2>
 <div class="wrap scroll"><table><tr><th>Data</th><th>Descrição</th><th>Nota</th><th class="r">Valor</th><th></th></tr>${lista || '<tr><td colspan="5">Nada registrado ainda.</td></tr>'}</table></div>
 ${linhasCat ? `<h2 style="font-size:18px">Gastos por categoria</h2><div class="wrap"><table><tr><th>Categoria</th><th class="r">Total</th></tr>${linhasCat}<tr><td><b>Total</b></td><td class="r"><b>${brl(s.gastos)}</b></td></tr></table></div>` : ""}
-<div class="dl"><a class="bt" href="?tipo=dinheiro">Baixar planilha de gastos e retiradas</a></div>`;
+<div class="dl"><a class="bt" href="/saldo">Ver o saldo (tela de banco)</a>${env.PLANILHA_LINK ? `<a class="bt" href="${esc(env.PLANILHA_LINK)}" target="_blank" rel="noopener">Abrir a planilha do Google</a>` : ""}<a class="bt" href="?tipo=dinheiro">Baixar planilha (CSV)</a></div>
+${env.PLANILHA_URL ? `<form method="post" class="lin"><input type="hidden" name="acao" value="planilha"><button>Atualizar a planilha do Google agora</button></form><p class="sub" style="margin:6px 0 0">Ela já se atualiza sozinha a cada registro. Use só se algo não apareceu lá.</p>` : ""}`;
 }
 
 export const ESTILO_DINHEIRO = `
@@ -161,6 +163,8 @@ export async function registra(env, f, pagos) {
   await env.DB.prepare("INSERT INTO movimentos (id, criado_em, data, tipo, valor, descricao, categoria, fornecedor, forma, conta, quem, nota_nome, nota_tipo, nota) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
     .bind(m.id, m.criado_em, m.data, m.tipo, m.valor, m.descricao, m.categoria, m.fornecedor, m.forma, m.conta, m.quem, m.nota_nome, m.nota_tipo, m.nota).run();
 
+  await atualizaPlanilha(env, ["M-" + m.id]); // planilha do Google, com a nota no Drive
+
   // e-mail para a organização: registro de tudo, com a nota em anexo (fica guardada no e-mail também)
   let aviso = "";
   const para = organizacao(env);
@@ -183,7 +187,9 @@ export async function registra(env, f, pagos) {
 
 export async function apaga(env, id) {
   const r = await env.DB.prepare("UPDATE movimentos SET apagado_em = ? WHERE id = ? AND apagado_em IS NULL").bind(agoraISO(), String(id || "")).run();
-  return r.meta && r.meta.changes === 1 ? "Registro apagado." : "Registro não encontrado.";
+  if (!(r.meta && r.meta.changes === 1)) return "Registro não encontrado.";
+  await atualizaPlanilha(env, ["M-" + String(id)]);
+  return "Registro apagado.";
 }
 
 export async function nota(env, id) {

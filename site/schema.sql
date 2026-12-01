@@ -19,7 +19,8 @@ CREATE TABLE IF NOT EXISTS pedidos (
   valor_taxa REAL,                           -- taxa cobrada pelo Mercado Pago
   valor_liquido REAL,                        -- o que fica para a organização
   conta TEXT,                                -- conta do Mercado Pago em que a venda caiu (Lucas, Sara)
-  libera_em TEXT                             -- quando o dinheiro fica disponível no Mercado Pago
+  libera_em TEXT,                            -- quando o dinheiro fica disponível no Mercado Pago
+  devolvido_em TEXT                          -- quando a venda foi devolvida
 );
 CREATE INDEX IF NOT EXISTS pedidos_origem ON pedidos(origem, criado_em);
 

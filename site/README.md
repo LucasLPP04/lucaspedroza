@@ -140,3 +140,15 @@ ficha de patrocínio, separados por vírgula.
 3. Subir o zip de novo para valer. As vendas novas caem na conta nova; cada pedido guarda a conta
    (coluna `conta`) e o painel separa o dinheiro por conta.
 
+## Tela de saldo e planilha do Google
+
+- `/saldo`: o dinheiro numa tela de banco (mesma senha do painel). Saldo disponível = entradas
+  (vendas líquidas + outras entradas) − devoluções − gastos − reserva − o que ainda não liberou.
+- Planilha "Controle financeiro AME 27" (Drive, pasta restrita): o código em `planilha/Codigo.gs`
+  vai em Extensões → Apps Script da planilha, com a chave no lugar de `__CHAVE__`, implantado como
+  App da Web (executar como eu, acesso: qualquer pessoa). Secrets do site: `PLANILHA_URL` (URL do app
+  da web), `PLANILHA_CHAVE` (a mesma chave) e `PLANILHA_LINK` (link da planilha, para os botões).
+- Cada venda, devolução, gasto, entrada e retirada é mandada na hora; o painel tem o botão
+  "Atualizar a planilha do Google agora" para mandar tudo de novo (não duplica: cada linha tem código).
+- As notas fiscais vão para a pasta "Notas fiscais AME 27", ao lado da planilha.
+
