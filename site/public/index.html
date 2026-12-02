@@ -512,11 +512,18 @@ mark { background: var(--pink); color: inherit; }
 .cmb.in > * { animation: cmbIn .55s var(--ease) both; }
 .cmb.in small { animation-delay: .08s; }
 @keyframes cmbIn { from { opacity: 0; transform: translateY(8px); } }
-.cmb-n { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; margin-top: 2px; background: var(--choc); color: var(--beach); font: 500 10.5px/1 var(--ft); letter-spacing: .18em; text-transform: uppercase; }
+.cmb-n { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; margin-top: 2px; color: var(--beach); font: 500 10.5px/1 var(--ft); letter-spacing: .18em; text-transform: uppercase;
+  background: linear-gradient(135deg, rgba(120, 78, 56, .82), rgba(72, 40, 28, .62)); -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(255, 255, 255, .1), 0 10px 22px -12px rgba(72, 40, 28, .65); }
+.cmb-n::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 50%; background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0)); pointer-events: none; }
 .cmb-n svg { width: 9px; height: 12px; fill: var(--pink); }
-.cmb small { display: block; margin-top: 7px; font-size: 13px; opacity: .8; }
+.cmb small { display: block; margin-top: 7px; font-size: 13px; opacity: .85; }
+.cmb .eco { font-weight: 500; white-space: nowrap; padding: 0 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(transparent 40%, rgba(243, 201, 213, .95) 40%, rgba(243, 201, 213, .95) 78%, transparent 78%); }
+.cmb .eco.bump { animation: ecoPisca .7s var(--ease); }
+@keyframes ecoPisca { 30% { background-color: rgba(243, 201, 213, .55); } }
+.tk-price.top .cmb .eco { color: #7a5418; background: linear-gradient(transparent 40%, rgba(230, 201, 138, .65) 40%, rgba(230, 201, 138, .65) 78%, transparent 78%); }
 .cmb small.dica { margin-top: 2px; font-size: 12.5px; opacity: .65; max-width: 34ch; }
-.tk-price.top .cmb-n { background: linear-gradient(120deg, #3a1f15, #6b4a22 55%, #3a1f15); color: #f6e2b3; box-shadow: 0 10px 22px -12px rgba(139, 100, 32, .8); }
+.tk-price.top .cmb-n { background: linear-gradient(120deg, rgba(58, 31, 21, .86), rgba(107, 74, 34, .7) 55%, rgba(58, 31, 21, .86)); color: #f6e2b3; border-color: rgba(230, 201, 138, .55); box-shadow: inset 0 1px 0 rgba(255, 236, 190, .5), inset 0 -1px 0 rgba(230, 201, 138, .15), 0 10px 22px -12px rgba(139, 100, 32, .8); }
 .tk-price.top .cmb-n svg { fill: #e6c98a; }
 .tk-price.top .cmb-n::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 240, 200, .55) 50%, transparent 65%); transform: translateX(-120%); animation: glint 1.6s .2s var(--ease) both; }
 .line { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ln); color: var(--fg); }
@@ -1640,16 +1647,17 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
   function ingTotal() { return S.ing * faixa(S.ing).p; }
   // preço do cartão: rola até o valor novo; em R$ 70 fica dourado e solta estrelas
   var precoAtual = 97, precoAnim = 0, faixaAnt = null;
+  function ecoTxt(fx) { return (fx.min >= 4 ? "4 ou mais ingressos" : fx.min + " ingressos") + ' · você economiza <span class="eco">' + brl((PRECO.ing - fx.p) * S.ing) + "</span>"; }
   function precoIngresso() {
     var fx = faixa(S.ing), alvo = fx.p, el = document.getElementById("tkV"), box = document.getElementById("tkp"), de = document.getElementById("tkDe"), cm = document.getElementById("tkC");
     if (!el) return;
     de.hidden = alvo === PRECO.ing;
     box.classList.toggle("top", alvo === 70);
     if (faixaAnt !== fx.nome) {
-      cm.innerHTML = fx.nome ? '<span class="cmb-n"><svg viewBox="0 0 24 32" aria-hidden="true"><use href="#star2"/></svg>Combo ' + fx.nome + '</span><small>' + (fx.min >= 4 ? "4 ou mais ingressos" : fx.min + " ingressos") + " · você economiza " + brl((PRECO.ing - fx.p) * S.ing) + "</small>"
+      cm.innerHTML = fx.nome ? '<span class="cmb-n"><svg viewBox="0 0 24 32" aria-hidden="true"><use href="#star2"/></svg>Combo ' + fx.nome + '</span><small>' + ecoTxt(fx) + "</small>"
         : '<small class="dica">Leve mais, pague menos: 2 por R$ 85 · 3 por R$ 75 · 4 ou mais por R$ 70 cada.</small>';
       cm.classList.remove("in"); void cm.offsetWidth; cm.classList.add("in");
-    } else if (fx.nome) { var sm = cm.querySelector("small"); if (sm) sm.textContent = (fx.min >= 4 ? "4 ou mais ingressos" : fx.min + " ingressos") + " · você economiza " + brl((PRECO.ing - fx.p) * S.ing); }
+    } else if (fx.nome) { var sm = cm.querySelector("small"); if (sm) { sm.innerHTML = ecoTxt(fx); var eb = sm.querySelector(".eco"); eb.classList.add("bump"); } }
     if (alvo === 70 && faixaAnt !== null && faixaAnt !== fx.nome && !reduce) { var ps = document.getElementById("psp"); ps.classList.remove("go"); void ps.offsetWidth; ps.classList.add("go"); }
     faixaAnt = fx.nome;
     if (alvo === precoAtual) return;
