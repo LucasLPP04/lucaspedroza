@@ -470,6 +470,30 @@ mark { background: var(--pink); color: inherit; }
 .tk-title small, .tk-price small { font-size: 13px; font-weight: 300; opacity: .8; }
 .tk-price { text-align: right; display: flex; flex-direction: column; gap: 4px; flex: none; }
 .tk-price b { font: 500 28px/1.1 var(--ft); font-variant-numeric: tabular-nums; color: var(--ac); }
+/* preço que muda com a quantidade */
+.tk-price .pr { position: relative; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.tk-price .pr s { font-size: 14px; opacity: .5; font-variant-numeric: tabular-nums; }
+.tk-price b { display: inline-block; transform-origin: left 70%; transition: color .4s; }
+.tk-price b.bump { animation: pBump .65s var(--ease); }
+.tk-price b.rola { filter: blur(.4px); }
+@keyframes pBump { 0% { transform: translateY(0); } 30% { transform: translateY(-5px) scale(1.06); } 100% { transform: none; } }
+.tk-price.top b { background: linear-gradient(100deg, #6e4a14 0%, #a87a2c 32%, #e3bf6f 50%, #a87a2c 68%, #6e4a14 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: pBump .65s var(--ease), ouro 2.6s linear infinite; }
+@keyframes ouro { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+.psp { position: absolute; left: 52px; top: 50%; width: 0; height: 0; pointer-events: none; z-index: 3; }
+.psp svg { position: absolute; width: 12px; height: 16px; margin: -8px -6px; fill: #c49a45; opacity: 0; }
+.psp.go svg { animation: spark 1.1s var(--ease) both; }
+.psp svg:nth-child(3n) { fill: var(--pink); }
+.cmb { min-height: 20px; }
+.cmb.in > * { animation: cmbIn .55s var(--ease) both; }
+.cmb.in small { animation-delay: .08s; }
+@keyframes cmbIn { from { opacity: 0; transform: translateY(8px); } }
+.cmb-n { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; margin-top: 2px; background: var(--choc); color: var(--beach); font: 500 10.5px/1 var(--ft); letter-spacing: .18em; text-transform: uppercase; }
+.cmb-n svg { width: 9px; height: 12px; fill: var(--pink); }
+.cmb small { display: block; margin-top: 7px; font-size: 13px; opacity: .8; }
+.cmb small.dica { margin-top: 2px; font-size: 12.5px; opacity: .65; max-width: 34ch; }
+.tk-price.top .cmb-n { background: linear-gradient(120deg, #3a1f15, #6b4a22 55%, #3a1f15); color: #f6e2b3; box-shadow: 0 10px 22px -12px rgba(139, 100, 32, .8); }
+.tk-price.top .cmb-n svg { fill: #e6c98a; }
+.tk-price.top .cmb-n::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 240, 200, .55) 50%, transparent 65%); transform: translateX(-120%); animation: glint 1.6s .2s var(--ease) both; }
 .line { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ln); color: var(--fg); }
 .line strong { display: block; font-weight: 400; font-size: 16px; }
 .line em { font-style: normal; font-size: 12.5px; opacity: .65; }
@@ -596,7 +620,7 @@ mark { background: var(--pink); color: inherit; }
 /* versão 2: ingresso em destaque */
 .tk[data-tv="2"] .tk-head, .tk[data-tv="2"] .ql { --fg: var(--choc); --ln: rgba(72, 40, 28, .14); --ln2: rgba(72, 40, 28, .4); --ac: var(--choc); background: var(--paper); margin-inline: calc(-.5 * var(--pad)); padding-inline: calc(.5 * var(--pad) + 4px); }
 .tk[data-tv="2"] .tk-head { padding-top: 22px; padding-bottom: 6px; align-items: flex-start; flex-direction: column; gap: 14px; }
-.tk[data-tv="2"] .tk-price { text-align: left; flex-direction: row; align-items: baseline; gap: 10px; }
+.tk[data-tv="2"] .tk-price { text-align: left; flex-direction: column; align-items: flex-start; gap: 6px; }
 .tk[data-tv="2"] .tk-price b { font-size: 28px; }
 .tk[data-tv="2"] .ql { margin-top: -20px; border: 0; padding-block: 12px 22px; position: relative; }
 .tk[data-tv="2"] .ql::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 12px; background: radial-gradient(circle at 6px 6px, var(--bg) 4px, transparent 4.5px) 0 0 / 14px 12px repeat-x; }
@@ -952,24 +976,6 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
   .dock.lbl { font-size: 12px; }
 }
 
-/* combos de ingresso: selos de vidro, apagados até o combo entrar */
-.ing-cb { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px 6px; padding-top: 2px; }
-.cbx { display: flex; flex-direction: column; align-items: center; gap: 7px; }
-.cbb { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 9px 10px; font-size: 9.5px; letter-spacing: .12em; white-space: nowrap; overflow: hidden; color: var(--beach);
-  background: linear-gradient(135deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .06)); -webkit-backdrop-filter: blur(10px) saturate(170%); backdrop-filter: blur(10px) saturate(170%);
-  border: 1px solid rgba(255, 255, 255, .38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -1px 0 rgba(255, 255, 255, .12), 0 8px 18px -8px rgba(0, 0, 0, .45);
-  opacity: .3; filter: saturate(0); transform: scale(.96); transition: opacity .5s, transform .6s var(--ease), filter .5s; }
-.cbb svg { width: 11px; height: 11px; fill: currentColor; }
-.cbb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .5) 50%, transparent 65%); transform: translateX(-120%); }
-.cbx.on .cbb { opacity: 1; filter: none; transform: none; }
-.cbx.on .cbb::after { animation: glint 1.3s .15s var(--ease) both; }
-.cbx small { font-size: 10px; line-height: 1.45; text-align: center; letter-spacing: .02em; color: var(--fg); opacity: .4; transition: opacity .5s; }
-.cbx.on small { opacity: .75; }
-.cbw { position: relative; display: inline-flex; }
-.cbn { position: absolute; top: -9px; right: -9px; z-index: 2; min-width: 22px; padding: 4px 5px; text-align: center; font: 500 10px/1 var(--ft); font-style: normal; font-variant-numeric: tabular-nums; letter-spacing: .02em; background: var(--beach); color: var(--choc); box-shadow: 0 4px 10px -3px rgba(0, 0, 0, .45); }
-.cbn:empty { display: none; }
-.cbn.pop { animation: cbnPop .45s var(--ease); }
-@keyframes cbnPop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.15); opacity: 1; } 100% { transform: none; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1420,7 +1426,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     '<h4>Mudanças nesta política</h4><p>Se esta política mudar, a nova versão será publicada aqui, com a data de atualização.</p>');
   var TERMOS = ans('<p class="upd">Atualizados em 29 de novembro de 2026</p>' +
     '<h4>O evento</h4><p>AME 27, A Mais Excelente: 20 de março de 2027, das 13h30 às 18h15, em Vila de Abrantes, Camaçari-BA. O local exato será informado por e-mail a quem tem ingresso e no Instagram @amexcelente. A programação pode ter pequenos ajustes de horário, que serão avisados no Instagram @amexcelente.</p>' +
-    '<h4>Ingresso</h4><ul><li>R$ 97,00 por pessoa, sem limite de quantidade por compra.</li><li>Combos aplicados automaticamente: Casadinha, 2 ingressos por R$ 170,00 (R$ 85,00 cada), e A Mais Excelente, 4 ingressos por R$ 280,00 (R$ 70,00 cada).</li><li>Cada ingresso é nominal e chega por e-mail, em PDF com QR code. Para trocar o nome de um ingresso, fale com a gente pelo WhatsApp <a href="https://wa.me/5571986384948" target="_blank" rel="noopener">(71) 98638-4948</a>.</li><li>Na entrada, apresente o QR code e um documento com foto. Cada QR code vale uma entrada.</li><li>Idade mínima: 16 anos. Crianças de até 3 anos podem entrar acompanhadas.</li></ul>' +
+    '<h4>Ingresso</h4><ul><li>R$ 97,00 por pessoa, sem limite de quantidade por compra.</li><li>O valor de cada ingresso cai conforme a quantidade comprada no mesmo pedido: 2 ingressos por R$ 85,00 cada (Casadinha), 3 por R$ 75,00 cada (Trio) e 4 ou mais por R$ 70,00 cada (A Mais Excelente). O desconto é aplicado automaticamente.</li><li>Cada ingresso é nominal e chega por e-mail, em PDF com QR code. Para trocar o nome de um ingresso, fale com a gente pelo WhatsApp <a href="https://wa.me/5571986384948" target="_blank" rel="noopener">(71) 98638-4948</a>.</li><li>Na entrada, apresente o QR code e um documento com foto. Cada QR code vale uma entrada.</li><li>Idade mínima: 16 anos. Crianças de até 3 anos podem entrar acompanhadas.</li></ul>' +
     '<h4>Camisas</h4><ul><li>R$ 70,00 cada, ou R$ 120,00 no combo de uma rosa com uma marrom. Podem ser compradas com ou sem ingresso.</li><li>Pedidos até 6 de março de 2027.</li><li>Retirada na Barbearia Dhuiack (Rua do Cemitério, Vila de Abrantes) ou por Uber Flash, pedido e pago por você, nas datas 13, 14 e 15 de março de 2027. Você recebe as datas por e-mail e um lembrete automático antes da retirada.</li></ul>' +
     '<h4>Pagamento</h4><p>Pelo Mercado Pago, por Pix, cartão de crédito ou boleto. Pix e cartão são aprovados na hora; o boleto leva até 3 dias úteis para compensar. O ingresso é enviado depois da aprovação.</p>' +
     '<h4>Cancelamento, reembolso e troca</h4><p>Você tem 7 dias, a partir da compra, para desistir com reembolso integral, como prevê o Código de Defesa do Consumidor (art. 49). Depois desse prazo, pedidos de reembolso, devolução ou troca de tamanho da camisa são feitos por mensagem no WhatsApp <a href="https://wa.me/5571986384948" target="_blank" rel="noopener">(71) 98638-4948</a> ou no Instagram @amexcelente e analisados pela organização. O reembolso volta pela mesma forma de pagamento.</p>' +
@@ -1560,14 +1566,15 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
   var TICKET_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7v10" stroke-dasharray="1.5 1.5"/></svg>';
   var AR = '<span class="ar" aria-hidden="true">→</span>';
   var root = document.getElementById("tkroot");
+  // estrelas que explodem em volta do preço quando chega em R$ 70
+  var psp = ""; for (var pi = 0; pi < 10; pi++) { var pa = pi / 10 * Math.PI * 2, pr = 46 + (pi % 2) * 26; psp += '<svg viewBox="0 0 24 32" style="--sx:' + Math.round(Math.cos(pa) * pr * 1.5) + "px;--sy:" + Math.round(Math.sin(pa) * pr) + 'px;animation-delay:' + (pi % 3) * 40 + 'ms"><use href="#star2"/></svg>'; }
   var sparks = ""; for (var i = 0; i < 8; i++) { var a = i / 8 * Math.PI * 2, r = 80 + (i % 2) * 40; sparks += '<svg viewBox="0 0 24 24" style="--sx:' + Math.round(Math.cos(a) * r) + "px;--sy:" + Math.round(Math.sin(a) * r * 0.8) + "px;animation-delay:" + (i % 3) * 60 + 'ms"><use href="#star"/></svg>'; }
   function stepper(k, label) { return '<div class="stepper"><button type="button" data-act="' + k + '-" aria-label="Menos ' + label + '">−</button><output id="q-' + k + '" aria-live="polite"></output><button type="button" data-act="' + k + '+" aria-label="Mais ' + label + '">+</button></div>'; }
   root.innerHTML =
     '<form class="tk" novalidate>' +
     '<div class="wz"><div class="wz-t"><span class="lbl" id="wzT"></span><span class="lbl" id="wzN"></span></div><div class="wz-b"><i id="wzB"></i></div></div>' +
-    '<div class="tk-head" data-step="1"><div class="tk-title"><span class="lbl">Ingresso</span><b>AME 27</b><small>20.03.2027 · 13h30 · Vila de Abrantes</small><small>Nominal, com QR code para a entrada</small></div><div class="tk-price"><b>R$ 97,00</b><small>por pessoa</small></div></div>' +
+    '<div class="tk-head" data-step="1"><div class="tk-title"><span class="lbl">Ingresso</span><b>AME 27</b><small>20.03.2027 · 13h30 · Vila de Abrantes</small><small>Nominal, com QR code para a entrada</small></div><div class="tk-price" id="tkp"><div class="pr"><b id="tkV">R$ 97,00</b><small>por pessoa</small><s id="tkDe" hidden>R$ 97,00</s><span class="psp" id="psp" aria-hidden="true">' + psp + '</span></div><div class="cmb" id="tkC" aria-live="polite"></div></div></div>' +
     '<div class="line ql" data-step="1"><div><strong>Ingressos</strong></div>' + stepper("ing", "ingressos") + "</div>" +
-    '<div class="ing-cb" data-step="1"><div class="cbx" data-c="casal"><span class="cbw"><span class="cbb lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>Casadinha</span><i class="cbn"></i></span><small>2 ingressos<br>R$ 85,00 cada</small></div><div class="cbx" data-c="ame"><span class="cbw"><span class="cbb lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>A Mais Excelente</span><i class="cbn"></i></span><small>4 ingressos<br>R$ 70,00 cada</small></div></div>' +
     '<button class="cta cta-top" type="submit" data-step="1"><span id="ctaTop"></span>' + AR + "</button>" +
     '<button type="button" class="add" data-act="addshirt" data-step="2"><span class="th"><img src="img/mini-rosa.webp" alt="" width="260" height="254"><img src="img/mini-marrom.webp" alt="" width="260" height="254"></span><span class="tx"><b>Adicionar camisa</b><small>R$ 70,00 cada - Individual<br>R$ 60,00 cada - Combo duas cores</small></span><span class="tog" aria-hidden="true"><i></i></span></button>' +
     '<div class="opts" data-step="2"><input class="sr" type="radio" name="camisa" id="cm-nao" value="nao"><label class="opt" for="cm-nao"><strong>Sem camisa</strong><em>Só os ingressos</em></label>' +
@@ -1590,10 +1597,36 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
   var prevRows = {}, wasCombo = false;
   function desc(i) { var s = S.shirts[i]; return COR[s.cor] + " · " + s.tam; }
   function sumText() { var n = S.shirts.length, p = []; if (S.ing) p.push(S.ing + (S.ing === 1 ? " ingresso" : " ingressos")); if (S.camisa === "sim") p.push(n + (n === 1 ? " camisa" : " camisas")); return p.join(" + ") || "nada ainda"; }
-  var PRECO = { ing: 97, cam: 70, combo: 120, casal: 170, ame: 280 };
+  var PRECO = { ing: 97, cam: 70, combo: 120 };
+  // preço de cada ingresso conforme a quantidade: 1 = 97, 2 = 85, 3 = 75, 4 ou mais = 70
+  var FAIXAS = [{ min: 4, p: 70, nome: "A Mais Excelente" }, { min: 3, p: 75, nome: "Trio" }, { min: 2, p: 85, nome: "Casadinha" }, { min: 0, p: 97, nome: "" }];
+  function faixa(n) { for (var i = 0; i < FAIXAS.length; i++) if (n >= FAIXAS[i].min) return FAIXAS[i]; }
   // separa a quantidade no melhor preço: primeiro grupos de 4, depois de 2, e o que sobrar é avulso
-  function pacotes(n) { var a = Math.floor(n / 4), r = n % 4; return { ame: a, casal: Math.floor(r / 2), solo: r % 2 }; }
-  function ingTotal() { var k = pacotes(S.ing); return k.ame * PRECO.ame + k.casal * PRECO.casal + k.solo * PRECO.ing; }
+  function ingTotal() { return S.ing * faixa(S.ing).p; }
+  // preço do cartão: rola até o valor novo; em R$ 70 fica dourado e solta estrelas
+  var precoAtual = 97, precoAnim = 0, faixaAnt = null;
+  function precoIngresso() {
+    var fx = faixa(S.ing), alvo = fx.p, el = document.getElementById("tkV"), box = document.getElementById("tkp"), de = document.getElementById("tkDe"), cm = document.getElementById("tkC");
+    if (!el) return;
+    de.hidden = alvo === PRECO.ing;
+    box.classList.toggle("top", alvo === 70);
+    if (faixaAnt !== fx.nome) {
+      cm.innerHTML = fx.nome ? '<span class="cmb-n"><svg viewBox="0 0 24 32" aria-hidden="true"><use href="#star2"/></svg>Combo ' + fx.nome + '</span><small>' + (fx.min >= 4 ? "4 ou mais ingressos" : fx.min + " ingressos") + " · você economiza " + brl((PRECO.ing - fx.p) * S.ing) + "</small>"
+        : '<small class="dica">Leve mais, pague menos: 2 por R$ 85 · 3 por R$ 75 · 4 ou mais por R$ 70 cada.</small>';
+      cm.classList.remove("in"); void cm.offsetWidth; cm.classList.add("in");
+    } else if (fx.nome) { var sm = cm.querySelector("small"); if (sm) sm.textContent = (fx.min >= 4 ? "4 ou mais ingressos" : fx.min + " ingressos") + " · você economiza " + brl((PRECO.ing - fx.p) * S.ing); }
+    if (alvo === 70 && faixaAnt !== null && faixaAnt !== fx.nome && !reduce) { var ps = document.getElementById("psp"); ps.classList.remove("go"); void ps.offsetWidth; ps.classList.add("go"); }
+    faixaAnt = fx.nome;
+    if (alvo === precoAtual) return;
+    var de0 = precoAtual, t0 = null; precoAtual = alvo; cancelAnimationFrame(precoAnim);
+    if (reduce) { el.textContent = brl(alvo); return; }
+    el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump", "rola");
+    (function passo(ts) {
+      if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 650), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = brl(Math.round(de0 + (alvo - de0) * e));
+      if (k < 1) precoAnim = requestAnimationFrame(passo); else { el.textContent = brl(alvo); el.classList.remove("rola"); }
+    })(performance.now());
+  }
   function brl(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
   function combos() { if (S.camisa !== "sim") return 0; var r = 0, m = 0; S.shirts.forEach(function (x) { if (x.cor === "rosa") r++; else m++; }); return Math.min(r, m); }
   function total() { var t = ingTotal(); if (S.camisa === "sim") t += S.shirts.length * PRECO.cam - combos() * (2 * PRECO.cam - PRECO.combo); return t; }
@@ -1615,8 +1648,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     wasCombo = combo;
     document.getElementById("who").textContent = "Camisa " + (S.act + 1) + " · " + desc(S.act);
     document.getElementById("q-ing").textContent = S.ing; document.getElementById("q-cam").textContent = n;
-    var pki = pacotes(S.ing);
-    $$(".cbx").forEach(function (c) { var q = pki[c.getAttribute("data-c")], nb = c.querySelector(".cbn"), tx = q > 0 ? q + "×" : ""; c.classList.toggle("on", q > 0); if (nb.textContent !== tx) { nb.textContent = tx; nb.classList.remove("pop"); void nb.offsetWidth; if (tx) nb.classList.add("pop"); } });
+    precoIngresso();
     tk.querySelector('[data-act="ing-"]').disabled = S.ing <= 0; tk.querySelector('[data-act="ing+"]').disabled = S.ing >= 999;
     tk.querySelector('[data-act="cam-"]').disabled = n <= 1; tk.querySelector('[data-act="cam+"]').disabled = n >= 999;
     document.getElementById("cm-sim").checked = S.camisa === "sim"; document.getElementById("cm-nao").checked = S.camisa !== "sim";
@@ -1626,10 +1658,8 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
       '<div class="panel"><div class="colors">' + ["rosa", "marrom"].map(function (c) { return '<button type="button" class="sw" data-act="cor" data-v="' + c + '" aria-pressed="' + (s.cor === c) + '"><i class="c-' + c + '"></i>' + COR[c] + "</button>"; }).join("") +
       '</div><div class="sizes">' + SIZES.map(function (t) { return '<button type="button" class="size" data-act="tam" data-v="' + t + '" aria-pressed="' + (s.tam === t) + '">' + t + "</button>"; }).join("") + '<button type="button" class="measure" data-sheet="medidas">Tabela de medidas</button></div></div>';
     // recibo
-    var pk = pacotes(S.ing), rows = [];
-    if (pk.ame) rows.push({ k: "ame", ic: TICKET_IC, t: "Combo A Mais Excelente", sub: "4 ingressos · R$ 70,00 cada", q: pk.ame, v: pk.ame * PRECO.ame });
-    if (pk.casal) rows.push({ k: "casal", ic: TICKET_IC, t: "Combo Casadinha", sub: "2 ingressos · R$ 85,00 cada", q: pk.casal, v: pk.casal * PRECO.casal });
-    if (pk.solo) rows.push({ k: "ing", ic: TICKET_IC, t: "Ingresso AME 27", sub: "Nominal · 20.03.2027 · 13h30", q: pk.solo, v: pk.solo * PRECO.ing });
+    var fx = faixa(S.ing), rows = [];
+    if (S.ing) rows.push({ k: "ing", ic: TICKET_IC, t: fx.nome ? "Ingressos · combo " + fx.nome : "Ingresso AME 27", sub: fx.nome ? brl(fx.p) + " cada" + (fx.p < PRECO.ing ? " · economia de " + brl((PRECO.ing - fx.p) * S.ing) : "") : "Nominal · 20.03.2027 · 13h30", q: S.ing, v: S.ing * fx.p });
     if (S.camisa === "sim") {
       var g = {}, order = [];
       S.shirts.forEach(function (x) { var k = x.cor + "-" + x.tam; if (!g[k]) { g[k] = { cor: x.cor, tam: x.tam, q: 0 }; order.push(k); } g[k].q++; });
@@ -1780,7 +1810,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
   var FAQ = [
     { tg: "dia", q: "Quando e onde vai ser o AME?", a: "No dia 20 de março de 2027, das 13h30 às 18h15, em Vila de Abrantes, Camaçari-BA. O local exato está sendo confirmado e será anunciado no Instagram @amexcelente e enviado por e-mail para quem tem ingresso." },
     { tg: "dia", q: "Quem pode participar?", a: "O AME é uma tarde para mulheres a partir de 16 anos, por causa da complexidade dos assuntos. Crianças de até 3 anos podem ir acompanhadas; acima dessa idade e abaixo dos 16, a entrada não é permitida." },
-    { tg: "ingresso", q: "Quanto custa?", a: "O ingresso custa R$ 97,00. Em combo sai mais barato: Casadinha, 2 ingressos por R$ 170,00 (R$ 85,00 cada), e A Mais Excelente, 4 ingressos por R$ 280,00 (R$ 70,00 cada). O desconto entra sozinho conforme a quantidade. A camisa custa R$ 70,00 cada no individual, ou R$ 60,00 cada no combo duas cores (uma rosa + uma marrom, R$ 120,00 o par)." },
+    { tg: "ingresso", q: "Quanto custa?", a: "O ingresso custa R$ 97,00. Comprando junto sai mais barato: 2 ingressos por R$ 85,00 cada, 3 por R$ 75,00 cada, e 4 ou mais por R$ 70,00 cada. O desconto entra sozinho conforme a quantidade. A camisa custa R$ 70,00 cada no individual, ou R$ 60,00 cada no combo duas cores (uma rosa + uma marrom, R$ 120,00 o par)." },
     { tg: "ingresso", q: "Como compro o ingresso?", a: "Pelo botão Inscrever-se, aqui no site. Você escolhe quantos ingressos e camisas quer, sem limite de quantidade, e preenche os dados de cada pessoa e paga no Mercado Pago, por Pix, cartão de crédito ou boleto. Assim que o pagamento é aprovado, cada ingresso chega por e-mail, em PDF com QR code." },
     { tg: "ingresso", q: "Posso comprar para outras pessoas?", a: "Pode. Cada ingresso é nominal: na compra, você informa o nome completo e a data de nascimento de quem vai usar. Todos os ingressos chegam no seu e-mail, um PDF com QR code para cada pessoa, e você repassa." },
     { tg: "ingresso", q: "Quando recebo o ingresso?", a: "Pix e cartão são aprovados na hora, e o ingresso chega em poucos minutos. O boleto leva até 3 dias úteis para compensar, e o ingresso chega depois disso. Se não achar o e-mail, olhe a caixa de spam ou fale com a gente." },

@@ -8,7 +8,7 @@
 //   POST /painel  acao=entrar | sair | teste (envia um ingresso de teste) | reenviar (id do pedido)
 //                 mov (registra gasto, retirada ou entrada) | apagar-mov (id)
 import { lePedido, entrega, logoClaro, confereDevolucoes } from "./api/_lib/pedidos.js";
-import { pacotes } from "./api/_lib/regras.js";
+import { faixa } from "./api/_lib/regras.js";
 import { brl, novoId, conteudoQR } from "./api/_lib/util.js";
 import { pdfIngressos } from "./api/_lib/ingresso-pdf.js";
 import { emailsDoPedido, envia, moldura, organizacao } from "./api/_lib/email.js";
@@ -160,8 +160,9 @@ async function painel(env, tipo, msg) {
   const bruto = soma(pagos, (p) => p.total);
   const taxa = soma(pagos, (p) => p.valor_taxa);
   const liquido = soma(pagos, (p) => (p.valor_liquido != null ? p.valor_liquido : p.total - (p.valor_taxa || 0)));
-  const pk = { ame: 0, casal: 0, solo: 0 };
-  for (const p of pagos) { const k = pacotes(p.n_ingressos); pk.ame += k.ame; pk.casal += k.casal; pk.solo += k.solo; }
+  // ingressos por faixa de preço (pedidos antigos, de antes da mudança de 02/12/2026, contam pela faixa da quantidade)
+  const porFaixa = {};
+  for (const p of pagos) if (p.n_ingressos) { const n = faixa(p.n_ingressos).nome || "Individual"; porFaixa[n] = (porFaixa[n] || 0) + p.n_ingressos; }
   const cam = {};
   let nCam = 0;
   for (const p of pagos) for (const x of JSON.parse(p.camisas)) { cam[x.cor + "|" + x.tam] = (cam[x.cor + "|" + x.tam] || 0) + 1; nCam++; }
@@ -226,7 +227,7 @@ ${erros.length ? `<p class="aviso">${erros.length} pedido(s) pago(s) com falha n
 <div class="c"><small>Valor das vendas</small><b>${brl(bruto)}</b></div>
 <div class="c"><small>Taxas do Mercado Pago</small><b>${brl(taxa)}</b></div>
 <div class="c"><small>Pedidos pagos</small><b>${pagos.length}</b></div>
-<div class="c"><small>Ingressos vendidos</small><b>${ings.length}</b><small>${pk.ame} A Mais Excelente · ${pk.casal} Casadinha · ${pk.solo} avulso(s)</small></div>
+<div class="c"><small>Ingressos vendidos</small><b>${ings.length}</b><small>${["A Mais Excelente", "Trio", "Casadinha", "Individual"].filter((k) => porFaixa[k]).map((k) => `${porFaixa[k]} ${k}`).join(" · ") || "Nenhum ainda"}</small></div>
 <div class="c"><small>Camisas vendidas</small><b>${nCam}</b></div>
 <div class="c"><small>Já entraram no evento</small><b>${entraram}</b><small>de ${ings.length}</small></div>
 <div class="c"><small>Aguardando pagamento (ex.: boleto)</small><b>${pend.length}</b><small>${brl(soma(pend, (p) => p.total))}</small></div>
