@@ -1495,9 +1495,9 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
   function cupomUI() {
     var box = document.getElementById("rcCup"); if (!box) return;
     var inp = document.getElementById("cupIn"), bt = document.getElementById("cupBt"), msg = document.getElementById("cupMsg");
-    box.hidden = S.ing !== 2 && !CUP;
-    if (CUP && S.ing !== CUP.ingressos) { msg.className = "err"; msg.textContent = "O cupom " + CUP.codigo + " vale só para a compra de " + CUP.ingressos + " ingressos."; }
-    else if (CUP) { msg.className = "ok"; msg.textContent = "Cupom " + CUP.codigo + " aplicado: − " + brl(desconto()) + " nos ingressos."; }
+    box.hidden = false;
+    if (CUP && S.ing !== CUP.ingressos) { msg.className = "err"; msg.textContent = "Cupom " + CUP.codigo + " guardado. O desconto de 10% entra quando o pedido tiver exatamente " + CUP.ingressos + " ingressos (não vale para camisas)."; }
+    else if (CUP) { msg.className = "ok"; msg.textContent = "Cupom " + CUP.codigo + " aplicado: − " + brl(desconto()) + " nos 2 ingressos (camisas sem desconto)."; }
     bt.textContent = CUP ? "Remover" : "Aplicar"; inp.readOnly = !!CUP;
   }
   function ligaCupom() {
@@ -1512,7 +1512,6 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
       fetch("/api/cupom?c=" + encodeURIComponent(cod)).then(function (r) { return r.json(); }).then(function (j) {
         bt.disabled = false;
         if (!j.ok) { msg.className = "err"; msg.textContent = "Cupom inválido. Confira o código."; return; }
-        if (j.ingressos !== S.ing) { msg.className = "err"; msg.textContent = "Esse cupom vale só para a compra de " + j.ingressos + " ingressos."; return; }
         CUP = j; render();
       }).catch(function () {
         bt.disabled = false;
