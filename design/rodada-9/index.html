@@ -610,6 +610,8 @@ mark { background: var(--pink); color: inherit; }
 .rc-q span { display: block; font-size: 11px; opacity: .6; margin-top: 4px; }
 .rc-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; }
 .rc-total b { font: 500 24px/1 var(--ft); font-variant-numeric: tabular-nums; }
+.rc-total b s { font-size: 15px; font-weight: 400; opacity: .5; margin-right: 8px; }
+.rcpt .cup { margin: 14px 0 4px; }
 .rcpt .cta { margin-top: 16px; background: var(--choc); color: var(--beach); }
 .rcpt .cta:focus-visible { outline: 2px solid var(--choc); outline-offset: 2px; }
 
@@ -755,8 +757,8 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
 .cup { margin: 18px 0 6px; padding: 14px 14px 12px; border: 1px dashed rgba(72, 40, 28, .35); background: rgba(243, 201, 213, .25); }
 .cup label { display: block; font-size: 13px; margin-bottom: 8px; }
 .cup-l { display: flex; gap: 8px; }
-.cup-l input { flex: 1; min-width: 0; height: 46px; padding: 0 12px; border: 1px solid rgba(72, 40, 28, .3); background: var(--paper); color: var(--choc); font: 500 16px/1 var(--ft); letter-spacing: .18em; text-transform: uppercase; border-radius: 0; }
-.cup-l button { flex: none; height: 46px; padding: 0 16px; border: 0; background: var(--choc); color: var(--beach); font: 500 11px/1 var(--ft); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+.cup-l input { flex: 1; min-width: 0; height: 46px; padding: 0 12px; border: 1px solid rgba(72, 40, 28, .3); background: var(--paper); color: var(--choc); font: 500 15px/1 var(--ft); letter-spacing: 0; text-transform: uppercase; border-radius: 0; padding: 0 10px; }
+.cup-l button { flex: none; height: 46px; padding: 0 12px; border: 0; background: var(--choc); color: var(--beach); font: 500 10.5px/1 var(--ft); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
 .cup small { display: block; margin-top: 8px; font-size: 12.5px; min-height: 1em; }
 .cup small.ok { color: #137333; font-weight: 500; }
 .cup small.err { color: #a0412d; }
@@ -1489,7 +1491,36 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
       '<div class="two">' + campo(p + "nasc", "Nascimento", "text", me ? "bday" : "off", "numeric", "DD/MM/AAAA") + campo(p + "tel", "WhatsApp", "tel", me ? "tel" : "off", "tel", "(00) 00000-0000") + "</div>" +
       campo(p + "email", "E-mail", "email", me ? "email" : "off", "email");
   }
-  var CUP = null; // cupom aplicado no checkout
+  var CUP = null; // cupom aplicado no recibo
+  function cupomUI() {
+    var box = document.getElementById("rcCup"); if (!box) return;
+    var inp = document.getElementById("cupIn"), bt = document.getElementById("cupBt"), msg = document.getElementById("cupMsg");
+    box.hidden = S.ing !== 2 && !CUP;
+    if (CUP && S.ing !== CUP.ingressos) { msg.className = "err"; msg.textContent = "O cupom " + CUP.codigo + " vale só para a compra de " + CUP.ingressos + " ingressos."; }
+    else if (CUP) { msg.className = "ok"; msg.textContent = "Cupom " + CUP.codigo + " aplicado: − " + brl(desconto()) + " nos ingressos."; }
+    bt.textContent = CUP ? "Remover" : "Aplicar"; inp.readOnly = !!CUP;
+  }
+  function ligaCupom() {
+    var inp = document.getElementById("cupIn"), bt = document.getElementById("cupBt"), msg = document.getElementById("cupMsg");
+    if (!inp) return;
+    inp.addEventListener("input", function () { inp.value = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16); msg.textContent = ""; msg.className = ""; });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); bt.click(); } });
+    bt.addEventListener("click", function () {
+      if (CUP) { CUP = null; inp.value = ""; msg.textContent = ""; msg.className = ""; render(); return; }
+      var cod = inp.value.trim(); if (!cod) { msg.className = "err"; msg.textContent = "Digite o código do cupom."; return; }
+      bt.disabled = true; msg.className = ""; msg.textContent = "Conferindo…";
+      fetch("/api/cupom?c=" + encodeURIComponent(cod)).then(function (r) { return r.json(); }).then(function (j) {
+        bt.disabled = false;
+        if (!j.ok) { msg.className = "err"; msg.textContent = "Cupom inválido. Confira o código."; return; }
+        if (j.ingressos !== S.ing) { msg.className = "err"; msg.textContent = "Esse cupom vale só para a compra de " + j.ingressos + " ingressos."; return; }
+        CUP = j; render();
+      }).catch(function () {
+        bt.disabled = false;
+        if (/amaisexcelente/.test(location.hostname)) { msg.className = "err"; msg.textContent = "Sem conexão. Tente de novo."; return; }
+        CUP = { codigo: cod, percentual: 10, ingressos: 2 }; render(); // prévia: simula o cupom (no site, quem confere é o servidor)
+      });
+    });
+  }
   function checkout() {
     var nI = S.ing, cams = S.camisa === "sim" ? S.shirts.map(function (x) { return { cor: x.cor, tam: x.tam }; }) : [], tot = total();
     if (!nI && !cams.length) return;
@@ -1499,42 +1530,12 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     for (var i = 0; i < nI; i++) h += '<fieldset class="tkf" data-i="' + i + '"><legend>Ingresso ' + (i + 1) + "</legend>" + (i === 0 ? '<label class="ck"><input type="checkbox" name="eu" checked><span>Este ingresso é meu</span></label>' : "") + '<div class="tkf-in"' + (i === 0 ? " hidden" : "") + ">" + pessoaHTML("t" + i + "_", false, true) + "</div></fieldset>";
     if (nI) h += '<p class="co-hint">Das outras pessoas, só precisamos do nome e da data de nascimento. Todos os ingressos chegam no seu e-mail, um PDF para cada pessoa. Idade mínima no dia do evento: 16 anos.</p>';
     if (cams.length) h += '<fieldset><legend>Retirada das camisas</legend><div class="ret-info">' + ans('<p><b>Quando:</b> 13, 14 e 15 de março de 2027.</p><p><b>Onde:</b> na Barbearia Dhuiack, Rua do Cemitério, Vila de Abrantes. Se preferir, peça um Uber Flash para buscar, por sua conta.</p><p>Você recebe as datas por e-mail e um <b>lembrete automático</b> antes da retirada.</p>') + '</div></fieldset>';
-    if (nI === 2) h += '<div class="cup"><label for="cupIn">Tem cupom de desconto?</label><div class="cup-l"><input id="cupIn" name="cupom" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO"><button type="button" id="cupBt">Aplicar</button></div><small id="cupMsg"></small></div>';
     h += '<label class="ck"><input type="checkbox" name="aceite"><span>Li e aceito os <a href="#" data-sheet="termos">Termos de compra</a> e a <a href="#" data-sheet="privacidade">Política de privacidade</a>.</span></label><em class="co-err" id="coAc">Para continuar, aceite os termos.</em>' +
       '<label class="ck"><input type="checkbox" name="novidades"><span>Quero receber novidades das próximas edições do AME.</span></label>' +
       '<button class="pay" type="submit"><span>Pagar ' + brl(tot) + "</span>" + AR + '</button><p class="co-note">Pix, cartão ou boleto, no ambiente seguro do Mercado Pago.</p><div class="co-msg" hidden></div></form>';
     conta("abriu");
     sheet("co", "Finalizar pedido", h, function (c) {
       var f = c.querySelector("form");
-      CUP = null;
-      var cupBt = f.querySelector("#cupBt");
-      if (cupBt) {
-        var cupIn = f.querySelector("#cupIn"), cupMsg = f.querySelector("#cupMsg");
-        var atualiza = function () {
-          var d = CUP ? Math.round(ingTotal() * CUP.percentual) / 100 : 0, nt = tot - d;
-          f.querySelector(".co-sum b").innerHTML = d ? '<s>' + brl(tot) + "</s> " + brl(nt) : brl(tot);
-          f.querySelector(".pay span").textContent = "Pagar " + brl(nt);
-          cupMsg.className = CUP ? "ok" : ""; cupMsg.textContent = CUP ? "Cupom " + CUP.codigo + " aplicado: − " + brl(d) + " nos ingressos." : "";
-          cupBt.textContent = CUP ? "Remover" : "Aplicar"; cupIn.readOnly = !!CUP;
-        };
-        cupIn.addEventListener("input", function () { cupIn.value = cupIn.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8); cupMsg.textContent = ""; cupMsg.className = ""; });
-        cupIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); cupBt.click(); } });
-        cupBt.addEventListener("click", function () {
-          if (CUP) { CUP = null; cupIn.value = ""; atualiza(); return; }
-          var cod = cupIn.value.trim(); if (!cod) { cupMsg.className = "err"; cupMsg.textContent = "Digite o código do cupom."; return; }
-          cupBt.disabled = true; cupMsg.className = ""; cupMsg.textContent = "Conferindo…";
-          fetch("/api/cupom?c=" + encodeURIComponent(cod)).then(function (r) { return r.json(); }).then(function (j) {
-            cupBt.disabled = false;
-            if (!j.ok) { cupMsg.className = "err"; cupMsg.textContent = "Cupom inválido. Confira o código."; return; }
-            if (j.ingressos !== S.ing) { cupMsg.className = "err"; cupMsg.textContent = "Esse cupom vale só para a compra de " + j.ingressos + " ingressos."; return; }
-            CUP = j; atualiza();
-          }).catch(function () {
-            cupBt.disabled = false;
-            if (/amaisexcelente/.test(location.hostname)) { cupMsg.className = "err"; cupMsg.textContent = "Sem conexão. Tente de novo."; return; }
-            CUP = { codigo: cod, percentual: 10, ingressos: 2 }; atualiza(); // prévia: simula o cupom (no site, quem confere é o servidor)
-          });
-        });
-      }
       f.addEventListener("input", function (e) {
         var x = e.target, n = x.name || "", del = e.inputType && e.inputType.indexOf("delete") === 0;
         if (!del) { if (/cpf$/.test(n)) x.value = mask(soD(x.value).slice(0, 11), "###.###.###-##"); else if (/nasc$/.test(n)) x.value = mask(soD(x.value).slice(0, 8), "##/##/####"); else if (/tel$/.test(n)) { var d = soD(x.value).slice(0, 11); x.value = mask(d, d.length > 10 ? "(##) #####-####" : "(##) ####-####"); } }
@@ -1635,7 +1636,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     '<div class="line"><div><strong>Camisas</strong><em>Com ou sem ingresso · pedidos até 06/03</em></div>' + stepper("cam", "camisas") + "</div>" +
     '<div id="pers"></div><div class="tail" aria-hidden="true"></div>' +
     "</div></div></div>" +
-    '<div class="rcpt" data-step="3"><div class="rc-h"><span class="lbl">Seu pedido</span><span class="lbl" id="rcN"></span></div><ul class="rc-list" id="rcList"></ul><div class="rc-total"><span class="lbl">Total</span><b id="rcT">R$ —</b></div><button class="cta" type="submit"><span>Continuar para pagamento</span>' + AR + "</button></div>" +
+    '<div class="rcpt" data-step="3"><div class="rc-h"><span class="lbl">Seu pedido</span><span class="lbl" id="rcN"></span></div><ul class="rc-list" id="rcList"></ul><div class="cup" id="rcCup" hidden><label for="cupIn">Tem cupom de desconto?</label><div class="cup-l"><input id="cupIn" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO"><button type="button" id="cupBt">Aplicar</button></div><small id="cupMsg"></small></div><div class="rc-total"><span class="lbl">Total</span><b id="rcT">R$ —</b></div><button class="cta" type="submit"><span>Continuar para pagamento</span>' + AR + "</button></div>" +
     '<div class="wz-nav"><button type="button" class="back" data-act="back">Voltar</button><button type="button" class="cta nx" data-act="next"><span id="nextL"></span>' + AR + "</button></div>" +
     '<div class="tk-bar"><div><span class="lbl">Total</span><b id="barT">R$ —</b><small id="barN"></small></div><button class="cta" type="submit">Continuar' + AR + "</button></div>" +
     "</form>";
@@ -1676,7 +1677,8 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
   }
   function brl(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
   function combos() { if (S.camisa !== "sim") return 0; var r = 0, m = 0; S.shirts.forEach(function (x) { if (x.cor === "rosa") r++; else m++; }); return Math.min(r, m); }
-  function total() { var t = ingTotal(); if (S.camisa === "sim") t += S.shirts.length * PRECO.cam - combos() * (2 * PRECO.cam - PRECO.combo); return t; }
+  function desconto() { return CUP && S.ing === CUP.ingressos ? Math.round(ingTotal() * CUP.percentual) / 100 : 0; }
+  function total() { var t = ingTotal() - desconto(); if (S.camisa === "sim") t += S.shirts.length * PRECO.cam - combos() * (2 * PRECO.cam - PRECO.combo); return t; }
   // o carrinho continua salvo se a pessoa sair e voltar ao site
   var CART = "ame27-carrinho";
   try { var sv = JSON.parse(localStorage.getItem(CART) || "null"); if (sv && Array.isArray(sv.shirts) && sv.shirts.length) { S.ing = Math.max(0, +sv.ing || 0); S.camisa = sv.camisa === "nao" ? "nao" : "sim"; S.shirts = sv.shirts.filter(function (x) { return (x.cor === "rosa" || x.cor === "marrom") && SIZES.indexOf(x.tam) >= 0; }); if (!S.shirts.length) S.shirts = [{ cor: "rosa", tam: "M" }]; } } catch (er) {}
@@ -1720,7 +1722,9 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
     }).join("");
     prevRows = cur;
     var items = S.ing + (S.camisa === "sim" ? n : 0);
-    document.getElementById("rcT").textContent = brl(total()); document.getElementById("barT").textContent = brl(total());
+    var dsc = desconto();
+    document.getElementById("rcT").innerHTML = dsc ? '<s>' + brl(total() + dsc) + "</s>" + brl(total()) : brl(total()); document.getElementById("barT").textContent = brl(total());
+    cupomUI();
     $$('.tk button[type="submit"]').forEach(function (b) { b.disabled = items === 0; });
     save();
     document.getElementById("rcN").textContent = items + (items === 1 ? " item" : " itens");
@@ -1771,6 +1775,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
   }
   document.getElementById("pick").addEventListener("click", function (e) { var b = e.target.closest("button[data-tv]"); if (b) { setTV(b.getAttribute("data-tv")); scrollTo("buy"); } });
   setTV(2);
+  ligaCupom();
 
   // ===== programação
   var PG = [

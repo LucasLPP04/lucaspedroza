@@ -2,7 +2,7 @@
 import { json } from "./_lib/util.js";
 
 export async function achaCupom(env, codigo) {
-  const c = String(codigo || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+  const c = String(codigo || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
   if (!c) return null;
   try {
     const r = await env.DB.prepare("SELECT codigo, percentual, ingressos FROM cupons WHERE codigo = ? AND ativo = 1").bind(c).first();
