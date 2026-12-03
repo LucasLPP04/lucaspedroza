@@ -1563,7 +1563,11 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
             if (!j.ok) { cupMsg.className = "err"; cupMsg.textContent = "Cupom inválido. Confira o código."; return; }
             if (j.ingressos !== S.ing) { cupMsg.className = "err"; cupMsg.textContent = "Esse cupom vale só para a compra de " + j.ingressos + " ingressos."; return; }
             CUP = j; atualiza();
-          }).catch(function () { cupBt.disabled = false; cupMsg.className = "err"; cupMsg.textContent = /amaisexcelente/.test(location.hostname) ? "Sem conexão. Tente de novo." : "Prévia: no site no ar, o cupom é conferido aqui."; });
+          }).catch(function () {
+            cupBt.disabled = false;
+            if (/amaisexcelente/.test(location.hostname)) { cupMsg.className = "err"; cupMsg.textContent = "Sem conexão. Tente de novo."; return; }
+            CUP = { codigo: cod, percentual: 10, ingressos: 2 }; atualiza(); // prévia: simula o cupom (no site, quem confere é o servidor)
+          });
         });
       }
       f.addEventListener("input", function (e) {
