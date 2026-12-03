@@ -16,6 +16,7 @@ export async function salvaPedido(env, pedido) {
     env.DB.prepare(`INSERT INTO pedidos (id, criado_em, status, total, n_ingressos, camisas, entrega, comprador, novidades, origem, conta) VALUES (?, ?, 'pendente', ?, ?, ?, ?, ?, ?, ?, ?)`)
       .bind(pedido.id, agoraISO(), pedido.total, pedido.ingressos.length, JSON.stringify(pedido.camisas), pedido.entrega, JSON.stringify(pedido.comprador), pedido.novidades ? 1 : 0, pedido.origem || null, nomeContaAtual(env)),
   ];
+  if (pedido.cupom) stmts.push(env.DB.prepare("UPDATE pedidos SET cupom = ?, desconto = ? WHERE id = ?").bind(pedido.cupom, pedido.desconto, pedido.id));
   for (const i of pedido.ingressos)
     stmts.push(env.DB.prepare(`INSERT INTO ingressos (codigo, pedido_id, nome, cpf, nasc, tel, email) VALUES (?, ?, ?, ?, ?, ?, ?)`).bind(i.codigo, pedido.id, i.nome, i.cpf, i.nasc, i.tel, i.email));
   await env.DB.batch(stmts);

@@ -20,8 +20,13 @@ CREATE TABLE IF NOT EXISTS pedidos (
   valor_liquido REAL,                        -- o que fica para a organização
   conta TEXT,                                -- conta do Mercado Pago em que a venda caiu (Lucas, Sara)
   libera_em TEXT,                            -- quando o dinheiro fica disponível no Mercado Pago
-  devolvido_em TEXT                          -- quando a venda foi devolvida
+  devolvido_em TEXT,                         -- quando a venda foi devolvida
+  cupom TEXT,                                -- cupom de desconto usado
+  desconto REAL                              -- valor do desconto do cupom
 );
+
+-- cupons de desconto (códigos cadastrados direto no banco, nunca no repositório)
+CREATE TABLE IF NOT EXISTS cupons (codigo TEXT PRIMARY KEY, nome TEXT, percentual REAL NOT NULL, ingressos INTEGER NOT NULL, ativo INTEGER NOT NULL DEFAULT 1, criado_em TEXT);
 CREATE INDEX IF NOT EXISTS pedidos_origem ON pedidos(origem, criado_em);
 
 CREATE TABLE IF NOT EXISTS ingressos (

@@ -19,15 +19,17 @@ export const PRAZO_CAMISAS = Date.parse("2027-03-07T02:59:59Z");
 export const DIA_DO_EVENTO = { y: 2027, m: 3, d: 20 };
 export const IDADE_MINIMA = 16;
 
-export function calcula(nIngressos, camisas) {
+// cupom = { codigo, percentual, ingressos } já conferido no banco; só vale com a quantidade exata de ingressos
+export function calcula(nIngressos, camisas, cupom) {
   let rosa = 0, marrom = 0;
   for (const c of camisas) c.cor === "rosa" ? rosa++ : marrom++;
   const combos = Math.min(rosa, marrom);
   const avulsas = camisas.length - 2 * combos;
   const fx = faixa(nIngressos);
   const ingressos = nIngressos * fx.preco;
-  const total = ingressos + combos * PRECO.combo + avulsas * PRECO.camisa;
-  return { combos, avulsas, total, nIngressos, precoIngresso: fx.preco, faixa: fx.nome };
+  const desconto = cupom && nIngressos === cupom.ingressos ? Math.round(ingressos * cupom.percentual) / 100 : 0;
+  const total = Math.round((ingressos - desconto + combos * PRECO.combo + avulsas * PRECO.camisa) * 100) / 100;
+  return { combos, avulsas, total, nIngressos, precoIngresso: fx.preco, faixa: fx.nome, desconto, cupom: desconto ? cupom.codigo : null };
 }
 
 export const soDigitos = (v) => String(v || "").replace(/\D/g, "");

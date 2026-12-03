@@ -177,6 +177,9 @@ async function painel(env, tipo, msg) {
   catch { fichas = (await env.DB.prepare("SELECT id, criado_em, dados FROM patrocinios ORDER BY criado_em DESC").all()).results; }
   const COTA_CURTA = { bronze: "Bronze · R$ 199", prata: "Prata · R$ 399", excelente: "A Mais Excelente · R$ 799", personalizado: "Personalizada", conversar: "Quer conversar", ouro: "Ouro", permuta: "Permuta" };
   const listaFichas = fichas.map((r) => { const d = JSON.parse(r.dados); return `<tr><td>${esc(quando(r.criado_em))}</td><td><b>${esc(d.empresa)}</b><br><small>${esc(d.cidade)}</small></td><td>${esc(d.responsavel)}<br><small><a href="https://wa.me/55${esc(d.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>${d.instagram ? ` · <a href="https://instagram.com/${encodeURIComponent(d.instagram)}" target="_blank" rel="noopener">@${esc(d.instagram)}</a>` : ""}</small></td><td>${esc(COTA_CURTA[d.cota] || d.cota)}</td><td>${r.situacao === "pago" ? `<b style="color:#137333">Pago</b><br><small>${esc(quando(r.pago_em))}</small>` : r.cota ? esc(SIT_PAT[r.situacao] || "Aguardando pagamento") : "Ficha"}${r.logo_tam ? `<br><small><a href="?logo=${esc(r.id)}" target="_blank" rel="noopener">ver logo</a></small>` : ""}</td></tr>`; }).join("");
+  let cupons = [];
+  try { cupons = (await env.DB.prepare("SELECT c.codigo, c.nome, c.ativo, COUNT(p.id) AS usos, COALESCE(SUM(p.desconto), 0) AS desc FROM cupons c LEFT JOIN pedidos p ON p.cupom = c.codigo AND p.status = 'pago' GROUP BY c.codigo ORDER BY usos DESC, c.codigo").all()).results; } catch { /* tabela ainda não criada */ }
+  const listaCupons = cupons.map((c) => `<tr><td><b>${esc(c.codigo)}</b>${c.ativo ? "" : " <small>(desativado)</small>"}</td><td>${esc(c.nome || "")}</td><td class="r">${c.usos}</td><td class="r">${brl(c.desc)}</td></tr>`).join("");
   let falhas = [];
   try { falhas = (await env.DB.prepare("SELECT quando, onde, msg FROM falhas ORDER BY quando DESC LIMIT 15").all()).results; } catch { /* tabela ainda não criada */ }
   // funil: visitas e aberturas do pedido são contagens anônimas; "foram ao pagamento" é cada pedido criado
@@ -238,6 +241,8 @@ ${secaoHtml(env, pagosMP, movs)}
 <div class="wrap"><table><tr><th>Etapa</th><th class="r">Pessoas</th><th class="r">Passaram</th></tr>${funil}</table></div>
 <h2>Não concluíram a compra (${naoConcluiram.length})</h2><p class="sub" style="margin:0 0 8px">Foram até o Mercado Pago e não pagaram (há mais de 30 minutos), ou tiveram o pagamento recusado.</p>
 <div class="wrap scroll"><table><tr><th>Quando</th><th>Comprador</th><th>WhatsApp</th><th>Itens</th><th class="r">Valor</th><th>Situação</th></tr>${listaNao || '<tr><td colspan="6">Ninguém por enquanto.</td></tr>'}</table></div>
+<h2>Cupons de desconto (${cupons.length})</h2><p class="sub" style="margin:0 0 8px">10% nos ingressos, só em compras de exatamente 2 ingressos. Usos contam só pedidos pagos.</p>
+<div class="wrap scroll"><table><tr><th>Cupom</th><th>De quem é</th><th class="r">Usos</th><th class="r">Desconto dado</th></tr>${listaCupons || '<tr><td colspan="4">Nenhum cupom cadastrado.</td></tr>'}</table></div>
 <h2>Fichas de patrocínio (${fichas.length})</h2>
 <div class="wrap scroll"><table><tr><th>Quando</th><th>Empresa</th><th>Responsável</th><th>Participação</th><th>Situação</th></tr>${listaFichas || '<tr><td colspan="5">Nenhuma ficha ainda.</td></tr>'}</table></div>
 <div class="dl"><a class="bt" href="?tipo=patrocinios">Baixar fichas completas</a></div>

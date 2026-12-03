@@ -3,6 +3,7 @@ import { conferePedido, calcula } from "./_lib/regras.js";
 import { criaPreferencia } from "./_lib/mercadopago.js";
 import { salvaPedido, registraFalha } from "./_lib/pedidos.js";
 import { novoId, json, assinatura } from "./_lib/util.js";
+import { achaCupom } from "./cupom.js";
 
 // no máximo 8 pedidos a cada 10 minutos vindos do mesmo lugar (contra robôs e pedidos falsos em massa)
 const LIMITE = 8, JANELA_MIN = 10;
@@ -31,7 +32,14 @@ async function checkout({ request, env }) {
   const v = conferePedido(corpo);
   if (!v.ok) return json({ erro: v.erro }, 400);
 
-  const conta = calcula(v.ingressos.length, v.camisas);
+  // cupom de desconto (os códigos ficam só no banco)
+  let cupom = null;
+  if (corpo.cupom) {
+    cupom = await achaCupom(env, corpo.cupom);
+    if (!cupom) return json({ erro: "Cupom inválido. Confira o código ou finalize sem ele." }, 400);
+    if (v.ingressos.length !== cupom.ingressos) return json({ erro: `Esse cupom vale só para a compra de ${cupom.ingressos} ingressos.` }, 400);
+  }
+  const conta = calcula(v.ingressos.length, v.camisas, cupom);
   const pedido = {
     id: novoId(10),
     comprador: v.comprador,
@@ -41,6 +49,8 @@ async function checkout({ request, env }) {
     novidades: v.novidades,
     total: conta.total,
     origem,
+    cupom: conta.cupom,
+    desconto: conta.desconto,
   };
 
   try {
