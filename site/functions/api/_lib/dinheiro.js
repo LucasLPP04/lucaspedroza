@@ -6,8 +6,9 @@ import { contas } from "./mercadopago.js";
 import { envia, moldura, p, organizacao } from "./email.js";
 import { atualizaPlanilha } from "./planilha.js";
 
-export const TIPOS = { gasto: "Gasto", retirada: "Retirada do Mercado Pago", entrada: "Outra entrada" };
-const FEITO = { gasto: "Gasto registrado", retirada: "Retirada registrada", entrada: "Entrada registrada" };
+export const TIPOS = { gasto: "Gasto", retirada: "Retirada do Mercado Pago", volta: "Sobra devolvida ao Mercado Pago", entrada: "Outra entrada" };
+const FEITO = { gasto: "Gasto registrado", retirada: "Retirada registrada", volta: "Devolução ao Mercado Pago registrada", entrada: "Entrada registrada" };
+const CONTA_MP = (t) => t === "retirada" || t === "volta"; // movimentos entre o Mercado Pago e o caixa
 export const CATEGORIAS = ["Local e estrutura", "Som, luz e telão", "Decoração", "Lanche e alimentação", "Camisas", "Brindes e caixinhas", "Divulgação", "Palestrantes e convidadas", "Transporte", "Taxas e serviços", "Outros"];
 const FORMAS = ["Pix", "Dinheiro", "Cartão", "Transferência", "Boleto"];
 const QUEM = ["Lucas", "Sara"];
@@ -44,13 +45,14 @@ export async function patrociniosPagos(env) {
 // As contas: vendas líquidas, reserva, o que já liberou, o que já foi retirado e o que ainda pode sair.
 export function resumo(env, pagos, movs) {
   const R = reserva(env), agora = new Date().toISOString();
-  const nomes = [...new Set([...contas(env).map((c) => c.nome), ...pagos.map((x) => x.conta || "Lucas"), ...movs.filter((m) => m.tipo === "retirada").map((m) => m.conta || "Lucas")])];
+  const nomes = [...new Set([...contas(env).map((c) => c.nome), ...pagos.map((x) => x.conta || "Lucas"), ...movs.filter((m) => CONTA_MP(m.tipo)).map((m) => m.conta || "Lucas")])];
   const porConta = nomes.map((nome) => {
     const v = pagos.filter((x) => (x.conta || "Lucas") === nome);
     const liq = (x) => (x.valor_liquido != null ? x.valor_liquido : x.total - (x.valor_taxa || 0));
     const liquido = r2(v.reduce((s, x) => s + liq(x), 0));
     const aLiberar = r2(v.filter((x) => x.libera_em && x.libera_em > agora).reduce((s, x) => s + liq(x), 0));
-    const retirado = r2(movs.filter((m) => m.tipo === "retirada" && (m.conta || "Lucas") === nome).reduce((s, m) => s + m.valor, 0));
+    // o que voltou do caixa para o Mercado Pago desconta do que foi retirado
+    const retirado = r2(movs.filter((m) => CONTA_MP(m.tipo) && (m.conta || "Lucas") === nome).reduce((s, m) => s + (m.tipo === "volta" ? -m.valor : m.valor), 0));
     const guardar = r2(v.filter((x) => !x.patro).reduce((s, x) => s + liq(x), 0) * R); // reserva só sobre as vendas
     const pode = Math.max(0, r2(liquido - aLiberar - guardar - retirado));
     return { nome, vendas: v.length, liquido, aLiberar, guardar, retirado, pode, saldoMP: r2(liquido - retirado) };
@@ -76,7 +78,8 @@ export function secaoHtml(env, pagos, movs) {
   const linhasCat = Object.entries(cat).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="r">${brl(v)}</td></tr>`).join("");
   const lista = movs.slice(0, 60).map((m) => {
     const sinal = m.tipo === "gasto" ? "−" : m.tipo === "entrada" ? "+" : "";
-    const det = m.tipo === "gasto" ? [m.categoria, m.fornecedor, m.forma].filter(Boolean).join(" · ") : m.tipo === "retirada" ? "da conta " + (m.conta || "Lucas") : [m.forma].filter(Boolean).join("");
+    const det0 = m.tipo === "volta" ? "para a conta " + (m.conta || "Lucas") : null;
+    const det = m.tipo === "gasto" ? [m.categoria, m.fornecedor, m.forma].filter(Boolean).join(" · ") : m.tipo === "retirada" ? "da conta " + (m.conta || "Lucas") : det0 || [m.forma].filter(Boolean).join("");
     const nota = m.tipo !== "gasto" ? "" : m.nota_tam ? `<a href="?nota=${esc(m.id)}" target="_blank" rel="noopener">ver nota</a>` : '<span class="sem">sem nota</span>';
     return `<tr><td>${esc(dataBR(m.data))}</td><td><b>${esc(m.descricao)}</b><br><small>${esc(TIPOS[m.tipo] || m.tipo)}${det ? " · " + esc(det) : ""}${m.quem ? " · " + esc(m.quem) : ""}</small></td><td>${nota}</td><td class="r">${sinal}${brl(m.valor)}</td><td><form method="post" class="ap" data-d="${esc(m.descricao)}"><input type="hidden" name="acao" value="apagar-mov"><input type="hidden" name="id" value="${esc(m.id)}"><button class="mini" title="Apagar">×</button></form></td></tr>`;
   }).join("");
@@ -100,9 +103,10 @@ export function secaoHtml(env, pagos, movs) {
 <label>Descrição<input type="text" name="descricao" maxlength="140" placeholder="Ex.: caixinhas para as convidadas" required></label>
 <div class="so-gasto f2"><label>Categoria<select name="categoria">${opc(CATEGORIAS)}</select></label><label>Fornecedor<input type="text" name="fornecedor" maxlength="100" placeholder="Loja ou pessoa"></label></div>
 <div class="so-ge f2"><label>Pago com<select name="forma">${opc(FORMAS)}</select></label><label>Quem pagou<select name="quem">${opc(QUEM, "Sara")}</select></label></div>
-<div class="so-ret f2"><label>Saiu da conta<select name="conta">${opc(nomesConta.length ? nomesConta : ["Lucas"])}</select></label><label>Quem retirou<select name="quem_r">${opc(QUEM)}</select></label></div>
+<div class="so-ret f2"><label><span class="so-r1">Saiu da conta</span><span class="so-v1">Voltou para a conta</span><select name="conta">${opc(nomesConta.length ? nomesConta : ["Lucas"])}</select></label><label><span class="so-r1">Quem retirou</span><span class="so-v1">Quem devolveu</span><select name="quem_r">${opc(QUEM)}</select></label></div>
 <label class="so-gasto">Nota fiscal ou comprovante (foto ou PDF)<input type="file" name="nota" accept="image/*,application/pdf"></label>
-<p class="sub so-ret" style="margin:0">Pode retirar agora: <b>${brl(s.pode)}</b>. Lembrete da Sara: juntar e retirar de uma vez, não de pouquinho.</p>
+<p class="sub so-ret so-r1" style="margin:0">Pode retirar agora: <b>${brl(s.pode)}</b>. Lembrete da Sara: juntar e retirar de uma vez, não de pouquinho.</p>
+<p class="sub so-v1" style="margin:0">Use quando sobrar dinheiro de uma retirada e ele voltar para o Mercado Pago (ex.: Pix de volta). Não conta como entrada nova.</p>
 <button type="submit">Registrar</button><p class="sub" id="movMsg" style="margin:0"></p>
 </form></details>
 <h2 style="font-size:18px">Movimentos (${movs.length})</h2>
@@ -125,8 +129,10 @@ export const SCRIPT_DINHEIRO = `
 (function(){var f=document.getElementById("fMov");if(!f)return;
 function tipo(){var t=f.querySelector("input[name=tipo]:checked").value;
 [].forEach.call(f.querySelectorAll(".so-gasto"),function(e){e.hidden=t!=="gasto"});
-[].forEach.call(f.querySelectorAll(".so-ret"),function(e){e.hidden=t!=="retirada"});
-[].forEach.call(f.querySelectorAll(".so-ge"),function(e){e.hidden=t==="retirada"});}
+[].forEach.call(f.querySelectorAll(".so-ret"),function(e){e.hidden=t!=="retirada"&&t!=="volta"});
+[].forEach.call(f.querySelectorAll(".so-r1"),function(e){e.hidden=t!=="retirada"});
+[].forEach.call(f.querySelectorAll(".so-v1"),function(e){e.hidden=t!=="volta"});
+[].forEach.call(f.querySelectorAll(".so-ge"),function(e){e.hidden=t==="retirada"||t==="volta"});}
 f.addEventListener("change",tipo);tipo();
 function reduz(file){return new Promise(function(ok){if(!/^image\\//.test(file.type)){ok(file);return}
 var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var m=1600,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,m/Math.max(w,h));
@@ -135,7 +141,7 @@ c.toBlob(function(b){ok(b?new File([b],(file.name||"nota").replace(/\\.[^.]+$/,"
 f.addEventListener("submit",function(e){e.preventDefault();var msg=document.getElementById("movMsg"),bt=f.querySelector("button[type=submit]");
 if(!/\\d/.test(f.valor.value)){msg.textContent="Informe o valor.";return}
 bt.disabled=true;msg.textContent="Registrando…";var fd=new FormData(f),file=f.nota&&f.nota.files[0];
-var t=f.querySelector("input[name=tipo]:checked").value;if(t==="retirada")fd.set("quem",f.quem_r.value);
+var t=f.querySelector("input[name=tipo]:checked").value;if(t==="retirada"||t==="volta")fd.set("quem",f.quem_r.value);
 (file&&t==="gasto"?reduz(file):Promise.resolve(null)).then(function(n){if(n)fd.set("nota",n,n.name);else fd.delete("nota");
 return fetch(f.action||location.pathname,{method:"POST",body:fd,credentials:"same-origin"});})
 .then(function(r){location.href=r.url||"/painel";}).catch(function(){bt.disabled=false;msg.textContent="Não deu para registrar. Confira a internet e tente de novo."});});
@@ -156,9 +162,13 @@ export async function registra(env, f, pagos) {
   const txt = (k, n = 100) => String(f.get(k) || "").trim().replace(/\s+/g, " ").slice(0, n) || null;
   const m = { id: novoId(10), criado_em: agoraISO(), data, tipo, valor, descricao, categoria: null, fornecedor: null, forma: null, conta: null, quem: QUEM.includes(f.get("quem")) ? f.get("quem") : null, nota_nome: null, nota_tipo: null, nota: null };
   if (tipo === "gasto") { m.categoria = CATEGORIAS.includes(f.get("categoria")) ? f.get("categoria") : "Outros"; m.fornecedor = txt("fornecedor"); }
-  if (tipo !== "retirada") m.forma = FORMAS.includes(f.get("forma")) ? f.get("forma") : null;
+  if (!CONTA_MP(tipo)) m.forma = FORMAS.includes(f.get("forma")) ? f.get("forma") : null;
+  if (CONTA_MP(tipo)) m.conta = txt("conta", 40) || "Lucas";
+  if (tipo === "volta") {
+    const c = resumo(env, pagos, await movimentos(env)).porConta.find((x) => x.nome === m.conta);
+    if (!c || valor > c.retirado + 0.005) return `Esse valor passa do que foi retirado da conta ${m.conta} (${brl(c ? c.retirado : 0)}). Confira.`;
+  }
   if (tipo === "retirada") {
-    m.conta = txt("conta", 40) || "Lucas";
     const c = resumo(env, pagos, await movimentos(env)).porConta.find((x) => x.nome === m.conta);
     if (c && valor > c.pode + 0.005) return `Essa retirada passa do que pode sair da conta ${m.conta} agora (${brl(c.pode)}), mantendo a reserva de ${Math.round(reserva(env) * 100)}%. Confira o valor.`;
   }
@@ -179,7 +189,7 @@ export async function registra(env, f, pagos) {
   if (para.length) {
     try {
       const site = env.SITE_URL.replace(/\/$/, "");
-      const linha = [m.categoria, m.fornecedor, m.forma, m.conta ? "da conta " + m.conta : "", m.quem ? "por " + m.quem : ""].filter(Boolean).join(" · ");
+      const linha = [m.categoria, m.fornecedor, m.forma, m.conta ? (tipo === "volta" ? "para a conta " : "da conta ") + m.conta : "", m.quem ? "por " + m.quem : ""].filter(Boolean).join(" · ");
       await envia(env, {
         para, assunto: `${TIPOS[tipo]}: ${brl(valor)} · ${descricao}`,
         html: moldura(env, FEITO[tipo],
@@ -212,7 +222,7 @@ export function planilha(env, pagos, movs) {
   const s = resumo(env, pagos, movs);
   const num = (v) => Number(v).toFixed(2).replace(".", ",");
   const L = [["Data", "Tipo", "Descrição", "Categoria", "Fornecedor", "Pago com", "Conta do Mercado Pago", "Quem", "Valor (R$)", "Nota fiscal", "Registrado em"]];
-  for (const m of [...movs].reverse()) L.push([dataBR(m.data), TIPOS[m.tipo] || m.tipo, m.descricao, m.categoria, m.fornecedor, m.forma, m.conta, m.quem, num(m.tipo === "gasto" ? -m.valor : m.valor), m.tipo === "gasto" ? (m.nota_tam ? "sim" : "NÃO") : "", dataBR(m.criado_em.slice(0, 10))]);
+  for (const m of [...movs].reverse()) L.push([dataBR(m.data), TIPOS[m.tipo] || m.tipo, m.descricao, m.categoria, m.fornecedor, m.forma, m.conta, m.quem, num(m.tipo === "gasto" || m.tipo === "volta" ? -m.valor : m.valor), m.tipo === "gasto" ? (m.nota_tam ? "sim" : "NÃO") : "", dataBR(m.criado_em.slice(0, 10))]);
   L.push([]);
   L.push(["RESUMO"]);
   L.push(["Vendas (valor líquido)", "", "", "", "", "", "", "", num(s.liquido)]);

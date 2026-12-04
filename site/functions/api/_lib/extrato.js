@@ -40,13 +40,13 @@ export async function extrato(env, { comApagados = false } = {}) {
   if (comApagados) {
     try { movs = (await env.DB.prepare("SELECT id, criado_em, data, tipo, valor, descricao, categoria, fornecedor, forma, conta, quem, nota_nome, nota_tipo, length(nota) AS nota_tam, apagado_em FROM movimentos ORDER BY data, criado_em").all()).results; } catch { /* sem tabela */ }
   }
-  const TIPO = { gasto: "Gasto", entrada: "Entrada", retirada: "Retirada" };
+  const TIPO = { gasto: "Gasto", entrada: "Entrada", retirada: "Retirada", volta: "Retirada" }; // a sobra que volta é uma retirada ao contrário (cinza, não muda o saldo)
   for (const m of movs) {
     L.push({
       id: "M-" + m.id, mid: m.id, quando: m.data + "T12:00:00.000Z", criado: m.criado_em, data: m.data, tipo: TIPO[m.tipo] || m.tipo,
-      descricao: m.descricao + (m.fornecedor ? " · " + m.fornecedor : "") + (m.tipo === "retirada" ? ` · da conta ${m.conta || "Lucas"} para o caixa` : ""),
-      categoria: m.tipo === "gasto" ? m.categoria || "Outros" : m.tipo === "retirada" ? "Transferência" : "Outras entradas",
-      quem: m.quem || "", conta: m.conta || "", valor: m.tipo === "gasto" ? -r2(m.valor) : r2(m.valor), forma: m.forma || "",
+      descricao: m.descricao + (m.fornecedor ? " · " + m.fornecedor : "") + (m.tipo === "retirada" ? ` · da conta ${m.conta || "Lucas"} para o caixa` : m.tipo === "volta" ? ` · do caixa de volta para a conta ${m.conta || "Lucas"}` : ""),
+      categoria: m.tipo === "gasto" ? m.categoria || "Outros" : m.tipo === "retirada" || m.tipo === "volta" ? "Transferência" : "Outras entradas",
+      quem: m.quem || "", conta: m.conta || "", valor: m.tipo === "gasto" || m.tipo === "volta" ? -r2(m.valor) : r2(m.valor), forma: m.forma || "",
       temNota: !!m.nota_tam, situacao: m.apagado_em ? "Apagado" : "Ok",
     });
   }

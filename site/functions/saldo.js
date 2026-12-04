@@ -31,7 +31,7 @@ async function tela(env) {
   for (const x of [...n.L].reverse().slice(0, 80)) (dias[x.data] = dias[x.data] || []).push(x);
   const lista = Object.entries(dias).map(([d, xs]) => `<div class="dia">${esc(diaBR(d))}</div>` + xs.map((x) => {
     const sinal = CLASSE[x.tipo] === "in" ? "+ " : CLASSE[x.tipo] === "out" ? "− " : "";
-    const sub = x.tipo === "Retirada" ? "Transferência para o caixa" : x.tipo === "Gasto" ? `${x.categoria}${x.quem ? " · " + x.quem : ""}${x.temNota ? "" : " · sem nota"}` : x.tipo === "Venda" ? `Venda · conta ${x.conta}` : x.tipo;
+    const sub = x.tipo === "Retirada" ? (x.valor < 0 ? "Sobra de volta ao Mercado Pago" : "Transferência para o caixa") : x.tipo === "Gasto" ? `${x.categoria}${x.quem ? " · " + x.quem : ""}${x.temNota ? "" : " · sem nota"}` : x.tipo === "Venda" ? `Venda · conta ${x.conta}` : x.tipo;
     return `<div class="mv ${CLASSE[x.tipo]}"><span class="ic">${ICONE[x.tipo] || "·"}</span><div class="tx"><b>${esc(x.descricao.replace(/^Venda no site · /, ""))}</b><small>${esc(sub)}</small></div><span class="v">${sinal}R$ ${brl(Math.abs(x.valor))}</span></div>`;
   }).join("")).join("");
   const contas = n.porConta.map((c) => `<div class="ln"><span>Mercado Pago · ${esc(c.nome)}</span><b class="m">R$ ${brl(c.saldoMP)}</b></div>`).join("");
