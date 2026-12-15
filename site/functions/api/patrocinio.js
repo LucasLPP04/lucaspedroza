@@ -11,23 +11,23 @@ import { atualizaPlanilha } from "./_lib/planilha.js";
 
 export const RAMOS = ["Moda / roupas", "Beleza / salão / estética", "Maquiagem", "Livraria / artigos cristãos", "Confeitaria / café / alimentação", "Flores / decoração", "Saúde (ótica, farmácia, clínica)", "Outro"];
 export const COTAS = {
-  bronze: "Bronze · R$ 199: logo no telão, logo no site e agradecimento nos stories",
-  prata: "Prata · R$ 399: tudo do Bronze + story da marca, kit das congressistas, sorteio no palco e destaque no site",
-  excelente: "A Mais Excelente · R$ 799: tudo do Prata + mesa ou estande, momento no palco, post colaborativo e exclusividade do ramo",
-  personalizado: "Personalizada: proposta própria (produtos, serviços ou valor acima de R$ 800)",
+  bronze: "Bronze · R$ 100: logo no site, agradecimento durante o evento e nos stories",
+  prata: "Prata · R$ 200: tudo da Bronze + story da marca, kit das congressistas, sorteio no palco e card de destaque no site",
+  excelente: "A Mais Excelente · R$ 300: tudo da Prata + mesa ou estande, post colaborativo e exclusividade de nicho",
+  personalizado: "Empresarial: proposta da empresa, a partir de R$ 200 (dinheiro, produtos ou serviços), com benefícios combinados",
   conversar: "Ainda não sei: quero conversar primeiro",
   // nomes antigos, para fichas enviadas antes da mudança
   ouro: "Ouro (cota antiga)", permuta: "Permuta (cota antiga)",
 };
 // cotas que podem ser pagas pelo site, à vista
-export const PRECOS = { bronze: 199, prata: 399, excelente: 799 };
+export const PRECOS = { bronze: 100, prata: 200, excelente: 300 };
 export const NOME_COTA = { bronze: "Bronze", prata: "Prata", excelente: "A Mais Excelente" };
 export const BENEFICIOS = {
-  bronze: ["Logo no telão do evento", "Logo no site, na seção de patrocinadoras", "Agradecimento nos stories do Instagram @amexcelente"],
-  prata: ["Story individual apresentando a marca (produtos para o vídeo fornecidos pela marca)", "Participação no kit das congressistas: cupons, cartões ou brindes (fornecidos pela marca)", "Sorteio de um produto no palco, com o nome da marca", "Destaque no site, na seção de patrocinadoras"],
-  excelente: ["Mesa ou estande no espaço do evento (vagas limitadas)", "Momento no palco dedicado à marca (até 2 minutos)", "Post colaborativo no feed do @amexcelente", "Única marca do seu ramo nesta cota"],
+  bronze: ["Logo no site, na seção de patrocinadoras", "Agradecimento à marca durante o evento", "Agradecimento nos stories do Instagram @amexcelente"],
+  prata: ["Story individual apresentando a marca (produtos para o vídeo fornecidos pela marca)", "Participação no kit das congressistas: cupons, cartões ou brindes (fornecidos pela marca)", "Sorteio de um produto no palco, com o nome da marca", "Card de destaque no site, na seção de patrocinadoras, com link para a loja ou Instagram"],
+  excelente: ["Mesa ou estande no espaço do evento (vagas limitadas)", "Post colaborativo no feed do @amexcelente", "Exclusividade de nicho: única marca do seu ramo nesta cota"],
 };
-export const TERMO_VERSAO = "2 · 15/12/2026"; // v2: local definido (Sotero Cerimonial)
+export const TERMO_VERSAO = "3 · 15/12/2026"; // v2: local definido (Sotero Cerimonial); v3: novas cotas (R$ 100/200/300 e Empresarial)
 const WHATS = "5571986384948";
 const CONTATOS = ["WhatsApp", "Instagram", "E-mail", "Ligação"];
 const HORARIOS = ["Manhã", "Tarde", "Noite"];
@@ -199,8 +199,8 @@ async function emailsPatrocinio(env, r) {
     r.logo ? "Recebemos a sua logo. Se quiser trocar, é só responder este e-mail." : "<b>Envie a logo</b> (PNG com fundo transparente ou arquivo vetorial) respondendo este e-mail, até 01/03/2027.",
     r.cota !== "bronze" ? "<b>Itens do kit e produto do sorteio:</b> entrega em até 10 dias depois do pagamento, e no máximo até 10/03/2027. A organização informa a quantidade de kits." : "",
   ].filter(Boolean).map((x) => p(x)).join("");
-  const zap = linkWhats(`Olá! Sou da ${f.empresa} e acabei de garantir a cota A Mais Excelente do AME 27 (código ${r.id}). Quero combinar a mesa ou estande e o momento no palco.`);
-  const botaoZap = r.cota === "excelente" ? p(`<a href="${zap}" style="display:inline-block;background:#48281C;color:#F5F1E6;text-decoration:none;padding:14px 18px;font-size:13px;letter-spacing:1.5px">FALAR COM A ORGANIZAÇÃO NO WHATSAPP</a>`) + p("Como a cota A Mais Excelente tem mesa ou estande e momento no palco, fale com a gente para combinar o espaço e o horário.") : "";
+  const zap = linkWhats(`Olá! Sou da ${f.empresa} e acabei de garantir a cota A Mais Excelente do AME 27 (código ${r.id}). Quero combinar a mesa ou estande.`);
+  const botaoZap = r.cota === "excelente" ? p(`<a href="${zap}" style="display:inline-block;background:#48281C;color:#F5F1E6;text-decoration:none;padding:14px 18px;font-size:13px;letter-spacing:1.5px">FALAR COM A ORGANIZAÇÃO NO WHATSAPP</a>`) + p("Como a cota A Mais Excelente tem mesa ou estande, fale com a gente para combinar o espaço.") : "";
   const termo = p(`<small style="color:#7a5a4e">Termo de patrocínio (versão ${esc(a.versao || TERMO_VERSAO)}) aceito eletronicamente por ${esc(a.nome || f.responsavel)}, em nome de ${esc(f.empresa)} (${esc(docFmt(f.documento || ""))}), em ${esc(dataHora(a.quando || r.criado_em))}. Leia o termo em <a href="${site}/patrocinio/termo/" style="color:#48281C">${site.replace(/^https?:\/\//, "")}/patrocinio/termo</a>. Este e-mail vale como recibo.</small>`);
   try {
     await envia(env, {
@@ -225,7 +225,7 @@ async function emailsPatrocinio(env, r) {
       corpo: p(`<b>${brl(r.valor)}</b> · cota ${esc(nomeCota)} · líquido ${r.valor_liquido != null ? brl(r.valor_liquido) : "—"}`) + resumoHtml(env, f, r.id) +
         p(`Documento: ${esc(docFmt(f.documento || ""))}${f.site ? ` · site: <a href="${esc(f.site)}" style="color:#48281C">${esc(f.site)}</a>` : ""} · nome na divulgação: ${esc(f.divulgacao || f.empresa)}`) +
         p(r.logo ? "A logo está em anexo." : "<b>A logo ainda não foi enviada.</b> A empresa foi orientada a responder o e-mail com ela.") +
-        (r.cota === "excelente" ? p("Cota A Mais Excelente: a empresa recebeu o botão para falar no WhatsApp e combinar a mesa e o palco.") + conflito : ""),
+        (r.cota === "excelente" ? p("Cota A Mais Excelente: a empresa recebeu o botão para falar no WhatsApp e combinar a mesa ou estande.") + conflito : ""),
       responderPara: f.email,
       anexos: r.logo ? [{ nome: `logo-${f.empresa.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.${{ "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/svg+xml": "svg", "application/pdf": "pdf" }[r.logo_tipo] || "bin"}`, bytes: new Uint8Array(r.logo) }] : [],
     });
@@ -249,7 +249,7 @@ export async function onRequestGet({ request, env }) {
   const f = JSON.parse(r.dados);
   return json({
     situacao: r.situacao, cota: r.cota, nomeCota: NOME_COTA[r.cota], valor: r.valor, empresa: f.empresa,
-    whatsapp: r.cota === "excelente" && r.situacao === "pago" ? linkWhats(`Olá! Sou da ${f.empresa} e acabei de garantir a cota A Mais Excelente do AME 27 (código ${r.id}). Quero combinar a mesa ou estande e o momento no palco.`) : null,
+    whatsapp: r.cota === "excelente" && r.situacao === "pago" ? linkWhats(`Olá! Sou da ${f.empresa} e acabei de garantir a cota A Mais Excelente do AME 27 (código ${r.id}). Quero combinar a mesa ou estande.`) : null,
   });
 }
 

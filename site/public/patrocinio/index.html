@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Patrocine o AME 27</title>
-<meta name="description" content="Coloque sua marca no AME 27, A Mais Excelente: 20 de março de 2027, no Sotero Cerimonial, Vila de Abrantes, Camaçari-BA. Cotas a partir de R$ 199.">
+<meta name="description" content="Coloque sua marca no AME 27, A Mais Excelente: 20 de março de 2027, no Sotero Cerimonial, Vila de Abrantes, Camaçari-BA. Cotas a partir de R$ 100.">
 <meta name="theme-color" content="#48281C">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="AME · A Mais Excelente">
 <meta property="og:title" content="Patrocine o AME 27">
-<meta property="og:description" content="Sua marca no telão, no palco, no kit e no Instagram do AME 27. Cotas a partir de R$ 199.">
+<meta property="og:description" content="Sua marca no site, no kit, no palco e no Instagram do AME 27. Cotas a partir de R$ 100.">
 <meta property="og:url" content="https://amaisexcelente.com.br/patrocinio">
 <meta property="og:image" content="https://amaisexcelente.com.br/og-ame3.jpg">
 <meta property="og:image:secure_url" content="https://amaisexcelente.com.br/og-ame3.jpg">
@@ -146,7 +146,9 @@ a { color: inherit; }
 .preco small { font-size: 15px; opacity: .8; }
 .preco b { font: 400 58px/1 var(--fd); -webkit-text-stroke: .02em currentColor; letter-spacing: -.01em; }
 .preco i { font-style: normal; font-size: 15px; opacity: .7; }
-.tier .base { display: inline-flex; align-self: flex-start; margin: 14px 0 2px; padding: 7px 12px; border-radius: 99px; font-size: 12.5px; background: rgba(243, 201, 213, .16); color: var(--pink); }
+.tier .base { display: flex; align-items: center; gap: 10px; margin: 18px 0 2px; padding: 12px 14px; border-radius: 14px; font-size: 15px; font-weight: 400; background: var(--pink); color: var(--choc); box-shadow: 0 10px 24px -14px rgba(243, 201, 213, .9); }
+.tier .base b { font-weight: 600; }
+.tier .base .mais { width: 22px; height: 22px; flex: none; padding: 4px; border-radius: 50%; background: var(--choc); stroke: var(--pink); stroke-width: 3; stroke-linecap: round; fill: none; }
 .tier ul { list-style: none; margin: 16px 0 24px; padding: 0; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .tier li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 15px; line-height: 1.45; font-weight: 300; }
 .tier li svg { width: 22px; height: 22px; margin-top: 1px; }
@@ -156,7 +158,8 @@ a { color: inherit; }
 .tier .bt.ln:hover { background: var(--beach); color: var(--choc); }
 /* a cota principal */
 .tier.top { background: linear-gradient(160deg, #fbf4e6 0%, #f3dcc0 55%, #e9c99d 100%); color: var(--choc); box-shadow: 0 30px 60px -30px rgba(230, 201, 138, .65), inset 0 1px 0 rgba(255, 255, 255, .8); }
-.tier.top .base { background: rgba(72, 40, 28, .08); color: var(--choc); }
+.tier.top .base { background: var(--choc); color: var(--beach); box-shadow: 0 10px 24px -14px rgba(72, 40, 28, .8); }
+.tier.top .base .mais { background: var(--gold2); stroke: var(--choc); }
 .tier.top .bt { background: var(--choc); color: var(--beach); }
 .tier.top::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .75) 48%, transparent 62%); transform: translateX(-120%); animation: glint 5.5s ease-in-out infinite; pointer-events: none; }
 @keyframes glint { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
@@ -165,6 +168,24 @@ a { color: inherit; }
 @keyframes pisca { 50% { opacity: .2; } }
 .ck-ic { stroke: var(--pink); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tier.top .ck-ic { stroke: var(--choc); }
+.pequenas { margin: 18px 0 0; font-size: 14px; font-weight: 300; opacity: .8; text-align: center; }
+.emp { position: relative; overflow: hidden; margin-top: 34px; border-radius: 30px; padding: 34px 26px 28px; display: grid; gap: 26px; color: var(--choc);
+  background: linear-gradient(150deg, #fbf4e6 0%, #f6dfe6 50%, #f3c9d5 100%); box-shadow: 0 40px 80px -40px rgba(243, 201, 213, .7), inset 0 1px 0 rgba(255, 255, 255, .8); }
+.emp-glow { position: absolute; width: 420px; height: 420px; right: -140px; top: -180px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .8), rgba(255, 255, 255, 0)); pointer-events: none; }
+.emp > *:not(.emp-glow) { position: relative; }
+.emp-k { display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 99px; background: var(--choc); color: var(--gold2); }
+.emp-k .star { width: 12px; height: 16px; color: var(--gold2); }
+.emp h3 { margin: 16px 0 0; font-size: clamp(40px, 9vw, 64px); line-height: 1; }
+.emp-tx p { margin: 14px 0 0; font-size: 17px; line-height: 1.55; font-weight: 300; max-width: 46ch; }
+.emp-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.emp-l li { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 18px; background: rgba(255, 255, 255, .55); border: 1px solid rgba(72, 40, 28, .1); }
+.emp-l b { font-weight: 600; font-size: 15.5px; }
+.emp-l span { font-size: 14px; font-weight: 300; line-height: 1.45; }
+.emp .emp-bt { justify-self: start; background: var(--choc); color: var(--beach); }
+@media (min-width: 900px) {
+  .emp { grid-template-columns: 1.1fr 1fr; grid-template-areas: "tx l" "bt l"; padding: 54px 52px; column-gap: 48px; align-items: start; }
+  .emp-tx { grid-area: tx; } .emp-l { grid-area: l; } .emp .emp-bt { grid-area: bt; align-self: end; }
+}
 .perso { margin-top: 16px; border-radius: 26px; padding: 26px 24px; display: grid; gap: 16px; align-items: center; }
 .perso h3 { margin: 0; font-size: 34px; line-height: 1.05; }
 .perso p { margin: 8px 0 0; font-weight: 300; opacity: .88; }
@@ -324,7 +345,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="bar"><a class="logo" href="/"><img src="/img/logo-creme.png" alt="AME, A Mais Excelente" width="1400" height="441"></a><a class="ig glass" href="https://instagram.com/amexcelente" target="_blank" rel="noopener">@amexcelente</a></div>
     <span class="lbl k rv">Patrocínio · AME 27 · 2ª edição</span>
     <h1 class="disp rv" style="--d:.08s">Coloque sua marca no <em>AME 27</em></h1>
-    <p class="lead rv" style="--d:.16s">Uma tarde inteira com mulheres de Camaçari, Salvador, Lauro de Freitas e região: palavra, louvor e conversas reais. Sua marca no telão, no palco, no kit e no Instagram do evento.</p>
+    <p class="lead rv" style="--d:.16s">Uma tarde inteira com mulheres de Camaçari, Salvador, Lauro de Freitas e região: palavra, louvor e conversas reais. Sua marca no site, no kit, no palco e no Instagram do evento.</p>
     <div class="chipsH rv" style="--d:.24s">
       <span class="glass"><svg class="star"><use href="#star2"/></svg>20 de março de 2027</span>
       <span class="glass"><svg class="star"><use href="#star2"/></svg>13h30 às 18h15</span>
@@ -355,7 +376,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <div class="sfoot"><span>Enviar mensagem</span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
         </div>
       </div>
-      <div class="wcard rv" style="--d:.08s"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></span><b>Compartilhada pelas participantes</b><p>Participantes, palestrantes e convidadas postam o AME nas próprias redes. O telão, o palco e as mesas aparecem nas fotos e nos stories delas, e a sua marca vai junto.</p></div>
+      <div class="wcard rv" style="--d:.08s"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></span><b>Compartilhada pelas participantes</b><p>Participantes, palestrantes e convidadas postam o AME nas próprias redes. O palco, os kits e as mesas aparecem nas fotos e nos stories delas, e a sua marca vai junto.</p></div>
       <div class="wcard rv" style="--d:.16s"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></span><b>No site oficial</b><p>Todo ingresso e camisa é vendido em amaisexcelente.com.br. Quem compra passa pela seção de patrocinadoras, com a sua logo e o link para a sua loja.</p></div>
       <div class="wcard rv" style="--d:.24s"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4z"/><path d="M2.5 6h19v3h-19zM12 6v14"/><path d="M12 6c-1.5-3-5-3.4-5-1.3C7 6 10 6 12 6c2 0 5 0 5-1.3C17 2.6 13.5 3 12 6z"/></svg></span><b>E no dia, de perto</b><p>Uma tarde inteira com mulheres de Camaçari, Salvador, Lauro de Freitas e região, com o cupom, o cartão ou o brinde da sua marca no kit de cada uma.</p></div>
     </div>
@@ -372,10 +393,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <article class="tier glass t-br rv" data-tilt>
         <div class="nm"><span class="lbl">Cota</span><span class="medal m-br" aria-hidden="true">B</span></div>
         <h3 class="disp">Bronze</h3>
-        <div class="preco"><small>R$</small><b data-n="199">199</b></div>
+        <div class="preco"><small>R$</small><b data-n="100">100</b></div>
         <ul>
-          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Logo no telão do evento</span></li>
           <li><svg class="ck-ic"><use href="#ck"/></svg><span>Logo no site, na seção de patrocinadoras</span></li>
+          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Agradecimento à marca durante o evento</span></li>
           <li><svg class="ck-ic"><use href="#ck"/></svg><span>Agradecimento nos stories do Instagram @amexcelente</span></li>
         </ul>
         <a class="bt ln" href="#ficha" data-cota="bronze">Quero a Bronze</a>
@@ -383,33 +404,43 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <article class="tier glass t-pr rv" style="--d:.1s" data-tilt>
         <div class="nm"><span class="lbl">Cota</span><span class="medal m-pr" aria-hidden="true">P</span></div>
         <h3 class="disp">Prata</h3>
-        <div class="preco"><small>R$</small><b data-n="399">399</b></div>
-        <span class="base">Tudo da Bronze +</span>
+        <div class="preco"><small>R$</small><b data-n="200">200</b></div>
+        <span class="base"><svg class="mais" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Tudo da <b>Bronze</b>, e ainda:</span></span>
         <ul>
           <li><svg class="ck-ic"><use href="#ck"/></svg><span>Story individual apresentando a marca<small>Os produtos para o vídeo são fornecidos pela marca</small></span></li>
           <li><svg class="ck-ic"><use href="#ck"/></svg><span>Participação no kit das congressistas<small>Cupons, cartões ou brindes, fornecidos pela marca</small></span></li>
           <li><svg class="ck-ic"><use href="#ck"/></svg><span>Sorteio de um produto no palco, com o nome da marca</span></li>
-          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Destaque no site, na seção de patrocinadoras</span></li>
+          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Card de destaque no site, na seção de patrocinadoras<small>Com o link para a sua loja ou Instagram</small></span></li>
         </ul>
         <a class="bt ln" href="#ficha" data-cota="prata">Quero a Prata</a>
       </article>
       <article class="tier top rv" style="--d:.2s" data-tilt>
         <div class="nm"><span class="lbl">Cota</span><span class="vagas">Vagas limitadas</span><span class="medal m-ex" aria-hidden="true">★</span></div>
         <h3 class="disp">A Mais Excelente</h3>
-        <div class="preco"><small>R$</small><b data-n="799">799</b></div>
-        <span class="base">Tudo da Prata +</span>
+        <div class="preco"><small>R$</small><b data-n="300">300</b></div>
+        <span class="base"><svg class="mais" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Tudo da <b>Prata</b>, e ainda:</span></span>
         <ul>
           <li><svg class="ck-ic"><use href="#ck"/></svg><span>Mesa ou estande no espaço do evento<small>Vagas limitadas</small></span></li>
-          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Momento no palco dedicado à marca<small>Até 2 minutos, dentro da programação</small></span></li>
           <li><svg class="ck-ic"><use href="#ck"/></svg><span>Post colaborativo no feed do @amexcelente</span></li>
-          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Única marca do seu ramo nesta cota</span></li>
+          <li><svg class="ck-ic"><use href="#ck"/></svg><span>Exclusividade de nicho<small>Única marca do seu ramo nesta cota</small></span></li>
         </ul>
         <a class="bt" href="#ficha" data-cota="excelente">Quero esta cota <span class="ar">→</span></a>
       </article>
     </div>
-    <div class="perso glass rv">
-      <div><span class="lbl" style="color:var(--pink)">Cota personalizada</span><h3 class="disp" style="margin-top:10px">Traga sua proposta.</h3><p>Produtos e serviços (permuta) ou valores acima de R$&nbsp;800. A gente combina os benefícios com você.</p></div>
-      <a class="bt pk" href="#ficha" data-cota="personalizado">Fazer uma proposta <span class="ar">→</span></a>
+    <p class="pequenas rv">As cotas Bronze, Prata e A Mais Excelente são pensadas para pequenas marcas e empreendedoras.</p>
+    <div class="emp rv" id="empresarial">
+      <span class="emp-glow" aria-hidden="true"></span>
+      <div class="emp-tx">
+        <span class="lbl emp-k"><svg class="star"><use href="#star2"/></svg>Cota Empresarial</span>
+        <h3 class="disp">Para médias e grandes empresas.</h3>
+        <p>Sua empresa traz a proposta e a gente monta os benefícios junto com você. O investimento começa em R$&nbsp;200, em dinheiro, produtos ou serviços.</p>
+      </div>
+      <ul class="emp-l">
+        <li><b>Sua proposta</b><span>Valor, produtos ou serviços: conte o que a sua empresa tem a oferecer.</span></li>
+        <li><b>Benefícios combinados</b><span>Presença no evento, no site e no Instagram, do tamanho da parceria.</span></li>
+        <li><b>A partir de R$&nbsp;200</b><span>Fechamento direto com a organização, pelo WhatsApp.</span></li>
+      </ul>
+      <a class="bt emp-bt" href="#ficha" data-cota="personalizado">Fazer uma proposta <span class="ar">→</span></a>
     </div>
     <p class="bonus rv"><svg class="star"><use href="#star2"/></svg><span>Em todas as cotas: um relatório com fotos de tudo o que foi entregue, enviado em até 15 dias depois do evento.</span></p>
   </div>
@@ -467,13 +498,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <fieldset>
           <h3 class="lg"><span class="n">03</span>Como quer participar</h3>
           <div class="opc" id="opc">
-            <label class="op"><input type="radio" name="cota" value="bronze"><div><span><b>Bronze</b><small>Telão, site e stories</small></span><em>R$ 199</em></div></label>
-            <label class="op"><input type="radio" name="cota" value="prata"><div><span><b>Prata</b><small>+ story, kit, sorteio e destaque</small></span><em>R$ 399</em></div></label>
-            <label class="op"><input type="radio" name="cota" value="excelente"><div><span><b>A Mais Excelente</b><small>+ mesa ou estande, palco, post e exclusividade</small></span><em>R$ 799</em></div></label>
-            <label class="op"><input type="radio" name="cota" value="personalizado"><div><span><b>Personalizada</b><small>Permuta ou valor acima de R$&nbsp;800</small></span><em>proposta</em></div></label>
+            <label class="op"><input type="radio" name="cota" value="bronze"><div><span><b>Bronze</b><small>Site, agradecimento no evento e stories</small></span><em>R$ 100</em></div></label>
+            <label class="op"><input type="radio" name="cota" value="prata"><div><span><b>Prata</b><small>+ story, kit, sorteio e card no site</small></span><em>R$ 200</em></div></label>
+            <label class="op"><input type="radio" name="cota" value="excelente"><div><span><b>A Mais Excelente</b><small>+ mesa ou estande, post e exclusividade</small></span><em>R$ 300</em></div></label>
+            <label class="op"><input type="radio" name="cota" value="personalizado"><div><span><b>Empresarial</b><small>Médias e grandes empresas · a partir de R$&nbsp;200</small></span><em>proposta</em></div></label>
             <label class="op"><input type="radio" name="cota" value="conversar"><div><span><b>Ainda não sei</b><small>Quero conversar primeiro</small></span><em></em></div></label>
           </div>
-          <label class="fd so-perso" hidden><span>Sua proposta <i>(produtos, serviços, quantidade ou valor)</i></span><textarea name="permuta" rows="3"></textarea></label>
+          <label class="fd so-perso" hidden><span>Sua proposta <i>(valor a partir de R$ 200, produtos ou serviços, e o que espera da parceria)</i></span><textarea name="permuta" rows="3"></textarea></label>
         </fieldset>
         <fieldset>
           <h3 class="lg"><span class="n">04</span>Contato</h3>
@@ -486,7 +517,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </fieldset>
         <fieldset class="pagto" id="pagto" hidden>
           <h3 class="lg"><span class="n">05</span>Pagamento</h3>
-          <div class="pg-res"><span>Cota <b id="pgNome">Prata</b></span><strong id="pgValor">R$ 399</strong><small>à vista · Pix, cartão ou boleto</small></div>
+          <div class="pg-res"><span>Cota <b id="pgNome">Prata</b></span><strong id="pgValor">R$ 200</strong><small>à vista · Pix, cartão ou boleto</small></div>
           <div class="ex-aviso" id="exAviso" hidden>
             <svg class="star"><use href="#star2"/></svg>
             <div><b>A Mais Excelente tem vagas limitadas e exclusividade de ramo.</b><p>Recomendamos falar com a gente no WhatsApp antes de pagar, para confirmar o espaço da mesa ou do estande.</p>
@@ -494,7 +525,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </div>
           <div class="two">
             <label class="fd"><span>CNPJ ou CPF</span><input type="text" name="documento" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00"></label>
-            <label class="fd"><span>Nome da marca na divulgação <i>(opcional)</i></span><input type="text" name="divulgacao" placeholder="Como aparece no telão e no site"></label>
+            <label class="fd"><span>Nome da marca na divulgação <i>(opcional)</i></span><input type="text" name="divulgacao" placeholder="Como aparece no site e nos stories"></label>
           </div>
           <label class="fd"><span>Site ou loja <i>(opcional, vira o link da sua logo)</i></span><input type="text" name="site" inputmode="url" autocapitalize="off" placeholder="www.sualoja.com.br"></label>
           <label class="fd arq"><span>Logo da marca <i>(PNG transparente, SVG ou PDF, até 2 MB · se não tiver agora, envie depois pelo e-mail)</i></span><input type="file" name="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml,application/pdf"></label>
@@ -564,7 +595,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
   // ficha
   var RAMOS = ["Moda / roupas", "Beleza / salão / estética", "Maquiagem", "Livraria / artigos cristãos", "Confeitaria / café / alimentação", "Flores / decoração", "Saúde (ótica, farmácia, clínica)", "Outro"];
-  var PRECO = { bronze: 199, prata: 399, excelente: 799 }, NOME = { bronze: "Bronze", prata: "Prata", excelente: "A Mais Excelente" };
+  var PRECO = { bronze: 100, prata: 200, excelente: 300 }, NOME = { bronze: "Bronze", prata: "Prata", excelente: "A Mais Excelente" };
   var ZAP = "5571986384948";
   function chips(id, nome, lista) { document.getElementById(id).innerHTML = lista.map(function (v) { return '<label class="chip"><input type="checkbox" name="' + nome + '" value="' + v + '"><span>' + v + "</span></label>"; }).join(""); }
   chips("ramos", "ramos", RAMOS); chips("contatos", "contatos", ["WhatsApp", "Instagram", "E-mail", "Ligação"]); chips("horarios", "horarios", ["Manhã", "Tarde", "Noite"]);
@@ -668,7 +699,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         if (j.situacao === "pago") {
           T.textContent = "Patrocínio confirmado!";
           P.textContent = j.empresa + " agora faz parte do AME 27 com a cota " + j.nomeCota + ". O recibo e os próximos passos foram enviados para o seu e-mail.";
-          if (j.whatsapp) { var z = document.getElementById("zapDepois"); z.href = j.whatsapp; z.hidden = false; P.textContent += " Como a sua cota tem mesa ou estande e momento no palco, fale com a gente para combinar."; }
+          if (j.whatsapp) { var z = document.getElementById("zapDepois"); z.href = j.whatsapp; z.hidden = false; P.textContent += " Como a sua cota tem mesa ou estande, fale com a gente para combinar."; }
           return;
         }
         if ((j.situacao === "aguardando" || !j.situacao) && tent++ < 8) { T.textContent = "Confirmando o pagamento…"; P.textContent = "Isso leva alguns segundos."; return setTimeout(consulta, 3000); }

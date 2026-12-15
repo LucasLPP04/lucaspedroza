@@ -695,6 +695,11 @@ mark { background: var(--pink); color: inherit; }
 .sp-tag { position: relative; font-size: 25px; line-height: 1.15; margin: 6px 0 0; max-width: 82%; }
 .sp-card small { position: relative; font: 300 13px/1.55 var(--ft); max-width: 78%; opacity: .85; }
 .sp-go { position: relative; color: var(--gold); margin-top: 6px; }
+.sp-cta { margin-top: 34px; padding-top: 24px; border-top: 1px solid rgba(196, 154, 69, .3); display: flex; flex-direction: column; gap: 16px; }
+.sp-cta p { font: 400 26px/1.15 var(--fd); color: var(--beach); -webkit-text-stroke: .02em currentColor; }
+.sp-cta a { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 16px 22px; background: var(--gold); color: var(--choc); text-decoration: none; font-weight: 500; transition: background .3s, transform .3s var(--ease); }
+.sp-cta a:hover { background: var(--pink); transform: translateY(-2px); }
+.sp-cta a:focus-visible { outline: 2px solid var(--beach); outline-offset: 3px; }
 .sp-ig { display: inline-block; margin-top: 16px; color: var(--beach); font: 400 13px/1 var(--ft); letter-spacing: .06em; text-underline-offset: 4px; opacity: .85; }
 .foot[data-bg="choc"] { color: var(--beach); padding-top: 10px; }
 .foot[data-bg="choc"] .deco { color: var(--gold); }
@@ -896,11 +901,12 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
 
   /* patrocínio: título à esquerda, cartão largo à direita */
   .spon { padding-block: 30px 90px; }
-  .spon .col { display: grid; grid-template-columns: clamp(280px, 29cqw, 380px) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: clamp(48px, 7cqw, 90px); align-items: start; }
+  .spon .col { display: grid; grid-template-columns: clamp(280px, 29cqw, 380px) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: clamp(48px, 7cqw, 90px); align-items: start; }
   .spon .k { grid-column: 1; grid-row: 1; padding-top: 30px; }
   .spon h3 { grid-column: 1; grid-row: 2; font-size: 52px; }
   .spon .sp-ig { grid-column: 1; grid-row: 3; margin-top: 0; }
-  .sp-card { grid-column: 2; grid-row: 1 / span 3; min-height: 360px; justify-content: center; padding: 52px 52px 46px; }
+  .spon .sp-cta { grid-column: 1; grid-row: 4; margin-top: 28px; }
+  .sp-card { grid-column: 2; grid-row: 1 / span 4; min-height: 360px; justify-content: center; padding: 52px 52px 46px; }
   .sp-wm { width: 46%; }
   .sp-tag { font-size: clamp(28px, 2.8cqw, 38px); max-width: 66%; }
   .sp-card small { font-size: 15px; max-width: 56%; }
@@ -1138,6 +1144,7 @@ button.measure { background: none; border: 0; padding: 0; font-family: var(--ft)
             <span class="sp-go lbl">Conhecer a loja <span aria-hidden="true">→</span></span>
           </a>
           <a class="sp-ig" href="https://instagram.com/elaamiloficial" target="_blank" rel="noopener">@elaamiloficial</a>
+          <div class="sp-cta"><p>Sua marca também pode estar aqui.</p><a class="lbl" href="/patrocinio">Seja patrocinadora <span aria-hidden="true">→</span></a></div>
         </div></section>
         <footer class="foot" data-bg="choc"><div class="deco" aria-hidden="true"><svg class="one" style="--s:40px;right:16%;top:30%"><use href="#star2"/></svg><div class="flow" style="--ft:10%;--fh:60%"></div></div><div class="col fcol"><div class="f-a"><img src="img/logo-creme.png" alt="ame" width="1400" height="441"><span class="lbl">20 de março de 2027 · 13h30 · Vila de Abrantes, Camaçari-BA</span></div><div class="f-b"><a class="ig" href="https://instagram.com/amexcelente" target="_blank" rel="noopener">@amexcelente</a><a class="ig" href="https://wa.me/5571986384948" target="_blank" rel="noopener">WhatsApp (71) 98638-4948</a></div><div class="f-c"><nav class="legal"><a href="#" data-sheet="privacidade">Política de privacidade</a><a href="#" data-sheet="termos">Termos de compra</a></nav><small class="copy">© 2027 AME · A Mais Excelente</small></div></div></footer>
 
