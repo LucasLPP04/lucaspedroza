@@ -436,6 +436,14 @@ mark { background: var(--pink); color: inherit; }
 .when b { font-weight: 500; font-size: 16px; }
 .go { display: grid; grid-template-columns: 1fr 1fr; }
 .go .ic { width: 18px; height: 18px; flex: none; }
+.loc-vid { display: flex; align-items: center; gap: 14px; margin-top: -8px; color: var(--choc); text-decoration: none; }
+.loc-vid .pl { position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--pink); transition: transform .3s var(--ease); }
+.loc-vid .pl::after { content: ""; position: absolute; left: 17px; top: 14px; border-style: solid; border-width: 8px 0 8px 12px; border-color: transparent transparent transparent var(--choc); }
+.loc-vid span:last-child { display: flex; flex-direction: column; gap: 3px; }
+.loc-vid b { font: 500 12px/1.2 var(--ft); letter-spacing: .14em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(72, 40, 28, .35); }
+.loc-vid small { font-size: 13px; font-weight: 300; opacity: .8; }
+.loc-vid:hover .pl, .loc-vid:focus-visible .pl { transform: scale(1.08); }
+.loc-vid:focus-visible { outline: 2px solid var(--choc); outline-offset: 4px; }
 .go a { display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; letter-spacing: .1em !important; padding: 14px 10px; border: 1px solid var(--choc); text-decoration: none; font: 500 12px/1 var(--ft); letter-spacing: .14em; text-transform: uppercase; }
 .go a:first-child { background: var(--choc); color: var(--beach); }
 .go a + a { border-left: 0; }
@@ -1113,6 +1121,7 @@ html, body { margin: 0; padding: 0 !important; background: var(--beach); }
               <p class="addr">Rua Sotero Gomes, 468<br>Vila de Abrantes · Camaçari-BA<br>CEP 42827-522</p>
               <div class="when"><div><span class="lbl">Data</span><b>20 de março de 2027</b></div><div><span class="lbl">Horário</span><b>13h30 às 18h15</b></div></div>
               <div class="go"><a href="https://maps.app.goo.gl/nXokYNkbHcNkDNw66" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a><a href="https://waze.com/ul?q=Rua%20Sotero%20Gomes%2C%20468%2C%20Vila%20de%20Abrantes%2C%20Cama%C3%A7ari&amp;navigate=yes" target="_blank" rel="noopener">Abrir no Waze</a></div>
+              <a class="loc-vid" href="https://www.instagram.com/reel/Dg82ULAxujH/" target="_blank" rel="noopener"><span class="pl" aria-hidden="true"></span><span><b>Ver o espaço em vídeo</b><small>Conheça o local com mais detalhes no Instagram</small></span></a>
             </div>
           </div>
         </section>
