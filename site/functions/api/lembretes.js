@@ -11,7 +11,21 @@ import { registraFalha } from "./_lib/pedidos.js";
 
 const RETIRADA = "na Barbearia Dhuiack, Rua do Cemitério, Vila de Abrantes. Se preferir, peça um Uber Flash para buscar, por sua conta";
 
+export const MAPA = "https://maps.app.goo.gl/nXokYNkbHcNkDNw66";
+
 export const LEMBRETES = {
+  // aviso único, mandado pelo painel (sem data): o local foi definido
+  "local-definido": {
+    dia: null,
+    assunto: "O local do AME 27 está confirmado!",
+    titulo: "Temos local!",
+    corpo: (nome) => p(`Oi, ${esc(nome)}! Chegou a notícia que você estava esperando: o AME 27 já tem casa.`) +
+      p("<b>Sotero Cerimonial</b><br>Rua Sotero Gomes, 468 · Vila de Abrantes, Camaçari-BA") +
+      p("<b>20 de março de 2027</b>, das 13h30 às 18h15.") +
+      p(`<a href="${MAPA}" style="display:inline-block;background:#48281C;color:#F5F1E6;padding:12px 16px;text-decoration:none;font-size:13px;letter-spacing:1px">VER NO MAPA</a>`) +
+      p("Seu ingresso continua o mesmo: é só apresentar o QR code do PDF na entrada, junto com um documento com foto.") +
+      p("Nos vemos lá! 💜"),
+  },
   "ultimo-dia": {
     dia: "2027-03-05",
     assunto: "Amanhã é o último dia para pedir a camisa do AME 27",
@@ -52,7 +66,7 @@ async function destinatarios(env, tipo) {
     if (JSON.parse(r.camisas).length) x.camisa = true;
     pessoas.set(email, x);
   }
-  return [...pessoas.entries()].filter(([, x]) => (tipo === "ultimo-dia" ? x.ingresso && !x.camisa : x.camisa)).map(([email, x]) => ({ email, nome: x.nome }));
+  return [...pessoas.entries()].filter(([, x]) => (tipo === "local-definido" ? x.ingresso : tipo === "ultimo-dia" ? x.ingresso && !x.camisa : x.camisa)).map(([email, x]) => ({ email, nome: x.nome }));
 }
 
 export async function onRequestPost({ request, env }) {
@@ -72,6 +86,13 @@ export async function onRequestPost({ request, env }) {
   const tipo = Object.keys(LEMBRETES).find((k) => LEMBRETES[k].dia === hoje);
   if (!tipo) return json({ ok: true, hoje, nada: "nenhum lembrete hoje" });
 
+  return json({ ok: true, hoje, ...(await dispara(env, tipo, site)) });
+}
+
+export async function quantos(env, tipo) { return (await destinatarios(env, tipo)).length; }
+
+// manda o lembrete para quem ainda não recebeu (cada pessoa uma vez só)
+export async function dispara(env, tipo, site) {
   const L = LEMBRETES[tipo];
   const lista = await destinatarios(env, tipo);
   let enviados = 0, ja = 0, falhas = 0;
@@ -87,5 +108,5 @@ export async function onRequestPost({ request, env }) {
       await registraFalha(env, "lembrete " + tipo, e);
     }
   }
-  return json({ ok: true, hoje, tipo, enviados, ja, falhas });
+  return { tipo, enviados, ja, falhas };
 }

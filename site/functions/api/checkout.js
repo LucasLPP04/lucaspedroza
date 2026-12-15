@@ -5,6 +5,15 @@ import { salvaPedido, registraFalha } from "./_lib/pedidos.js";
 import { novoId, json, assinatura } from "./_lib/util.js";
 import { achaCupom } from "./cupom.js";
 
+// lotação do Sotero Cerimonial; dá para mudar na Cloudflare com a variável LOTACAO
+const LOTACAO_PADRAO = 130, RESERVA_MIN = 30;
+async function cabe(env, n) {
+  const max = Number(env.LOTACAO) > 0 ? Number(env.LOTACAO) : LOTACAO_PADRAO;
+  const desde = new Date(Date.now() - RESERVA_MIN * 60000).toISOString();
+  const r = await env.DB.prepare("SELECT COALESCE(SUM(n_ingressos), 0) AS n FROM pedidos WHERE status = 'pago' OR (status = 'pendente' AND criado_em > ?)").bind(desde).first();
+  return (r ? r.n : 0) + n <= max;
+}
+
 // no máximo 8 pedidos a cada 10 minutos vindos do mesmo lugar (contra robôs e pedidos falsos em massa)
 const LIMITE = 8, JANELA_MIN = 10;
 
@@ -31,6 +40,11 @@ async function checkout({ request, env }) {
 
   const v = conferePedido(corpo);
   if (!v.ok) return json({ erro: v.erro }, 400);
+
+  // lotação do espaço (não aparece no site): conta os ingressos pagos e os pedidos abertos há pouco
+  if (v.ingressos.length && !(await cabe(env, v.ingressos.length))) {
+    return json({ erro: "Não há mais ingressos disponíveis para essa quantidade. Tente uma quantidade menor ou fale com a gente no WhatsApp (71) 98638-4948." }, 409);
+  }
 
   // cupom de desconto (os códigos ficam só no banco)
   let cupom = null;

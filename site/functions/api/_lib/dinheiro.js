@@ -145,6 +145,7 @@ var t=f.querySelector("input[name=tipo]:checked").value;if(t==="retirada"||t==="
 (file&&t==="gasto"?reduz(file):Promise.resolve(null)).then(function(n){if(n)fd.set("nota",n,n.name);else fd.delete("nota");
 return fetch(f.action||location.pathname,{method:"POST",body:fd,credentials:"same-origin"});})
 .then(function(r){location.href=r.url||"/painel";}).catch(function(){bt.disabled=false;msg.textContent="Não deu para registrar. Confira a internet e tente de novo."});});
+[].forEach.call(document.querySelectorAll("form.av"),function(a){a.addEventListener("submit",function(e){if(!confirm("Enviar o aviso do local para todas que já compraram?"))e.preventDefault();});});
 [].forEach.call(document.querySelectorAll("form.ap"),function(a){a.addEventListener("submit",function(e){if(!confirm("Apagar \\""+a.getAttribute("data-d")+"\\"?"))e.preventDefault();});});
 if(location.hash==="#dinheiro"){var d=document.getElementById("dinheiro");if(d)d.scrollIntoView();}
 })();`;

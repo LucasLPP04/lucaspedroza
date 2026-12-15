@@ -27,7 +27,7 @@ export const BENEFICIOS = {
   prata: ["Story individual apresentando a marca (produtos para o vídeo fornecidos pela marca)", "Participação no kit das congressistas: cupons, cartões ou brindes (fornecidos pela marca)", "Sorteio de um produto no palco, com o nome da marca", "Destaque no site, na seção de patrocinadoras"],
   excelente: ["Mesa ou estande no espaço do evento (vagas limitadas)", "Momento no palco dedicado à marca (até 2 minutos)", "Post colaborativo no feed do @amexcelente", "Única marca do seu ramo nesta cota"],
 };
-export const TERMO_VERSAO = "1 · 01/12/2026";
+export const TERMO_VERSAO = "2 · 15/12/2026"; // v2: local definido (Sotero Cerimonial)
 const WHATS = "5571986384948";
 const CONTATOS = ["WhatsApp", "Instagram", "E-mail", "Ligação"];
 const HORARIOS = ["Manhã", "Tarde", "Noite"];

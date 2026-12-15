@@ -12,7 +12,7 @@ import { faixa } from "./api/_lib/regras.js";
 import { brl, novoId, conteudoQR } from "./api/_lib/util.js";
 import { pdfIngressos } from "./api/_lib/ingresso-pdf.js";
 import { emailsDoPedido, envia, moldura, organizacao } from "./api/_lib/email.js";
-import { LEMBRETES } from "./api/lembretes.js";
+import { LEMBRETES, dispara, quantos } from "./api/lembretes.js";
 import { COTAS } from "./api/patrocinio.js";
 import { planilhaCompleta } from "./api/_lib/planilha.js";
 import { patrociniosPagos, movimentos, secaoHtml, registra, apaga, nota, planilha, ESTILO_DINHEIRO, SCRIPT_DINHEIRO } from "./api/_lib/dinheiro.js";
@@ -78,6 +78,13 @@ export async function onRequestPost({ request, env }) {
     try {
       await envia(env, { para, assunto: "[TESTE] " + L.assunto, html: moldura(env, L.titulo, L.corpo("Maria", new URL(request.url).origin)) });
       return volta("Exemplo do lembrete enviado para " + para.join(", ") + ".");
+    } catch (e) { return volta("O envio falhou: " + String(e.message || e).slice(0, 200)); }
+  }
+  if (acao === "aviso-local") {
+    if (f.get("confirma") !== "sim") return volta("");
+    try {
+      const r = await dispara(env, "local-definido", new URL(request.url).origin);
+      return volta(`Aviso do local: ${r.enviados} e-mail(s) enviado(s)${r.ja ? `, ${r.ja} já tinha(m) recebido` : ""}${r.falhas ? `, ${r.falhas} falha(s) (tente de novo)` : ""}.`);
     } catch (e) { return volta("O envio falhou: " + String(e.message || e).slice(0, 200)); }
   }
   if (acao === "conferir") {
@@ -180,6 +187,8 @@ async function painel(env, tipo, msg) {
   let cupons = [];
   try { cupons = (await env.DB.prepare("SELECT c.codigo, c.nome, c.ativo, COUNT(p.id) AS usos, COALESCE(SUM(p.desconto), 0) AS desc FROM cupons c LEFT JOIN pedidos p ON p.cupom = c.codigo AND p.status = 'pago' GROUP BY c.codigo ORDER BY usos DESC, c.codigo").all()).results; } catch { /* tabela ainda não criada */ }
   const listaCupons = cupons.map((c) => `<tr><td><b>${esc(c.codigo)}</b>${c.ativo ? "" : " <small>(desativado)</small>"}</td><td>${esc(c.nome || "")}</td><td class="r">${c.usos}</td><td class="r">${brl(c.desc)}</td></tr>`).join("");
+  let nAviso = 0;
+  try { nAviso = await quantos(env, "local-definido"); } catch { /* sem pedidos */ }
   let falhas = [];
   try { falhas = (await env.DB.prepare("SELECT quando, onde, msg FROM falhas ORDER BY quando DESC LIMIT 15").all()).results; } catch { /* tabela ainda não criada */ }
   // funil: visitas e aberturas do pedido são contagens anônimas; "foram ao pagamento" é cada pedido criado
@@ -258,6 +267,9 @@ ${Object.entries(porForma).map(([fm, x]) => `<tr><td>${esc(fm)}</td><td class="r
 <form method="post" class="lin"><input type="hidden" name="acao" value="teste"><input type="email" name="email" placeholder="seu@email.com" required><button>Enviar</button></form>
 <h2>Erros recentes (${falhas.length})</h2><p class="sub" style="margin:0 0 8px">Se aparecer algo aqui, me mande um print.</p>
 <div class="wrap scroll"><table><tr><th>Quando</th><th>Onde</th><th>Detalhe</th></tr>${falhas.map((x) => `<tr><td>${esc(quando(x.quando))}</td><td>${esc(x.onde)}</td><td><small>${esc(String(x.msg).slice(0, 300))}</small></td></tr>`).join("") || '<tr><td colspan="3">Nenhum erro.</td></tr>'}</table></div>
+<h2>Aviso do local</h2><p class="sub" style="margin:0">E-mail avisando que o AME será no Sotero Cerimonial, para quem já tem ingresso (${nAviso} pessoa(s)). Cada pessoa recebe uma vez só, mesmo se tocar de novo. Veja o exemplo antes:</p>
+<div class="dl"><form method="post"><input type="hidden" name="acao" value="lembrete"><input type="hidden" name="tipo" value="local-definido"><button>Mandar exemplo para a organização</button></form>
+<form method="post" class="av"><input type="hidden" name="acao" value="aviso-local"><input type="hidden" name="confirma" value="sim"><button>Enviar para quem já comprou</button></form></div>
 <h2>Lembretes das camisas</h2><p class="sub" style="margin:0">Saem sozinhos: 05/03 para quem tem ingresso e não pediu camisa; 12/03 e 13/03 para quem comprou camisa. Para ver como ficam, mande um exemplo para a organização:</p>
 <div class="dl">${Object.entries({ "ultimo-dia": "05/03 · último dia", "retirada-amanha": "12/03 · retirada amanhã", "retirada-hoje": "13/03 · retirada hoje" }).map(([k, n]) => `<form method="post"><input type="hidden" name="acao" value="lembrete"><input type="hidden" name="tipo" value="${k}"><button>${n}</button></form>`).join("")}</div>
 <h2>Conferir devoluções</h2><p class="sub" style="margin:0">Depois de devolver uma venda no Mercado Pago, toque aqui para o painel e a portaria atualizarem na hora.</p>
