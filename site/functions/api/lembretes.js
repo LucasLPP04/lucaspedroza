@@ -1,9 +1,9 @@
 // POST /api/lembretes: lembretes automáticos das camisas. Chamado todo dia de manhã pelo agendador
 // (Worker "ame-lembretes" na Cloudflare), com o cabeçalho x-chave = LEMBRETE_KEY.
 // Cada pessoa recebe cada lembrete uma única vez, mesmo que o agendador rode de novo.
-//   05/03/2027  "Amanhã é o último dia para pedir a camisa"  -> quem tem ingresso e não pediu camisa
-//   12/03/2027  "Amanhã começa a retirada das camisas"      -> quem comprou camisa
-//   13/03/2027  "Hoje começa a retirada das camisas"         -> quem comprou camisa
+//   19/02/2027  "Amanhã é o último dia para pedir a camisa"  -> quem tem ingresso e não pediu camisa
+//   26/02/2027  "Amanhã começa a retirada das camisas"      -> quem comprou camisa
+//   27/02/2027  "Hoje começa a retirada das camisas"         -> quem comprou camisa
 // Para testar: { "simular": "ultimo-dia" | "retirada-amanha" | "retirada-hoje" } manda um exemplo só para a organização.
 import { json, agoraISO } from "./_lib/util.js";
 import { envia, moldura, p, esc, organizacao } from "./_lib/email.js";
@@ -14,40 +14,41 @@ const RETIRADA = "na Barbearia Dhuiack, Rua do Cemitério, Vila de Abrantes. Se 
 export const MAPA = "https://maps.app.goo.gl/nXokYNkbHcNkDNw66";
 
 export const LEMBRETES = {
-  // aviso único, mandado pelo painel (sem data): o local foi definido
+  // aviso único, mandado pelo painel (sem data): nova data (06/03/2027) e local definido
   "local-definido": {
     dia: null,
-    assunto: "O local do AME 27 está confirmado!",
-    titulo: "Temos local!",
-    corpo: (nome) => p(`Oi, ${esc(nome)}! Chegou a notícia que você estava esperando: o AME 27 já tem casa.`) +
-      p("<b>Sotero Cerimonial</b><br>Rua Sotero Gomes, 468 · Vila de Abrantes, Camaçari-BA") +
-      p("<b>20 de março de 2027</b>, das 13h30 às 18h15.") +
+    assunto: "AME 27: nova data e local confirmado",
+    titulo: "Novidades do AME 27",
+    corpo: (nome) => p(`Oi, ${esc(nome)}! Temos duas novidades importantes sobre o AME 27.`) +
+      p("<b>1. Nova data</b><br>O AME 27 mudou de data e agora acontece no <b>sábado, 6 de março de 2027</b>, das 13h30 às 18h15. A data anterior, 20 de março, não vale mais.") +
+      p("<b>2. Local confirmado</b><br>O AME 27 já tem casa: <b>Sotero Cerimonial</b><br>Rua Sotero Gomes, 468 · Vila de Abrantes, Camaçari-BA") +
       p(`<a href="${MAPA}" style="display:inline-block;background:#48281C;color:#F5F1E6;padding:12px 16px;text-decoration:none;font-size:13px;letter-spacing:1px">VER NO MAPA</a>`) +
-      p("Seu ingresso continua o mesmo: é só apresentar o QR code do PDF na entrada, junto com um documento com foto.") +
+      p("Seu ingresso continua válido para a nova data, sem você precisar fazer nada: é só apresentar o QR code do PDF na entrada, junto com um documento com foto.") +
+      p("Se a nova data não der certo para você, fale com a gente no WhatsApp (71) 98638-4948.") +
       p("Nos vemos lá! 💜"),
   },
   "ultimo-dia": {
-    dia: "2027-03-05",
+    dia: "2027-02-19",
     assunto: "Amanhã é o último dia para pedir a camisa do AME 27",
     titulo: "Último dia amanhã",
     corpo: (nome, site) => p(`Oi, ${esc(nome)}! Seu ingresso para o AME 27 está garantido.`) +
-      p("Lembrete: <b>amanhã, 6 de março, é o último dia</b> para pedir a camisa do AME, rosa ou marrom. Levando uma de cada cor, o combo sai por R$ 120,00.") +
+      p("Lembrete: <b>amanhã, 20 de fevereiro, é o último dia</b> para pedir a camisa do AME, rosa ou marrom. Levando uma de cada cor, o combo sai por R$ 120,00.") +
       p(`<a href="${site}/#buy" style="display:inline-block;background:#48281C;color:#F5F1E6;padding:12px 16px;text-decoration:none;font-size:13px;letter-spacing:1px">PEDIR MINHA CAMISA</a>`),
   },
   "retirada-amanha": {
-    dia: "2027-03-12",
+    dia: "2027-02-26",
     assunto: "Amanhã começa a retirada das camisas do AME 27",
     titulo: "Retirada das camisas",
     corpo: (nome) => p(`Oi, ${esc(nome)}! Sua camisa do AME 27 está pronta.`) +
-      p(`A retirada é nos dias <b>13, 14 e 15 de março</b>, ${RETIRADA}.`) +
+      p(`A retirada é nos dias <b>27 e 28 de fevereiro e 1º de março</b>, ${RETIRADA}.`) +
       p("Leve o e-mail da compra ou informe o nome de quem comprou."),
   },
   "retirada-hoje": {
-    dia: "2027-03-13",
+    dia: "2027-02-27",
     assunto: "Hoje começa a retirada das camisas do AME 27",
     titulo: "A retirada começou",
     corpo: (nome) => p(`Oi, ${esc(nome)}! A partir de hoje você já pode retirar sua camisa do AME 27.`) +
-      p(`A retirada vai até <b>15 de março</b>, ${RETIRADA}.`) +
+      p(`A retirada vai até <b>1º de março</b>, ${RETIRADA}.`) +
       p("Leve o e-mail da compra ou informe o nome de quem comprou."),
   },
 };

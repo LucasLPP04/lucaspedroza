@@ -34,7 +34,7 @@ export async function criaPreferencia(env, pedido, conta) {
   const itens = [];
   if (conta.nIngressos) {
     const unit = Math.round((conta.precoIngresso - (conta.desconto || 0) / conta.nIngressos) * 100) / 100;
-    const titulo = (conta.faixa ? `Ingresso AME 27 · combo ${conta.faixa}` : "Ingresso AME 27 · 20/03/2027") + (conta.cupom ? ` · cupom ${conta.cupom}` : "");
+    const titulo = (conta.faixa ? `Ingresso AME 27 · combo ${conta.faixa}` : "Ingresso AME 27 · 06/03/2027") + (conta.cupom ? ` · cupom ${conta.cupom}` : "");
     itens.push({ id: "ingresso", title: titulo, quantity: conta.nIngressos, unit_price: unit, currency_id: "BRL" });
   }
   if (conta.combos) itens.push({ id: "combo", title: "Combo camisas AME 27 (rosa + marrom)", quantity: conta.combos, unit_price: 120, currency_id: "BRL" });

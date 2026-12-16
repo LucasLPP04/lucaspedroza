@@ -64,7 +64,7 @@ export async function pdfIngressos(ingressos, logoPng) {
     ls.slice(0, 2).forEach((l, i) => centro(page, l, H - 254 - i * 21, neg, 17, CHOC));
     const base = H - 254 - (Math.min(ls.length, 2) - 1) * 21;
 
-    centro(page, "20 de março de 2027 · 13h30 às 18h15", base - 28, reg, 10.5, CHOC);
+    centro(page, "6 de março de 2027 · 13h30 às 18h15", base - 28, reg, 10.5, CHOC);
     centro(page, "Sotero Cerimonial", base - 44, neg, 9.5, CHOC);
     centro(page, "Rua Sotero Gomes, 468 · Vila de Abrantes, Camaçari - BA", base - 57, reg, 8, CHOC);
 

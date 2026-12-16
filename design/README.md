@@ -11,11 +11,11 @@ no lugar da foto.
 
 ## Dados do evento (confirmados)
 
-- **Data:** 20 de março de 2027, das 13h30 às 18h15, no Teatro Tupinambá (Vila de Abrantes, Camaçari).
+- **Data:** 6 de março de 2027, das 13h30 às 18h15, no Teatro Tupinambá (Vila de Abrantes, Camaçari).
 - **Preços:** ingresso R$ 97,00; camisa R$ 70,00 (individual) ou R$ 60,00 cada no combo duas cores
   (uma rosa + uma marrom = R$ 120,00). Sempre com ",00". Camisa nova entra na cor contrária.
 - **Idade:** mínimo 16 anos; crianças de até 3 anos podem ir acompanhadas.
-- **Pedidos de camisa:** até 06/03/2027.
+- **Pedidos de camisa:** até 20/02/2027.
 - **Compra:** ingressos e camisas separados, sem limite de quantidade. Ingresso nominal, com QR code
   para entrar na recepção. O carrinho fica salvo no navegador se a pessoa sair e voltar.
 - **Camisa:** retirada por Uber Flash pedido pela cliente ou na Barbearia Dhuiack (Rua do Cemitério,

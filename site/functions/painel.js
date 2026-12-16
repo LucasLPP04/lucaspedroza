@@ -84,7 +84,7 @@ export async function onRequestPost({ request, env }) {
     if (f.get("confirma") !== "sim") return volta("");
     try {
       const r = await dispara(env, "local-definido", new URL(request.url).origin);
-      return volta(`Aviso do local: ${r.enviados} e-mail(s) enviado(s)${r.ja ? `, ${r.ja} já tinha(m) recebido` : ""}${r.falhas ? `, ${r.falhas} falha(s) (tente de novo)` : ""}.`);
+      return volta(`Aviso da nova data e do local: ${r.enviados} e-mail(s) enviado(s)${r.ja ? `, ${r.ja} já tinha(m) recebido` : ""}${r.falhas ? `, ${r.falhas} falha(s) (tente de novo)` : ""}.`);
     } catch (e) { return volta("O envio falhou: " + String(e.message || e).slice(0, 200)); }
   }
   if (acao === "conferir") {
@@ -267,7 +267,7 @@ ${Object.entries(porForma).map(([fm, x]) => `<tr><td>${esc(fm)}</td><td class="r
 <form method="post" class="lin"><input type="hidden" name="acao" value="teste"><input type="email" name="email" placeholder="seu@email.com" required><button>Enviar</button></form>
 <h2>Erros recentes (${falhas.length})</h2><p class="sub" style="margin:0 0 8px">Se aparecer algo aqui, me mande um print.</p>
 <div class="wrap scroll"><table><tr><th>Quando</th><th>Onde</th><th>Detalhe</th></tr>${falhas.map((x) => `<tr><td>${esc(quando(x.quando))}</td><td>${esc(x.onde)}</td><td><small>${esc(String(x.msg).slice(0, 300))}</small></td></tr>`).join("") || '<tr><td colspan="3">Nenhum erro.</td></tr>'}</table></div>
-<h2>Aviso do local</h2><p class="sub" style="margin:0">E-mail avisando que o AME será no Sotero Cerimonial, para quem já tem ingresso (${nAviso} pessoa(s)). Cada pessoa recebe uma vez só, mesmo se tocar de novo. Veja o exemplo antes:</p>
+<h2>Aviso da nova data e do local</h2><p class="sub" style="margin:0">E-mail avisando a nova data (6 de março de 2027) e que o AME será no Sotero Cerimonial, para quem já tem ingresso (${nAviso} pessoa(s)). Cada pessoa recebe uma vez só, mesmo se tocar de novo. Veja o exemplo antes:</p>
 <div class="dl"><form method="post"><input type="hidden" name="acao" value="lembrete"><input type="hidden" name="tipo" value="local-definido"><button>Mandar exemplo para a organização</button></form>
 <form method="post" class="av"><input type="hidden" name="acao" value="aviso-local"><input type="hidden" name="confirma" value="sim"><button>Enviar para quem já comprou</button></form></div>
 <h2>Lembretes das camisas</h2><p class="sub" style="margin:0">Saem sozinhos: 05/03 para quem tem ingresso e não pediu camisa; 12/03 e 13/03 para quem comprou camisa. Para ver como ficam, mande um exemplo para a organização:</p>

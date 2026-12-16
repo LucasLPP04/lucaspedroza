@@ -14,8 +14,8 @@ export const faixa = (n) => FAIXAS.find((f) => n >= f.min);
 export const TAMANHOS = ["P", "M", "G", "GG", "XG"];
 export const CORES = ["rosa", "marrom"];
 export const LIMITE_ITENS = 100; // trava de segurança por pedido
-// pedidos de camisa até 06/03/2027, 23h59 no horário da Bahia (UTC-3)
-export const PRAZO_CAMISAS = Date.parse("2027-03-07T02:59:59Z");
+// pedidos de camisa até 20/02/2027, 23h59 no horário da Bahia (UTC-3)
+export const PRAZO_CAMISAS = Date.parse("2027-02-21T02:59:59Z");
 export const DIA_DO_EVENTO = { y: 2027, m: 3, d: 20 };
 export const IDADE_MINIMA = 16;
 
@@ -95,7 +95,7 @@ export function conferePedido(b, agora = Date.now()) {
   const camisasIn = Array.isArray(b.camisas) ? b.camisas : [];
   if (!ingressos.length && !camisasIn.length) return { ok: false, erro: "O pedido está vazio." };
   if (ingressos.length > LIMITE_ITENS || camisasIn.length > LIMITE_ITENS) return { ok: false, erro: "Para pedidos tão grandes, fale com a gente pelo WhatsApp (71) 98638-4948." };
-  if (camisasIn.length && agora > PRAZO_CAMISAS) return { ok: false, erro: "Os pedidos de camisa terminaram em 06/03." };
+  if (camisasIn.length && agora > PRAZO_CAMISAS) return { ok: false, erro: "Os pedidos de camisa terminaram em 20/02." };
 
   const comprador = limpaPessoa(b.comprador, false, "de quem está comprando");
   if (!comprador.ok) return comprador;

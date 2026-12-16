@@ -14,10 +14,10 @@ export function moldura(env, titulo, corpoHtml) {
   return `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#F5F1E6;font-family:Helvetica,Arial,sans-serif;color:#48281C">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F1E6"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#FBF8F2">
-<tr><td align="center" style="background:#48281C;padding:34px 24px 26px"><img src="${site}/img/logo-creme.png" width="150" alt="ame" style="display:block;width:150px;height:auto"><div style="color:#F3C9D5;font-size:10px;letter-spacing:3px;margin-top:14px">A MAIS EXCELENTE · 20.03.2027</div></td></tr>
+<tr><td align="center" style="background:#48281C;padding:34px 24px 26px"><img src="${site}/img/logo-creme.png" width="150" alt="ame" style="display:block;width:150px;height:auto"><div style="color:#F3C9D5;font-size:10px;letter-spacing:3px;margin-top:14px">A MAIS EXCELENTE · 06.03.2027</div></td></tr>
 <tr><td style="height:4px;background:#F3C9D5;line-height:4px;font-size:0">&nbsp;</td></tr>
 <tr><td style="padding:28px 26px 8px"><h1 style="margin:0 0 14px;font-family:Georgia,serif;font-weight:400;font-size:26px;line-height:1.2">${titulo}</h1>${corpoHtml}</td></tr>
-<tr><td style="padding:18px 26px 30px;font-size:12px;line-height:1.6;color:#7a5a4e">20 de março de 2027 · 13h30 às 18h15<br>Sotero Cerimonial · Rua Sotero Gomes, 468, Vila de Abrantes, Camaçari - BA · <a href="https://maps.app.goo.gl/nXokYNkbHcNkDNw66" style="color:#48281C">ver no mapa</a><br>Dúvidas: fale com a gente no WhatsApp <a href="https://wa.me/5571986384948" style="color:#48281C">(71) 98638-4948</a> ou no Instagram <a href="https://instagram.com/amexcelente" style="color:#48281C">@amexcelente</a>.</td></tr>
+<tr><td style="padding:18px 26px 30px;font-size:12px;line-height:1.6;color:#7a5a4e">6 de março de 2027 · 13h30 às 18h15<br>Sotero Cerimonial · Rua Sotero Gomes, 468, Vila de Abrantes, Camaçari - BA · <a href="https://maps.app.goo.gl/nXokYNkbHcNkDNw66" style="color:#48281C">ver no mapa</a><br>Dúvidas: fale com a gente no WhatsApp <a href="https://wa.me/5571986384948" style="color:#48281C">(71) 98638-4948</a> ou no Instagram <a href="https://instagram.com/amexcelente" style="color:#48281C">@amexcelente</a>.</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -61,7 +61,7 @@ export async function emailsDoPedido(env, pedido, ingressos, pdfs) {
   if (camisas.length) {
     const grupos = {};
     for (const x of camisas) { const k = `Camisa ${COR[x.cor]} · ${x.tam}`; grupos[k] = (grupos[k] || 0) + 1; }
-    resumo += p(`<b>Camisas (${camisas.length}):</b><br>${Object.entries(grupos).map(([k, q]) => `${q}× ${k}`).join("<br>")}<br>Retirada na Barbearia Dhuiack (Rua do Cemitério, Vila de Abrantes) ou por Uber Flash, pedido por você. A retirada é nos dias 13, 14 e 15 de março de 2027, e você recebe um lembrete automático por e-mail antes.`);
+    resumo += p(`<b>Camisas (${camisas.length}):</b><br>${Object.entries(grupos).map(([k, q]) => `${q}× ${k}`).join("<br>")}<br>Retirada na Barbearia Dhuiack (Rua do Cemitério, Vila de Abrantes) ou por Uber Flash, pedido por você. A retirada é nos dias 27 e 28 de fevereiro e 1º de março de 2027, e você recebe um lembrete automático por e-mail antes.`);
   }
   if (pedido.cupom && pedido.desconto) resumo += p(`<b>Cupom ${esc(pedido.cupom)}:</b> − ${brl(pedido.desconto)}`);
   resumo += p(`<b>Total pago:</b> ${brl(pedido.total)} · Pedido ${pedido.id}`);

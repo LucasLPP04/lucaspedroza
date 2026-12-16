@@ -27,7 +27,7 @@ export const BENEFICIOS = {
   prata: ["Story individual apresentando a marca (produtos para o vídeo fornecidos pela marca)", "Participação no kit das congressistas: cupons, cartões ou brindes (fornecidos pela marca)", "Sorteio de um produto no palco, com o nome da marca", "Card de destaque no site, na seção de patrocinadoras, com link para a loja ou Instagram"],
   excelente: ["Mesa ou estande no espaço do evento (vagas limitadas)", "Post colaborativo no feed do @amexcelente", "Exclusividade de nicho: única marca do seu ramo nesta cota"],
 };
-export const TERMO_VERSAO = "3 · 15/12/2026"; // v2: local definido (Sotero Cerimonial); v3: novas cotas (R$ 100/200/300 e Empresarial)
+export const TERMO_VERSAO = "4 · 16/12/2026"; // v4: nova data (06/03/2027) e prazos antecipados; // v2: local definido (Sotero Cerimonial); v3: novas cotas (R$ 100/200/300 e Empresarial)
 const WHATS = "5571986384948";
 const CONTATOS = ["WhatsApp", "Instagram", "E-mail", "Ligação"];
 const HORARIOS = ["Manhã", "Tarde", "Noite"];
@@ -196,8 +196,8 @@ async function emailsPatrocinio(env, r) {
     linha("Data", esc(dataHora(r.pago_em))) + linha("Recebido por", "AME · A Mais Excelente (conta de Lucas Pedroza, responsável financeiro)") + linha("Código", esc(r.id)) + `</table>`;
   const lista = `<ul style="margin:0 0 14px;padding-left:20px;font-size:14px;line-height:1.6">${beneficiosDe(r.cota).map((x) => `<li>${esc(x)}</li>`).join("")}<li>Relatório com fotos em até 15 dias depois do evento</li></ul>`;
   const prazos = [
-    r.logo ? "Recebemos a sua logo. Se quiser trocar, é só responder este e-mail." : "<b>Envie a logo</b> (PNG com fundo transparente ou arquivo vetorial) respondendo este e-mail, até 01/03/2027.",
-    r.cota !== "bronze" ? "<b>Itens do kit e produto do sorteio:</b> entrega em até 10 dias depois do pagamento, e no máximo até 10/03/2027. A organização informa a quantidade de kits." : "",
+    r.logo ? "Recebemos a sua logo. Se quiser trocar, é só responder este e-mail." : "<b>Envie a logo</b> (PNG com fundo transparente ou arquivo vetorial) respondendo este e-mail, até 15/02/2027.",
+    r.cota !== "bronze" ? "<b>Itens do kit e produto do sorteio:</b> entrega em até 10 dias depois do pagamento, e no máximo até 24/02/2027. A organização informa a quantidade de kits." : "",
   ].filter(Boolean).map((x) => p(x)).join("");
   const zap = linkWhats(`Olá! Sou da ${f.empresa} e acabei de garantir a cota A Mais Excelente do AME 27 (código ${r.id}). Quero combinar a mesa ou estande.`);
   const botaoZap = r.cota === "excelente" ? p(`<a href="${zap}" style="display:inline-block;background:#48281C;color:#F5F1E6;text-decoration:none;padding:14px 18px;font-size:13px;letter-spacing:1.5px">FALAR COM A ORGANIZAÇÃO NO WHATSAPP</a>`) + p("Como a cota A Mais Excelente tem mesa ou estande, fale com a gente para combinar o espaço.") : "";
